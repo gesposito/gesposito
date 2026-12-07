@@ -1,0 +1,82 @@
+{
+  "user": "gesposito",
+  "orgs": ["pipevals"],
+  "exclude": {
+    "repos": ["*-repro", "nextjs-detached-flush-orphan"],
+    "archived": true
+  },
+  "privateContributions": true,
+  "descriptionLength": 120,
+  "headingLevel": 3,
+  "sections": {
+    "activity": {
+      "enabled": true,
+      "title": "",
+      "years": 12,
+      "cards": ["year", "dial", "history", "heatmap"],
+      "table": false
+    },
+    "recent": {
+      "enabled": true,
+      "title": "Recently active",
+      "style": "images",
+      "limit": 10,
+      "show": ["description", "language", "stars", "pushed", "weeks"]
+    },
+    "projects": {
+      "enabled": true,
+      "title": "Projects",
+      "style": "columns",
+      "groups": [
+        {
+          "title": "AI agents",
+          "repos": [
+            "mobile-agent",
+            "pipevals/pipevals",
+            "dotfactory",
+            "chrome-diopside",
+            "pipevals/workflow-walker",
+            "agent-librarian"
+          ]
+        },
+        {
+          "title": "Web",
+          "repos": ["momentum", "react-model-context", "withreact"]
+        },
+        {
+          "title": "macOS and CLI",
+          "repos": ["notes-tui", "vision-ocr", "launchjob"]
+        }
+      ]
+    },
+    "releases": {
+      "enabled": true,
+      "title": "Latest releases",
+      "limit": 5,
+      "maxAgeDays": 365,
+      "prereleases": false
+    },
+    "contributions": {
+      "enabled": true,
+      "title": "Merged upstream",
+      "style": "images",
+      "limit": 0,
+      "sinceDays": 365,
+      "minStars": 0,
+      "exclude": []
+    },
+    "reviews": {
+      "enabled": true,
+      "title": "Year in review"
+    }
+  },
+  "reviews": {
+    "enabled": true,
+    "dir": "reviews",
+    "since": null,
+    "topRepos": 10,
+    "prereleases": false,
+    "cards": ["year", "dial", "history", "heatmap"],
+    "style": "images"
+  }
+}
