@@ -1,0 +1,5 @@
+[fmt]
+printWidth = 100
+sortImports = true
+# Written by `bun generate`, not by hand.
+ignorePatterns = ["README.md", "reviews/", "assets/", "snapshots/"]
