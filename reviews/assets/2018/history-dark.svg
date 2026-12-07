@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="208" viewBox="0 0 400 208" role="img" aria-label="Contributions by year, 2011 to 2018: 2 in 2011, 2 of them public; 1 in 2012, 1 of them public; 1 in 2013, 1 of them public; 3 in 2014, 3 of them public; 185 in 2015, 184 of them public; 494 in 2016, 163 of them public; 91 in 2017, 69 of them public; 443 in 2018, 365 of them public.">
+<title>Contributions by year, 2011 to 2018: 2 in 2011, 2 of them public; 1 in 2012, 1 of them public; 1 in 2013, 1 of them public; 3 in 2014, 3 of them public; 185 in 2015, 184 of them public; 494 in 2016, 163 of them public; 91 in 2017, 69 of them public; 443 in 2018, 365 of them public.</title>
+<foreignObject x="0" y="0" width="400" height="208">
+<div xmlns="http://www.w3.org/1999/xhtml" class="card history" style="width:400px;height:208px">
+<style><![CDATA[
+@layer ui-sdk {
+:where(:root, :host) { --ui-background: light-dark(oklch(1 0 0), oklch(0.145 0 0)); --ui-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0)); --ui-muted-foreground: light-dark(oklch(0.528 0 0), oklch(0.706 0 0)); --ui-border: light-dark(oklch(0.919 0 0), oklch(0.285 0 0)); }
+}
+.card { color-scheme: dark; --ui-background: #151b23; --ui-foreground: #f0f6fc; --ui-muted: #232a34; --ui-muted-foreground: #9198a1; --ui-border: #2a313c; --ui-primary: #338ced; --ui-radius: 6px; --edge: #262c36; --public: #338ced; --private: #e76624; --heat-1: #0f4a96; --heat-2: #1b64be; --heat-3: #338ced; --heat-4: #84b9f3; --heat-5: #cce3fd; }
+.card { box-sizing: border-box; display: flex; flex-direction: column; padding: 18px 20px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--ui-background); color: var(--ui-foreground); font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; --serif: "Card Figures", "Iowan Old Style", Charter, ui-serif, Georgia, "Times New Roman", serif; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.card * { box-sizing: border-box; margin: 0; padding: 0; }
+b { font-weight: 600; }
+i { display: block; font-style: normal; }
+code { font: 400 0.92em var(--mono); }
+.head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; height: 12px; }
+.kicker { font: 500 10.5px/12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ui-muted-foreground); }
+.note b, .key b { color: var(--ui-foreground); }
+.keys { display: flex; gap: 14px; }
+.key { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 12px; white-space: nowrap; color: var(--ui-muted-foreground); }
+.key i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+.public { background: var(--public); }
+.private { background: var(--private); }
+[data-slot="column-chart-segment"][data-series="public"] { background: var(--public); }
+[data-slot="column-chart-segment"][data-series="private"] { background: var(--private); }
+[data-slot="column-chart-label"] { font-size: 11px; line-height: 12px; white-space: nowrap; }
+.history [data-slot="column-chart"] { display: flex; flex: none; height: 115px; margin-top: auto; }
+[data-slot="column-chart-axis"] { display: flex; flex-direction: column; justify-content: space-between; width: 32px; height: 114px; padding-right: 8px; text-align: right; font-size: 11px; color: var(--ui-muted-foreground); }
+[data-slot="column-chart-tick"] { height: 0; line-height: 0; }
+.history [data-slot="column-chart-plot"] { display: flex; flex: 1; border-bottom: 1px solid var(--ui-muted-foreground); background-image: linear-gradient(to bottom, var(--ui-border) 1px, transparent 1px); background-size: 100% calc(100% / var(--column-chart-steps)); }
+.history [data-slot="column-chart-column"] { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.history [data-slot="column-chart-segment"] { flex: none; width: 56%; min-width: 4px; max-width: 24px; height: var(--column-chart-size); min-height: 1px; }
+.history [data-slot="column-chart-segment"]:first-of-type { border-radius: 4px 4px 0 0; }
+.history [data-slot="column-chart-segment"]:not(:last-child) { min-height: 3px; border-bottom: 2px solid var(--ui-background); }
+.history [data-slot="column-chart-label"] { margin-bottom: 2px; font-weight: 600; }
+.years { display: flex; flex: none; margin: 6px 0 0 32px; }
+.years span { display: flex; flex: 1 1 0; justify-content: center; min-width: 0; font-size: 11px; line-height: 12px; white-space: nowrap; color: var(--ui-muted-foreground); }
+]]></style>
+<div class="head"><span class="kicker">Contributions by year</span><span class="keys"><span class="key"><i class="public"></i>Public</span><span class="key"><i class="private"></i>Private</span></span></div><div aria-label="Contributions by year" data-slot="column-chart" role="img"><div data-slot="column-chart-axis"><span data-slot="column-chart-tick">600</span><span data-slot="column-chart-tick">400</span><span data-slot="column-chart-tick">200</span><span data-slot="column-chart-tick">0</span></div><div data-slot="column-chart-plot" style="--column-chart-steps:3"><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:0.33%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:0.17%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:0.17%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:0.5%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="private" style="--column-chart-size:0.17%"></i><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:30.67%"></i></div><div data-slot="column-chart-column" data-highlighted=""><span data-slot="column-chart-label">494</span><i data-slot="column-chart-segment" data-series="private" style="--column-chart-size:55.17%"></i><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:27.17%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="private" style="--column-chart-size:3.67%"></i><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:11.5%"></i></div><div data-slot="column-chart-column"><i data-slot="column-chart-segment" data-series="private" style="--column-chart-size:13%"></i><i data-slot="column-chart-segment" data-series="public" style="--column-chart-size:60.83%"></i></div></div></div><div class="years"><span></span><span>2012</span><span></span><span>2014</span><span></span><span>2016</span><span></span><span>2018</span></div>
+</div>
+</foreignObject>
+</svg>

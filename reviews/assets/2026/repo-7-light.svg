@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="106" viewBox="0 0 400 106" role="img" aria-label="momentum: Date libraries' APIs on Temporal, and a way off them.. TypeScript. Created Oct 19. 112 commits in 2026.">
+<title>momentum: Date libraries' APIs on Temporal, and a way off them.. TypeScript. Created Oct 19. 112 commits in 2026.</title>
+<foreignObject x="0" y="0" width="400" height="106">
+<div xmlns="http://www.w3.org/1999/xhtml" class="card repo" style="width:400px;height:106px">
+<style><![CDATA[
+@layer ui-sdk {
+:where(:root, :host) { --ui-background: light-dark(oklch(1 0 0), oklch(0.145 0 0)); --ui-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0)); --ui-muted-foreground: light-dark(oklch(0.528 0 0), oklch(0.706 0 0)); }
+}
+.card { color-scheme: light; --ui-background: #f6f8fa; --ui-foreground: #1f2328; --ui-muted: #e3e8ed; --ui-muted-foreground: #59636e; --ui-border: #dce2e8; --ui-primary: #257de0; --ui-radius: 6px; --edge: #e4e9ee; --public: #257de0; --private: #f47230; --heat-1: #b6d5f8; --heat-2: #6aabf1; --heat-3: #257de0; --heat-4: #1757ac; --heat-5: #0e3d7e; }
+.card { box-sizing: border-box; display: flex; flex-direction: column; padding: 18px 20px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--ui-background); color: var(--ui-foreground); font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; --serif: "Card Figures", "Iowan Old Style", Charter, ui-serif, Georgia, "Times New Roman", serif; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.card * { box-sizing: border-box; margin: 0; padding: 0; }
+b { font-weight: 600; }
+i { display: block; font-style: normal; }
+code { font: 400 0.92em var(--mono); }
+.repo { gap: 0; padding: 14px 18px 13px; }
+.repo .name { display: flex; flex: none; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 14px; line-height: 18px; white-space: nowrap; }
+.repo .name b { overflow: hidden; text-overflow: ellipsis; }
+.repo .name span { font-size: 11px; color: var(--ui-muted-foreground); }
+.repo p { display: -webkit-box; margin-top: 5px; overflow: hidden; font-size: 12px; line-height: 16px; color: var(--ui-muted-foreground); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.repo .meta { display: flex; flex: none; align-items: center; gap: 6px; margin-top: auto; font-size: 11px; line-height: 12px; white-space: nowrap; color: var(--ui-muted-foreground); }
+.repo .meta > i { flex: none; width: 8px; height: 8px; border-radius: 4px; }
+.repo .meta em { margin-left: auto; font-style: normal; }
+]]></style>
+<div class="name"><b>momentum</b></div><p>Date libraries&#x27; APIs on Temporal, and a way off them.</p><div class="meta"><i style="background:#3178c6"></i><span>TypeScript</span><span>·</span><span>Created Oct 19</span><em>112 commits in 2026</em></div>
+</div>
+</foreignObject>
+</svg>
