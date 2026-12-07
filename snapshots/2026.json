@@ -1,0 +1,842 @@
+{
+  "year": 2026,
+  "final": false,
+  "totals": {
+    "public": 4069,
+    "private": 10594
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/mobile-agent",
+        "url": "https://github.com/gesposito/mobile-agent"
+      },
+      "commits": 2528,
+      "prs": 57,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pipevals/pipevals",
+        "url": "https://github.com/pipevals/pipevals"
+      },
+      "commits": 506,
+      "prs": 21,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/withreact",
+        "url": "https://github.com/gesposito/withreact"
+      },
+      "commits": 309,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-model-context",
+        "url": "https://github.com/gesposito/react-model-context"
+      },
+      "commits": 144,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/chrome-diopside",
+        "url": "https://github.com/gesposito/chrome-diopside"
+      },
+      "commits": 139,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/momentum",
+        "url": "https://github.com/gesposito/momentum"
+      },
+      "commits": 112,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/agent-librarian",
+        "url": "https://github.com/gesposito/agent-librarian"
+      },
+      "commits": 45,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/notes-tui",
+        "url": "https://github.com/gesposito/notes-tui"
+      },
+      "commits": 40,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker"
+      },
+      "commits": 27,
+      "prs": 2,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/open-sourcing",
+        "url": "https://github.com/gesposito/open-sourcing"
+      },
+      "commits": 14,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/launchjob",
+        "url": "https://github.com/gesposito/launchjob"
+      },
+      "commits": 8,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx"
+      },
+      "commits": 4,
+      "prs": 7,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects"
+      },
+      "commits": 4,
+      "prs": 4,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/dotfactory",
+        "url": "https://github.com/gesposito/dotfactory"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill"
+      },
+      "commits": 3,
+      "prs": 3,
+      "issues": 3,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent"
+      },
+      "commits": 2,
+      "prs": 2,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/jest-idle-restart-repro",
+        "url": "https://github.com/gesposito/jest-idle-restart-repro"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/nextjs-detached-flush-orphan",
+        "url": "https://github.com/gesposito/nextjs-detached-flush-orphan"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/vision-ocr",
+        "url": "https://github.com/gesposito/vision-ocr"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "fabon-f/temporal-polyfill-lite",
+        "url": "https://github.com/fabon-f/temporal-polyfill-lite"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "cloudbring/newrelic-mcp",
+        "url": "https://github.com/cloudbring/newrelic-mcp"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "iamkun/dayjs",
+        "url": "https://github.com/iamkun/dayjs"
+      },
+      "commits": 0,
+      "prs": 7,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "vercel-labs/deepsec",
+        "url": "https://github.com/vercel-labs/deepsec"
+      },
+      "commits": 0,
+      "prs": 2,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "mobxjs/mobx-utils",
+        "url": "https://github.com/mobxjs/mobx-utils"
+      },
+      "commits": 0,
+      "prs": 2,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun"
+      },
+      "commits": 0,
+      "prs": 2,
+      "issues": 5,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "vercel/next.js",
+        "url": "https://github.com/vercel/next.js"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "moment/luxon",
+        "url": "https://github.com/moment/luxon"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nodejs/undici",
+        "url": "https://github.com/nodejs/undici"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "jestjs/jest",
+        "url": "https://github.com/jestjs/jest"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "grafana/grafana",
+        "url": "https://github.com/grafana/grafana"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "middleapi/orpc",
+        "url": "https://github.com/middleapi/orpc"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "boa-dev/temporal",
+        "url": "https://github.com/boa-dev/temporal"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nodejs/node",
+        "url": "https://github.com/nodejs/node"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "PerryTS/perry",
+        "url": "https://github.com/PerryTS/perry"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gathertown/circleci-socket-dev",
+        "url": "https://github.com/gathertown/circleci-socket-dev"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 3
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gathertown/msgpack-javascript",
+        "url": "https://github.com/gathertown/msgpack-javascript"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 1
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gathertown/reminisce",
+        "url": "https://github.com/gathertown/reminisce"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 1
+    }
+  ],
+  "merged": [
+    {
+      "title": "fix: Remove stale visibilitychange listeners on session reset",
+      "url": "https://github.com/newrelic/newrelic-browser-agent/pull/1955",
+      "mergedAt": "2026-11-25T15:08:40Z",
+      "repository": {
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent",
+        "isPrivate": false,
+        "stargazerCount": 136,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/31739?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "fix: private `@observable accessor` fields with the same name in a class and its subclass share one value",
+      "url": "https://github.com/mobxjs/mobx/pull/4774",
+      "mergedAt": "2026-11-13T12:42:53Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Cache time zone records by raw ID",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/pull/115",
+      "mergedAt": "2026-11-04T22:04:01Z",
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 795,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Find the time zone transitions of 1844",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/pull/114",
+      "mergedAt": "2026-11-04T22:04:01Z",
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 795,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Find the previous transition of instants past the search lookahead",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/pull/113",
+      "mergedAt": "2026-11-04T22:04:01Z",
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 795,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Find the next transition past the search horizon",
+      "url": "https://github.com/fabon-f/temporal-polyfill-lite/pull/44",
+      "mergedAt": "2026-10-20T08:26:22Z",
+      "repository": {
+        "nameWithOwner": "fabon-f/temporal-polyfill-lite",
+        "url": "https://github.com/fabon-f/temporal-polyfill-lite",
+        "isPrivate": false,
+        "stargazerCount": 114,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/8928378?s=80&u=c1633200ec40870a5853c08025e69b93c038f775&v=4"
+        }
+      }
+    },
+    {
+      "title": "fix: Upgrade web-vitals from 4.2.4 to 6.2.1 to plug a listener leak",
+      "url": "https://github.com/newrelic/newrelic-browser-agent/pull/1846",
+      "mergedAt": "2026-09-10T15:11:30Z",
+      "repository": {
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent",
+        "isPrivate": false,
+        "stargazerCount": 136,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/31739?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "chore: move the examples to `@gathertown/webhook-object-sdk` 0.3.0",
+      "url": "https://github.com/gathertown/webhook-objects/pull/17",
+      "mergedAt": "2026-09-04T10:37:07Z",
+      "repository": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects",
+        "isPrivate": false,
+        "stargazerCount": 6,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/64757313?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "perf: route Node ESM imports to the env-switched CJS entry via a node export condition",
+      "url": "https://github.com/mobxjs/mobx/pull/4696",
+      "mergedAt": "2026-08-19T15:03:34Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "perf: evaluate NODE_ENV once at module scope in env-agnostic esm builds",
+      "url": "https://github.com/mobxjs/mobx/pull/4695",
+      "mergedAt": "2026-08-19T14:25:52Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "perf: lazily allocate observers_ Set to reduce memory for unobserved atoms",
+      "url": "https://github.com/mobxjs/mobx/pull/4682",
+      "mergedAt": "2026-08-19T08:53:40Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "fix: useObserver pinned every observer's first render result",
+      "url": "https://github.com/mobxjs/mobx/pull/4689",
+      "mergedAt": "2026-08-19T08:12:00Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "perf: fast-path primitives in deepEnhancer",
+      "url": "https://github.com/mobxjs/mobx/pull/4683",
+      "mergedAt": "2026-08-02T05:29:59Z",
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "docs: add a Smart Objects reference ",
+      "url": "https://github.com/gathertown/webhook-objects/pull/16",
+      "mergedAt": "2026-07-28T16:26:12Z",
+      "repository": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects",
+        "isPrivate": false,
+        "stargazerCount": 6,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/64757313?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "refactor: replace the custom client with `@gathertown/webhook-object-sdk`",
+      "url": "https://github.com/gathertown/webhook-objects/pull/15",
+      "mergedAt": "2026-07-20T14:45:12Z",
+      "repository": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects",
+        "isPrivate": false,
+        "stargazerCount": 6,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/64757313?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "chore: add MIT and Apache 2.0 license texts",
+      "url": "https://github.com/gathertown/webhook-objects/pull/14",
+      "mergedAt": "2026-07-20T09:32:17Z",
+      "repository": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects",
+        "isPrivate": false,
+        "stargazerCount": 6,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/64757313?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update installation command for New Relic MCP",
+      "url": "https://github.com/cloudbring/newrelic-mcp/pull/21",
+      "mergedAt": "2026-01-27T18:11:20Z",
+      "repository": {
+        "nameWithOwner": "cloudbring/newrelic-mcp",
+        "url": "https://github.com/cloudbring/newrelic-mcp",
+        "isPrivate": false,
+        "stargazerCount": 15,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/22373?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "pipevals",
+      "nameWithOwner": "pipevals/pipevals",
+      "url": "https://github.com/pipevals/pipevals",
+      "owner": "pipevals",
+      "description": "Pipevals is the visual pipeline builder for evaluation-driven AI development. Build evaluation graphs. Run them against datasets. Track quality over time.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-03-20T16:25:32Z"
+    },
+    {
+      "name": "chrome-diopside",
+      "nameWithOwner": "gesposito/chrome-diopside",
+      "url": "https://github.com/gesposito/chrome-diopside",
+      "owner": "gesposito",
+      "description": "Hands-free browsing (proof-of-concept). 270M fine-tune of FunctionGemma for single-step Chrome DevTools Protocol calls, plus AX-tree grounding.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-04-24T15:33:28Z"
+    },
+    {
+      "name": "notes-tui",
+      "nameWithOwner": "gesposito/notes-tui",
+      "url": "https://github.com/gesposito/notes-tui",
+      "owner": "gesposito",
+      "description": "Terminal UI and CLI for macOS Apple Notes, with Bun + OpenTUI and Rust + ratatui builds. Reads via Apple Events or directly from NoteStore.sqlite.",
+      "language": "Rust",
+      "isArchived": false,
+      "createdAt": "2026-05-03T20:33:55Z"
+    },
+    {
+      "name": "react-model-context",
+      "nameWithOwner": "gesposito/react-model-context",
+      "url": "https://github.com/gesposito/react-model-context",
+      "owner": "gesposito",
+      "description": "WebMCP (document.modelContext) packages for the web, planned and built spec-first with OpenSpec.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-09-03T11:48:00Z"
+    },
+    {
+      "name": "withreact",
+      "nameWithOwner": "gesposito/withreact",
+      "url": "https://github.com/gesposito/withreact",
+      "owner": "gesposito",
+      "description": "The demo site for the WebMCP Challenge, live at https://webmcp.withreact.com.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-09-03T12:03:36Z"
+    },
+    {
+      "name": "mobile-agent",
+      "nameWithOwner": "gesposito/mobile-agent",
+      "url": "https://github.com/gesposito/mobile-agent",
+      "owner": "gesposito",
+      "description": "Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step",
+      "language": "Rust",
+      "isArchived": false,
+      "createdAt": "2026-09-27T07:37:04Z"
+    },
+    {
+      "name": "momentum",
+      "nameWithOwner": "gesposito/momentum",
+      "url": "https://github.com/gesposito/momentum",
+      "owner": "gesposito",
+      "description": "Date libraries' APIs on Temporal, and a way off them.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-10-19T14:20:50Z"
+    },
+    {
+      "name": "open-sourcing",
+      "nameWithOwner": "gesposito/open-sourcing",
+      "url": "https://github.com/gesposito/open-sourcing",
+      "owner": "gesposito",
+      "description": "Guidelines and tooling for open-sourcing projects safely",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-11-01T09:29:57Z"
+    },
+    {
+      "name": "dotfactory",
+      "nameWithOwner": "gesposito/dotfactory",
+      "url": "https://github.com/gesposito/dotfactory",
+      "owner": "gesposito",
+      "description": "A personal project factory for Claude Code: your preferences, tools and expert sessions, loaded into every session.",
+      "language": "Shell",
+      "isArchived": false,
+      "createdAt": "2026-11-21T08:03:13Z"
+    },
+    {
+      "name": "workflow-walker",
+      "nameWithOwner": "pipevals/workflow-walker",
+      "url": "https://github.com/pipevals/workflow-walker",
+      "owner": "pipevals",
+      "description": "Durable DAG walker for Vercel Workflow, Inngest, Cloudflare Workflows and AWS Lambda durable functions: parallel levels, conditional branching and human-in-the-loop suspension.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-11-27T15:41:48Z"
+    },
+    {
+      "name": "vision-ocr",
+      "nameWithOwner": "gesposito/vision-ocr",
+      "url": "https://github.com/gesposito/vision-ocr",
+      "owner": "gesposito",
+      "description": "On-device OCR for PDFs on macOS (Apple Vision): JSON with word-level positions, plus a cells mode for checkboxes and single characters",
+      "language": "Swift",
+      "isArchived": false,
+      "createdAt": "2026-11-28T13:21:34Z"
+    },
+    {
+      "name": "agent-librarian",
+      "nameWithOwner": "gesposito/agent-librarian",
+      "url": "https://github.com/gesposito/agent-librarian",
+      "owner": "gesposito",
+      "description": "Memory hygiene (provenance, contradiction checks, pruning) and an intent-grouped tool catalog for coding agents.",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-12-06T14:39:55Z"
+    },
+    {
+      "name": "launchjob",
+      "nameWithOwner": "gesposito/launchjob",
+      "url": "https://github.com/gesposito/launchjob",
+      "owner": "gesposito",
+      "description": "Install, list and check a Mac's own launchd jobs from a launchjobs.toml kept in each repo",
+      "language": "TypeScript",
+      "isArchived": false,
+      "createdAt": "2026-12-07T15:20:39Z"
+    }
+  ],
+  "released": [
+    {
+      "tagName": "v0.2.0",
+      "url": "https://github.com/gesposito/momentum/releases/tag/v0.2.0",
+      "publishedAt": "2026-10-20T08:02:18Z",
+      "repo": {
+        "name": "momentum",
+        "nameWithOwner": "gesposito/momentum",
+        "url": "https://github.com/gesposito/momentum",
+        "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "v0.2.1",
+      "url": "https://github.com/gesposito/momentum/releases/tag/v0.2.1",
+      "publishedAt": "2026-10-21T06:47:44Z",
+      "repo": {
+        "name": "momentum",
+        "nameWithOwner": "gesposito/momentum",
+        "url": "https://github.com/gesposito/momentum",
+        "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "v0.3.0",
+      "url": "https://github.com/gesposito/momentum/releases/tag/v0.3.0",
+      "publishedAt": "2026-10-21T13:38:28Z",
+      "repo": {
+        "name": "momentum",
+        "nameWithOwner": "gesposito/momentum",
+        "url": "https://github.com/gesposito/momentum",
+        "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "v0.1.0",
+      "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.1.0",
+      "publishedAt": "2026-11-28T08:51:30Z",
+      "repo": {
+        "name": "workflow-walker",
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker",
+        "owner": "pipevals"
+      }
+    },
+    {
+      "tagName": "v0.1.1",
+      "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.1.1",
+      "publishedAt": "2026-11-28T09:31:35Z",
+      "repo": {
+        "name": "workflow-walker",
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker",
+        "owner": "pipevals"
+      }
+    },
+    {
+      "tagName": "v0.2.0",
+      "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.2.0",
+      "publishedAt": "2026-11-28T09:50:42Z",
+      "repo": {
+        "name": "workflow-walker",
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker",
+        "owner": "pipevals"
+      }
+    },
+    {
+      "tagName": "v0.2.1",
+      "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.2.1",
+      "publishedAt": "2026-11-28T10:13:27Z",
+      "repo": {
+        "name": "workflow-walker",
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker",
+        "owner": "pipevals"
+      }
+    }
+  ],
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 14, 5, 17, 12, 0, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 13, 17, 0, 6, 16, 14, 4, 4, 19, 30, 15, 4, 14, 14, 5, 14, 3, 11, 18, 40, 28, 41, 19, 16, 23, 10, 23, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 74, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 16, 83, 82, 104, 103, 59, 270, 53, 75, 32, 138, 60, 69, 74, 88, 260, 221, 164, 119, 99, 119, 53, 43, 43, 81, 41, 59, 182, 63, 109, 152, 92, 95, 114, 199, 654, 101, 87, 59, 82, 160, 86, 86, 120, 88, 268, 265, 288, 209, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 57, 60, 12, 47, 147, 134, 101, 88, 74, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 66, 91, 184, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 160, 177, 35, 55, 234, 62, 34, 68, 44, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

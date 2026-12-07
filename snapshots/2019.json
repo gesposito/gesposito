@@ -1,0 +1,75 @@
+{
+  "year": 2019,
+  "final": true,
+  "totals": {
+    "public": 15,
+    "private": 401
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-hacker-news",
+        "url": "https://github.com/gesposito/react-hacker-news"
+      },
+      "commits": 7,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-twitter-search",
+        "url": "https://github.com/gesposito/react-twitter-search"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/netlify-functions-proxy",
+        "url": "https://github.com/devdayit/netlify-functions-proxy"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "rainforestapp/rainforest-auth",
+        "url": "https://github.com/rainforestapp/rainforest-auth"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 1
+    }
+  ],
+  "merged": [],
+  "created": [
+    {
+      "name": "react-hacker-news",
+      "nameWithOwner": "gesposito/react-hacker-news",
+      "url": "https://github.com/gesposito/react-hacker-news",
+      "owner": "gesposito",
+      "description": "Just playing with hooks",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2019-06-08T20:01:10Z"
+    },
+    {
+      "name": "react-twitter-search",
+      "nameWithOwner": "gesposito/react-twitter-search",
+      "url": "https://github.com/gesposito/react-twitter-search",
+      "owner": "gesposito",
+      "description": "Just playing with Next.js, hooks and Cypress",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2019-06-12T09:14:34Z"
+    }
+  ],
+  "released": [],
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 2, 2, 4, 0, 0, 0, 5, 1, 1, 4, 0, 0, 7, 8, 2, 1, 2, 1, 1, 4, 3, 0, 1, 6, 0, 0, 4, 2, 2, 0, 5, 0, 0, 0, 8, 0, 2, 2, 0, 0, 0, 3, 2, 0, 1, 0, 0, 1, 0, 1, 0, 7, 0, 0, 0, 3, 2, 2, 5, 0, 0, 6, 4, 2, 5, 5, 0, 0, 12, 6, 11, 9, 12, 0, 0, 9, 1, 1, 0, 1, 0, 0, 2, 1, 5, 8, 4, 0, 0, 0, 0, 1, 0, 7, 0, 0, 4, 3, 0, 2, 5, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 0, 0, 2, 0, 2, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 1, 1, 1, 1, 0, 0, 1, 0, 1, 3, 3, 1, 0, 3, 2, 1, 1, 2, 0, 0, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 2, 0, 2, 0, 2, 2, 1, 2, 2, 0, 1, 1, 3, 1, 3, 2, 0, 0, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 1, 4, 1, 0, 1, 0, 0, 1, 2, 2, 2, 0, 0, 0, 0, 2, 1, 0, 3, 0, 0, 2, 1, 4, 2, 0, 0, 0, 1, 2, 3, 0, 3, 0, 0, 5, 1, 2, 0, 1, 0, 0, 1, 0, 3, 2, 1, 0, 0, 1, 0, 3, 0, 2, 0, 0, 0, 0, 2, 1, 2, 0, 0, 5, 2, 0, 0, 0, 0, 0, 0, 0]
+}

@@ -1,0 +1,379 @@
+{
+  "year": 2016,
+  "final": true,
+  "totals": {
+    "public": 163,
+    "private": 331
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-tinymce-editor",
+        "url": "https://github.com/gesposito/react-tinymce-editor"
+      },
+      "commits": 34,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nutcore/paddock",
+        "url": "https://github.com/nutcore/paddock"
+      },
+      "commits": 31,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-cli",
+        "url": "https://github.com/gesposito/react-cli"
+      },
+      "commits": 18,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/codemotion_rome_2016_data",
+        "url": "https://github.com/gesposito/codemotion_rome_2016_data"
+      },
+      "commits": 10,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/jackpot",
+        "url": "https://github.com/gesposito/jackpot"
+      },
+      "commits": 9,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/serverless-crud",
+        "url": "https://github.com/gesposito/serverless-crud"
+      },
+      "commits": 6,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/CodemotionRome2016",
+        "url": "https://github.com/gesposito/CodemotionRome2016"
+      },
+      "commits": 6,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/nerd-api",
+        "url": "https://github.com/gesposito/nerd-api"
+      },
+      "commits": 4,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/CodemotionMilan2015",
+        "url": "https://github.com/gesposito/CodemotionMilan2015"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/ftw-npm",
+        "url": "https://github.com/gesposito/ftw-npm"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "reactjsit/reactjs.it",
+        "url": "https://github.com/reactjsit/reactjs.it"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/native",
+        "url": "https://github.com/gesposito/native"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby"
+      },
+      "commits": 2,
+      "prs": 2,
+      "issues": 3,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "alexghr/html-ellipsis",
+        "url": "https://github.com/alexghr/html-ellipsis"
+      },
+      "commits": 2,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "kwhitley/apicache",
+        "url": "https://github.com/kwhitley/apicache"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/ES6",
+        "url": "https://github.com/gesposito/ES6"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-blog"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "sequelize/express-example",
+        "url": "https://github.com/sequelize/express-example"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "react/create-react-app",
+        "url": "https://github.com/react/create-react-app"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "facebookarchive/draft-js",
+        "url": "https://github.com/facebookarchive/draft-js"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    }
+  ],
+  "merged": [
+    {
+      "title": "Update README.md",
+      "url": "https://github.com/kwhitley/apicache/pull/23",
+      "mergedAt": "2016-04-20T23:59:56Z",
+      "repository": {
+        "nameWithOwner": "kwhitley/apicache",
+        "url": "https://github.com/kwhitley/apicache",
+        "isPrivate": false,
+        "stargazerCount": 1248,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/865416?s=80&u=0ef1f6695bb574194177db9bec7c52a1db05e732&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add font loader",
+      "url": "https://github.com/gatsbyjs/gatsby/pull/162",
+      "mergedAt": "2016-03-01T04:04:45Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55913,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update code samples",
+      "url": "https://github.com/alexghr/html-ellipsis/pull/3",
+      "mergedAt": "2016-02-29T06:17:22Z",
+      "repository": {
+        "nameWithOwner": "alexghr/html-ellipsis",
+        "url": "https://github.com/alexghr/html-ellipsis",
+        "isPrivate": false,
+        "stargazerCount": 14,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/3816165?s=80&u=a33afd07cef184630050d38213631583256c733e&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update dependencies, use .js file extensions",
+      "url": "https://github.com/gatsbyjs/gatsby-starter-blog/pull/4",
+      "mergedAt": "2016-02-21T23:58:34Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-blog",
+        "isPrivate": false,
+        "stargazerCount": 3503,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Updated dependencies",
+      "url": "https://github.com/gatsbyjs/gatsby/pull/137",
+      "mergedAt": "2016-02-21T23:30:16Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55913,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "nerd-api",
+      "nameWithOwner": "gesposito/nerd-api",
+      "url": "https://github.com/gesposito/nerd-api",
+      "owner": "gesposito",
+      "description": "Node, Express, RethinkDB, Docker API server",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-01-25T19:04:40Z"
+    },
+    {
+      "name": "codemotion_rome_2016_data",
+      "nameWithOwner": "gesposito/codemotion_rome_2016_data",
+      "url": "https://github.com/gesposito/codemotion_rome_2016_data",
+      "owner": "gesposito",
+      "description": "Data from ",
+      "language": null,
+      "isArchived": true,
+      "createdAt": "2016-03-14T00:12:14Z"
+    },
+    {
+      "name": "CodemotionRome2016",
+      "nameWithOwner": "gesposito/CodemotionRome2016",
+      "url": "https://github.com/gesposito/CodemotionRome2016",
+      "owner": "gesposito",
+      "description": "Codemotion Rome 2016 Conference App",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-03-14T09:27:30Z"
+    },
+    {
+      "name": "ES6",
+      "nameWithOwner": "gesposito/ES6",
+      "url": "https://github.com/gesposito/ES6",
+      "owner": "gesposito",
+      "description": "ES6",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-04-25T22:09:47Z"
+    },
+    {
+      "name": "react-cli",
+      "nameWithOwner": "gesposito/react-cli",
+      "url": "https://github.com/gesposito/react-cli",
+      "owner": "gesposito",
+      "description": "A curated list of React CLIs",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-07-30T19:50:06Z"
+    },
+    {
+      "name": "react-tinymce-editor",
+      "nameWithOwner": "gesposito/react-tinymce-editor",
+      "url": "https://github.com/gesposito/react-tinymce-editor",
+      "owner": "gesposito",
+      "description": "PoC for React-TinyMCE integration",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-08-02T14:38:20Z"
+    },
+    {
+      "name": "jackpot",
+      "nameWithOwner": "gesposito/jackpot",
+      "url": "https://github.com/gesposito/jackpot",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2016-11-07T20:17:17Z"
+    }
+  ],
+  "released": [
+    {
+      "tagName": "v0.14.2",
+      "url": "https://github.com/gesposito/native/releases/tag/v0.14.2",
+      "publishedAt": "2016-02-14T13:15:27Z",
+      "repo": {
+        "name": "native",
+        "nameWithOwner": "gesposito/native",
+        "url": "https://github.com/gesposito/native",
+        "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "v0.14.2",
+      "url": "https://github.com/gesposito/CodemotionMilan2015/releases/tag/v0.14.2",
+      "publishedAt": "2016-03-13T15:49:53Z",
+      "repo": {
+        "name": "CodemotionMilan2015",
+        "nameWithOwner": "gesposito/CodemotionMilan2015",
+        "url": "https://github.com/gesposito/CodemotionMilan2015",
+        "owner": "gesposito"
+      }
+    }
+  ],
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 5, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 9, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 4, 0, 2, 2, 2, 6, 4, 12, 6, 6, 2, 3, 2, 2, 4, 10, 0, 0, 8, 20, 0, 0, 0, 1, 5, 0, 0, 12, 10, 24, 4, 8, 0, 2, 8, 10, 2, 2, 10, 10, 8, 8, 21, 20, 13, 10, 4, 12, 15, 19, 9, 7, 4, 0, 1, 0, 0, 1, 0, 0, 1, 2, 0, 6, 2, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 6, 0, 0, 0, 0, 0, 4, 6, 0, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 6]
+}

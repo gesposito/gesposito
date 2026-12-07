@@ -1,0 +1,702 @@
+{
+  "year": 2018,
+  "final": true,
+  "totals": {
+    "public": 365,
+    "private": 78
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit"
+      },
+      "commits": 87,
+      "prs": 21,
+      "issues": 12,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-bootstrap-italia",
+        "url": "https://github.com/gesposito/react-bootstrap-italia"
+      },
+      "commits": 75,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/react-bootstrap-italia-styleguidist",
+        "url": "https://github.com/gesposito/react-bootstrap-italia-styleguidist"
+      },
+      "commits": 31,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/circleci-react-npm",
+        "url": "https://github.com/gesposito/circleci-react-npm"
+      },
+      "commits": 26,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/design-react-kit",
+        "url": "https://github.com/gesposito/design-react-kit"
+      },
+      "commits": 21,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/swagger-custom",
+        "url": "https://github.com/gesposito/swagger-custom"
+      },
+      "commits": 19,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "italia/developers.italia.it",
+        "url": "https://github.com/italia/developers.italia.it"
+      },
+      "commits": 10,
+      "prs": 7,
+      "issues": 0,
+      "reviews": 1
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/vue-storybook",
+        "url": "https://github.com/gesposito/vue-storybook"
+      },
+      "commits": 6,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/ng-storybook",
+        "url": "https://github.com/gesposito/ng-storybook"
+      },
+      "commits": 5,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/recase-saga",
+        "url": "https://github.com/gesposito/recase-saga"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/recase-thunk",
+        "url": "https://github.com/gesposito/recase-thunk"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday-caserta",
+        "url": "https://github.com/devdayit/devday-caserta"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday-napoli",
+        "url": "https://github.com/devdayit/devday-napoli"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/recase",
+        "url": "https://github.com/gesposito/recase"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/recase-apollo",
+        "url": "https://github.com/gesposito/recase-apollo"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/netlify-functions-proxy",
+        "url": "https://github.com/devdayit/netlify-functions-proxy"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/gatsby-devday-events",
+        "url": "https://github.com/devdayit/gatsby-devday-events"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday-salerno",
+        "url": "https://github.com/devdayit/devday-salerno"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday-benevento",
+        "url": "https://github.com/devdayit/devday-benevento"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday-avellino",
+        "url": "https://github.com/devdayit/devday-avellino"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "italia/bootstrap-italia",
+        "url": "https://github.com/italia/bootstrap-italia"
+      },
+      "commits": 0,
+      "prs": 2,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "circleci/circleci-docs",
+        "url": "https://github.com/circleci/circleci-docs"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "reg-viz/storycap",
+        "url": "https://github.com/reg-viz/storycap"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pagopa/io-developer-portal-frontend",
+        "url": "https://github.com/pagopa/io-developer-portal-frontend"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 1
+    }
+  ],
+  "merged": [
+    {
+      "title": "Fix storybook-readme preview scrolling",
+      "url": "https://github.com/italia/design-react-kit/pull/60",
+      "mergedAt": "2018-07-26T16:13:42Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Refactor FormGroup imports, improve label rendering",
+      "url": "https://github.com/italia/design-react-kit/pull/59",
+      "mergedAt": "2018-07-26T15:04:53Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update Autocomplete and Select with defaultValue",
+      "url": "https://github.com/italia/design-react-kit/pull/58",
+      "mergedAt": "2018-07-26T13:36:35Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Upgrade to react-select v2",
+      "url": "https://github.com/italia/design-react-kit/pull/56",
+      "mergedAt": "2018-07-26T11:39:46Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Select and Autocomplete components",
+      "url": "https://github.com/italia/design-react-kit/pull/52",
+      "mergedAt": "2018-06-10T15:12:40Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Select component",
+      "url": "https://github.com/italia/bootstrap-italia/pull/149",
+      "mergedAt": "2018-06-05T13:22:51Z",
+      "repository": {
+        "nameWithOwner": "italia/bootstrap-italia",
+        "url": "https://github.com/italia/bootstrap-italia",
+        "isPrivate": false,
+        "stargazerCount": 361,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add Storybook info addon",
+      "url": "https://github.com/italia/design-react-kit/pull/51",
+      "mergedAt": "2018-05-31T15:37:30Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add storybook-addon-a11y",
+      "url": "https://github.com/italia/design-react-kit/pull/50",
+      "mergedAt": "2018-05-30T12:52:13Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add Collapse component",
+      "url": "https://github.com/italia/design-react-kit/pull/48",
+      "mergedAt": "2018-05-30T12:51:57Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add Offcanvas component",
+      "url": "https://github.com/italia/design-react-kit/pull/47",
+      "mergedAt": "2018-05-30T12:51:46Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add Accordion component",
+      "url": "https://github.com/italia/design-react-kit/pull/46",
+      "mergedAt": "2018-05-28T12:20:20Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update Collapse stories",
+      "url": "https://github.com/italia/design-react-kit/pull/45",
+      "mergedAt": "2018-05-25T15:53:55Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Fix Checkbox/Radio Inline",
+      "url": "https://github.com/italia/design-react-kit/pull/44",
+      "mergedAt": "2018-05-25T13:39:42Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add Skiplink component",
+      "url": "https://github.com/italia/design-react-kit/pull/41",
+      "mergedAt": "2018-05-24T13:45:42Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Offcanvas component",
+      "url": "https://github.com/italia/design-react-kit/pull/32",
+      "mergedAt": "2018-05-23T15:05:20Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Navbar component",
+      "url": "https://github.com/italia/design-react-kit/pull/30",
+      "mergedAt": "2018-05-23T12:52:37Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add LinkList component",
+      "url": "https://github.com/italia/design-react-kit/pull/29",
+      "mergedAt": "2018-05-22T13:27:37Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Remove obsolete Prettier config",
+      "url": "https://github.com/italia/design-react-kit/pull/28",
+      "mergedAt": "2018-05-22T08:17:00Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Breadcrumb component",
+      "url": "https://github.com/italia/design-react-kit/pull/24",
+      "mergedAt": "2018-05-22T08:07:55Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Dropdown component",
+      "url": "https://github.com/italia/design-react-kit/pull/27",
+      "mergedAt": "2018-05-22T08:01:53Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Pager component",
+      "url": "https://github.com/italia/design-react-kit/pull/26",
+      "mergedAt": "2018-05-22T08:01:36Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Merge with `design-react-kit`",
+      "url": "https://github.com/italia/design-react-kit/pull/15",
+      "mergedAt": "2018-05-18T12:55:13Z",
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 180,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Aggiunta CI/CD tramite CircleCI",
+      "url": "https://github.com/italia/bootstrap-italia/pull/139",
+      "mergedAt": "2018-05-14T08:56:25Z",
+      "repository": {
+        "nameWithOwner": "italia/bootstrap-italia",
+        "url": "https://github.com/italia/bootstrap-italia",
+        "isPrivate": false,
+        "stargazerCount": 361,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update deployment-integrations.md",
+      "url": "https://github.com/circleci/circleci-docs/pull/2229",
+      "mergedAt": "2018-04-10T16:45:37Z",
+      "repository": {
+        "nameWithOwner": "circleci/circleci-docs",
+        "url": "https://github.com/circleci/circleci-docs",
+        "isPrivate": false,
+        "stargazerCount": 847,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/1231870?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "react-bootstrap-italia",
+      "nameWithOwner": "gesposito/react-bootstrap-italia",
+      "url": "https://github.com/gesposito/react-bootstrap-italia",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": false,
+      "createdAt": "2018-03-19T17:03:21Z"
+    },
+    {
+      "name": "react-bootstrap-italia-styleguidist",
+      "nameWithOwner": "gesposito/react-bootstrap-italia-styleguidist",
+      "url": "https://github.com/gesposito/react-bootstrap-italia-styleguidist",
+      "owner": "gesposito",
+      "description": null,
+      "language": "TypeScript",
+      "isArchived": true,
+      "createdAt": "2018-03-22T18:59:03Z"
+    },
+    {
+      "name": "ng-storybook",
+      "nameWithOwner": "gesposito/ng-storybook",
+      "url": "https://github.com/gesposito/ng-storybook",
+      "owner": "gesposito",
+      "description": null,
+      "language": "TypeScript",
+      "isArchived": true,
+      "createdAt": "2018-04-05T16:12:12Z"
+    },
+    {
+      "name": "vue-storybook",
+      "nameWithOwner": "gesposito/vue-storybook",
+      "url": "https://github.com/gesposito/vue-storybook",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-04-06T14:44:29Z"
+    },
+    {
+      "name": "circleci-react-npm",
+      "nameWithOwner": "gesposito/circleci-react-npm",
+      "url": "https://github.com/gesposito/circleci-react-npm",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-04-09T12:01:05Z"
+    },
+    {
+      "name": "swagger-custom",
+      "nameWithOwner": "gesposito/swagger-custom",
+      "url": "https://github.com/gesposito/swagger-custom",
+      "owner": "gesposito",
+      "description": null,
+      "language": "HTML",
+      "isArchived": true,
+      "createdAt": "2018-05-03T07:55:50Z"
+    },
+    {
+      "name": "design-react-kit",
+      "nameWithOwner": "gesposito/design-react-kit",
+      "url": "https://github.com/gesposito/design-react-kit",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-05-18T14:13:57Z"
+    },
+    {
+      "name": "recase-thunk",
+      "nameWithOwner": "gesposito/recase-thunk",
+      "url": "https://github.com/gesposito/recase-thunk",
+      "owner": "gesposito",
+      "description": "re[dux] [show]case + redux-thunk",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-09-11T18:53:22Z"
+    },
+    {
+      "name": "recase",
+      "nameWithOwner": "gesposito/recase",
+      "url": "https://github.com/gesposito/recase",
+      "owner": "gesposito",
+      "description": "re[dux] [show]case",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-09-13T16:33:17Z"
+    },
+    {
+      "name": "recase-saga",
+      "nameWithOwner": "gesposito/recase-saga",
+      "url": "https://github.com/gesposito/recase-saga",
+      "owner": "gesposito",
+      "description": "re[dux] [show]case + redux-saga",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-09-13T16:44:09Z"
+    },
+    {
+      "name": "recase-apollo",
+      "nameWithOwner": "gesposito/recase-apollo",
+      "url": "https://github.com/gesposito/recase-apollo",
+      "owner": "gesposito",
+      "description": "re[act] [show]case + react-apollo",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2018-09-14T09:21:09Z"
+    }
+  ],
+  "released": [],
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 5, 11, 5, 27, 0, 0, 1, 0, 7, 4, 10, 0, 0, 0, 5, 8, 6, 7, 0, 0, 4, 3, 18, 5, 7, 0, 0, 2, 12, 12, 3, 0, 0, 0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 8, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 12, 0, 0, 16, 13, 22, 32, 9, 0, 0, 7, 7, 3, 2, 2, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 2, 4, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

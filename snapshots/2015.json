@@ -1,0 +1,410 @@
+{
+  "year": 2015,
+  "final": true,
+  "totals": {
+    "public": 184,
+    "private": 1
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/codemotion_milan_2015_data",
+        "url": "https://github.com/gesposito/codemotion_milan_2015_data"
+      },
+      "commits": 48,
+      "prs": 12,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/ftw-npm",
+        "url": "https://github.com/gesposito/ftw-npm"
+      },
+      "commits": 20,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/bare-webpack",
+        "url": "https://github.com/gesposito/bare-webpack"
+      },
+      "commits": 19,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/auto-mate",
+        "url": "https://github.com/gesposito/auto-mate"
+      },
+      "commits": 14,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby"
+      },
+      "commits": 12,
+      "prs": 4,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-blog"
+      },
+      "commits": 10,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-documentation",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-documentation"
+      },
+      "commits": 7,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/native",
+        "url": "https://github.com/gesposito/native"
+      },
+      "commits": 5,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/CodemotionRome2016",
+        "url": "https://github.com/gesposito/CodemotionRome2016"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/CodemotionMilan2015",
+        "url": "https://github.com/gesposito/CodemotionMilan2015"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "NodeBB/nodebb-english",
+        "url": "https://github.com/NodeBB/nodebb-english"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "formly-js/angular-formly-website",
+        "url": "https://github.com/formly-js/angular-formly-website"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "domeide/domeide.github.io",
+        "url": "https://github.com/domeide/domeide.github.io"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-default",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-default"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/gatsby-devday-calendar",
+        "url": "https://github.com/devdayit/gatsby-devday-calendar"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gajus/react-css-modules",
+        "url": "https://github.com/gajus/react-css-modules"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "js-org/js.org",
+        "url": "https://github.com/js-org/js.org"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    }
+  ],
+  "merged": [
+    {
+      "title": "Update README.md",
+      "url": "https://github.com/gajus/react-css-modules/pull/67",
+      "mergedAt": "2015-12-18T11:32:59Z",
+      "repository": {
+        "nameWithOwner": "gajus/react-css-modules",
+        "url": "https://github.com/gajus/react-css-modules",
+        "isPrivate": false,
+        "stargazerCount": 5153,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/973543?s=80&u=00847b4ebb892b1c5c6e424ec741bd9bf2786cb1&v=4"
+        }
+      }
+    },
+    {
+      "title": "changed title",
+      "url": "https://github.com/devdayit/devday/pull/1",
+      "mergedAt": "2015-11-06T11:59:32Z",
+      "repository": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday",
+        "isPrivate": false,
+        "stargazerCount": 9,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Added support for NotFoundRoute, Converted CJSX utils to JSX, Started moving from CoffeeScript to ES6",
+      "url": "https://github.com/gatsbyjs/gatsby/pull/37",
+      "mergedAt": "2015-10-03T19:44:28Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55913,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Converted default CJSX wrappers to JSX",
+      "url": "https://github.com/gatsbyjs/gatsby/pull/35",
+      "mergedAt": "2015-09-15T21:17:08Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55913,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Converted to ES6, JSX",
+      "url": "https://github.com/gatsbyjs/gatsby-starter-default/pull/1",
+      "mergedAt": "2015-09-13T22:32:16Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-default",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-default",
+        "isPrivate": false,
+        "stargazerCount": 1394,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Converted CoffeeScript and CJSX to ES6 and JSX",
+      "url": "https://github.com/gatsbyjs/gatsby-starter-documentation/pull/1",
+      "mergedAt": "2015-09-13T22:27:40Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-documentation",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-documentation",
+        "isPrivate": false,
+        "stargazerCount": 65,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Added Babel dependency and configuration for building from ES6 codebase",
+      "url": "https://github.com/gatsbyjs/gatsby/pull/31",
+      "mergedAt": "2015-09-11T17:17:17Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55913,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Converted CoffeeScript and CJSX to ES6 and JSX",
+      "url": "https://github.com/gatsbyjs/gatsby-starter-blog/pull/1",
+      "mergedAt": "2015-09-11T17:13:23Z",
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
+        "url": "https://github.com/gatsbyjs/gatsby-starter-blog",
+        "isPrivate": false,
+        "stargazerCount": 3503,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "typo",
+      "url": "https://github.com/domeide/domeide.github.io/pull/1",
+      "mergedAt": "2015-06-17T09:58:49Z",
+      "repository": {
+        "nameWithOwner": "domeide/domeide.github.io",
+        "url": "https://github.com/domeide/domeide.github.io",
+        "isPrivate": false,
+        "stargazerCount": 109,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/11489492?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "typo",
+      "url": "https://github.com/formly-js/angular-formly-website/pull/32",
+      "mergedAt": "2015-06-09T13:45:45Z",
+      "repository": {
+        "nameWithOwner": "formly-js/angular-formly-website",
+        "url": "https://github.com/formly-js/angular-formly-website",
+        "isPrivate": false,
+        "stargazerCount": 18,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/8561755?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update openshift.rst",
+      "url": "https://github.com/NodeBB/nodebb-english/pull/26",
+      "mergedAt": "2015-02-01T14:48:53Z",
+      "repository": {
+        "nameWithOwner": "NodeBB/nodebb-english",
+        "url": "https://github.com/NodeBB/nodebb-english",
+        "isPrivate": false,
+        "stargazerCount": 16,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/4449608?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "auto-mate",
+      "nameWithOwner": "gesposito/auto-mate",
+      "url": "https://github.com/gesposito/auto-mate",
+      "owner": "gesposito",
+      "description": "JS  is your (auto)mate",
+      "language": "HTML",
+      "isArchived": true,
+      "createdAt": "2015-03-01T21:59:29Z"
+    },
+    {
+      "name": "bare-webpack",
+      "nameWithOwner": "gesposito/bare-webpack",
+      "url": "https://github.com/gesposito/bare-webpack",
+      "owner": "gesposito",
+      "description": "Babel, React and webpack",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2015-08-13T12:31:17Z"
+    },
+    {
+      "name": "ftw-npm",
+      "nameWithOwner": "gesposito/ftw-npm",
+      "url": "https://github.com/gesposito/ftw-npm",
+      "owner": "gesposito",
+      "description": "I'll Follow and twit about npm registry _changes for you, human.",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2015-08-29T19:53:15Z"
+    },
+    {
+      "name": "codemotion_milan_2015_data",
+      "nameWithOwner": "gesposito/codemotion_milan_2015_data",
+      "url": "https://github.com/gesposito/codemotion_milan_2015_data",
+      "owner": "gesposito",
+      "description": "Data from",
+      "language": null,
+      "isArchived": true,
+      "createdAt": "2015-11-07T10:33:45Z"
+    },
+    {
+      "name": "CodemotionMilan2015",
+      "nameWithOwner": "gesposito/CodemotionMilan2015",
+      "url": "https://github.com/gesposito/CodemotionMilan2015",
+      "owner": "gesposito",
+      "description": "Codemotion Milan 2015 Conference App",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2015-11-17T20:44:01Z"
+    },
+    {
+      "name": "native",
+      "nameWithOwner": "gesposito/native",
+      "url": "https://github.com/gesposito/native",
+      "owner": "gesposito",
+      "description": "It's time to go Native (with JavaScript and React Native)",
+      "language": "Objective-C",
+      "isArchived": true,
+      "createdAt": "2015-11-17T20:46:14Z"
+    }
+  ],
+  "released": [],
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 8, 0, 0, 0, 3, 0, 5, 1, 0, 0, 1, 12, 3, 10, 1, 1, 2, 0, 0, 0, 1, 0, 6, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 11, 0, 32, 2, 0, 0, 0, 2, 4, 0, 8, 0, 10, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

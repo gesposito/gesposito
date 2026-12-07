@@ -1,0 +1,330 @@
+{
+  "year": 2017,
+  "final": true,
+  "totals": {
+    "public": 69,
+    "private": 22
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/graphql-day",
+        "url": "https://github.com/gesposito/graphql-day"
+      },
+      "commits": 9,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app"
+      },
+      "commits": 7,
+      "prs": 11,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/serverless-crud",
+        "url": "https://github.com/gesposito/serverless-crud"
+      },
+      "commits": 7,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/gatsby-devday-calendar",
+        "url": "https://github.com/devdayit/gatsby-devday-calendar"
+      },
+      "commits": 6,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/germ-client",
+        "url": "https://github.com/gesposito/germ-client"
+      },
+      "commits": 4,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/germ-sql",
+        "url": "https://github.com/gesposito/germ-sql"
+      },
+      "commits": 4,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "teamdigitale/teamdigitale.governo.it",
+        "url": "https://github.com/teamdigitale/teamdigitale.governo.it"
+      },
+      "commits": 4,
+      "prs": 3,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday"
+      },
+      "commits": 4,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/germ-nosql",
+        "url": "https://github.com/gesposito/germ-nosql"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "italia/developers.italia.it",
+        "url": "https://github.com/italia/developers.italia.it"
+      },
+      "commits": 0,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "philipshurpik/react-native-source-maps",
+        "url": "https://github.com/philipshurpik/react-native-source-maps"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    }
+  ],
+  "merged": [
+    {
+      "title": "[#149408599] Add readable version to Login/Profile screens",
+      "url": "https://github.com/pagopa/io-app/pull/34",
+      "mergedAt": "2017-08-26T10:18:18Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#149390457] Add support for source maps in Error Analytics",
+      "url": "https://github.com/pagopa/io-app/pull/33",
+      "mergedAt": "2017-08-09T11:39:06Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update styling for custom signatures",
+      "url": "https://github.com/teamdigitale/teamdigitale.governo.it/pull/188",
+      "mergedAt": "2017-08-03T10:58:39Z",
+      "repository": {
+        "nameWithOwner": "teamdigitale/teamdigitale.governo.it",
+        "url": "https://github.com/teamdigitale/teamdigitale.governo.it",
+        "isPrivate": false,
+        "stargazerCount": 13,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25081492?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update permalinks for custom signatures ",
+      "url": "https://github.com/teamdigitale/teamdigitale.governo.it/pull/187",
+      "mergedAt": "2017-08-03T10:19:29Z",
+      "repository": {
+        "nameWithOwner": "teamdigitale/teamdigitale.governo.it",
+        "url": "https://github.com/teamdigitale/teamdigitale.governo.it",
+        "isPrivate": false,
+        "stargazerCount": 13,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25081492?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add custom signatures",
+      "url": "https://github.com/teamdigitale/teamdigitale.governo.it/pull/186",
+      "mergedAt": "2017-08-03T10:10:32Z",
+      "repository": {
+        "nameWithOwner": "teamdigitale/teamdigitale.governo.it",
+        "url": "https://github.com/teamdigitale/teamdigitale.governo.it",
+        "isPrivate": false,
+        "stargazerCount": 13,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25081492?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#148927817] Improve Mixpanel custom properties in Login events",
+      "url": "https://github.com/pagopa/io-app/pull/32",
+      "mergedAt": "2017-07-24T10:16:01Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#147188999] Upgrade React Native framework",
+      "url": "https://github.com/pagopa/io-app/pull/31",
+      "mergedAt": "2017-07-13T07:18:50Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#148019361] Add analytics for SPID login",
+      "url": "https://github.com/pagopa/io-app/pull/29",
+      "mergedAt": "2017-07-12T13:38:39Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#147188999] Upgrade React Native framework",
+      "url": "https://github.com/pagopa/io-app/pull/30",
+      "mergedAt": "2017-07-10T13:43:03Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#147805691] Add MixPanel support",
+      "url": "https://github.com/pagopa/io-app/pull/25",
+      "mergedAt": "2017-07-10T13:41:15Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "[#148019251] Add analytics for app state changes",
+      "url": "https://github.com/pagopa/io-app/pull/28",
+      "mergedAt": "2017-07-10T13:40:01Z",
+      "repository": {
+        "nameWithOwner": "pagopa/io-app",
+        "url": "https://github.com/pagopa/io-app",
+        "isPrivate": false,
+        "stargazerCount": 713,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/57742367?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "serverless-crud",
+      "nameWithOwner": "gesposito/serverless-crud",
+      "url": "https://github.com/gesposito/serverless-crud",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2017-01-02T11:06:15Z"
+    },
+    {
+      "name": "graphql-day",
+      "nameWithOwner": "gesposito/graphql-day",
+      "url": "https://github.com/gesposito/graphql-day",
+      "owner": "gesposito",
+      "description": "Accompanying code for my talk",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2017-11-25T17:41:52Z"
+    },
+    {
+      "name": "germ-sql",
+      "nameWithOwner": "gesposito/germ-sql",
+      "url": "https://github.com/gesposito/germ-sql",
+      "owner": "gesposito",
+      "description": "germ stands for GraphQL, Express, Redis, MySQL",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2017-12-04T16:40:32Z"
+    },
+    {
+      "name": "germ-nosql",
+      "nameWithOwner": "gesposito/germ-nosql",
+      "url": "https://github.com/gesposito/germ-nosql",
+      "owner": "gesposito",
+      "description": "germ stands for GraphQL, Express, Redis, MongoDB",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2017-12-04T16:48:28Z"
+    },
+    {
+      "name": "germ-client",
+      "nameWithOwner": "gesposito/germ-client",
+      "url": "https://github.com/gesposito/germ-client",
+      "owner": "gesposito",
+      "description": "germ stands for GraphQL, Express, Redis, (MySQL|MongoDB)",
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2017-12-04T16:49:03Z"
+    }
+  ],
+  "released": [],
+  "days": [0, 5, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 6, 2, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 2, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 2, 2, 0, 1, 0, 0, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

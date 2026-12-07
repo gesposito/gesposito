@@ -1,0 +1,202 @@
+{
+  "year": 2020,
+  "final": true,
+  "totals": {
+    "public": 218,
+    "private": 419
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/action-junit-annotations",
+        "url": "https://github.com/gesposito/action-junit-annotations"
+      },
+      "commits": 83,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/action-workflow-retry",
+        "url": "https://github.com/gesposito/action-workflow-retry"
+      },
+      "commits": 43,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/action-report-checks",
+        "url": "https://github.com/gesposito/action-report-checks"
+      },
+      "commits": 31,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/action-workflow-jobs-reporter",
+        "url": "https://github.com/gesposito/action-workflow-jobs-reporter"
+      },
+      "commits": 27,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday"
+      },
+      "commits": 17,
+      "prs": 3,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/gatsby-devday-events",
+        "url": "https://github.com/devdayit/gatsby-devday-events"
+      },
+      "commits": 4,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "marcellomontemagno/react-ufo",
+        "url": "https://github.com/marcellomontemagno/react-ufo"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "necolas/react-native-web",
+        "url": "https://github.com/necolas/react-native-web"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "expo/expo",
+        "url": "https://github.com/expo/expo"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    }
+  ],
+  "merged": [
+    {
+      "title": "Bump react-scripts from 0.9.5 to 3.4.0",
+      "url": "https://github.com/devdayit/devday/pull/19",
+      "mergedAt": "2020-03-01T10:51:24Z",
+      "repository": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday",
+        "isPrivate": false,
+        "stargazerCount": 9,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update logo fonts",
+      "url": "https://github.com/devdayit/devday/pull/18",
+      "mergedAt": "2020-03-01T10:23:35Z",
+      "repository": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday",
+        "isPrivate": false,
+        "stargazerCount": 9,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add syntax highlighting in README.md",
+      "url": "https://github.com/marcellomontemagno/react-ufo/pull/1",
+      "mergedAt": "2020-02-11T00:31:12Z",
+      "repository": {
+        "nameWithOwner": "marcellomontemagno/react-ufo",
+        "url": "https://github.com/marcellomontemagno/react-ufo",
+        "isPrivate": false,
+        "stargazerCount": 84,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/10496578?s=80&u=1406b18ae940486c2b0a006a258b0fc08e599d7d&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update YouTube channel's url",
+      "url": "https://github.com/devdayit/devday/pull/16",
+      "mergedAt": "2020-01-31T14:15:52Z",
+      "repository": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday",
+        "isPrivate": false,
+        "stargazerCount": 9,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "action-report-checks",
+      "nameWithOwner": "gesposito/action-report-checks",
+      "url": "https://github.com/gesposito/action-report-checks",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2020-06-15T11:54:35Z"
+    },
+    {
+      "name": "action-workflow-retry",
+      "nameWithOwner": "gesposito/action-workflow-retry",
+      "url": "https://github.com/gesposito/action-workflow-retry",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2020-09-15T09:57:17Z"
+    },
+    {
+      "name": "action-junit-annotations",
+      "nameWithOwner": "gesposito/action-junit-annotations",
+      "url": "https://github.com/gesposito/action-junit-annotations",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2020-09-18T12:52:10Z"
+    },
+    {
+      "name": "action-workflow-jobs-reporter",
+      "nameWithOwner": "gesposito/action-workflow-jobs-reporter",
+      "url": "https://github.com/gesposito/action-workflow-jobs-reporter",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": true,
+      "createdAt": "2020-09-23T10:20:20Z"
+    }
+  ],
+  "released": [],
+  "days": [0, 1, 1, 0, 0, 0, 1, 3, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 3, 2, 0, 0, 0, 2, 2, 0, 4, 0, 3, 4, 2, 7, 3, 1, 0, 0, 5, 3, 1, 2, 4, 0, 0, 3, 3, 3, 3, 3, 0, 2, 2, 3, 0, 1, 6, 0, 8, 4, 3, 3, 2, 1, 6, 4, 1, 3, 0, 1, 1, 2, 4, 1, 2, 0, 0, 3, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 3, 8, 5, 0, 0, 1, 3, 1, 1, 0, 0, 0, 2, 3, 2, 2, 2, 0, 0, 1, 2, 3, 1, 2, 0, 0, 2, 2, 3, 1, 1, 0, 0, 3, 2, 2, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 2, 3, 0, 0, 1, 1, 1, 0, 1, 0, 0, 2, 2, 0, 0, 0, 0, 0, 2, 1, 1, 2, 2, 0, 0, 25, 2, 2, 0, 2, 6, 0, 1, 5, 4, 4, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 2, 1, 1, 1, 0, 6, 3, 1, 3, 0, 1, 0, 0, 2, 1, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 0, 0, 1, 1, 1, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 2, 1, 2, 1, 0, 0, 2, 9, 9, 11, 40, 0, 0, 59, 2, 28, 5, 6, 0, 0, 3, 2, 2, 1, 6, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 2, 1, 0, 1, 2, 0, 0, 0, 1, 0, 3, 2, 0, 0, 3, 5, 1, 0, 4, 0, 0, 4, 1, 4, 5, 0, 0, 0, 1, 2, 1, 1, 2, 0, 0, 2, 4, 3, 0, 4, 0, 0, 4, 2, 1, 2, 1, 0, 0, 8, 1, 1, 1, 2, 0, 0, 3, 2, 3, 1, 0, 0, 0, 1, 1, 3, 0, 0, 1, 0, 0, 1, 9, 4]
+}

@@ -1,0 +1,162 @@
+{
+  "year": 2021,
+  "final": true,
+  "totals": {
+    "public": 102,
+    "private": 1014
+  },
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/next-jsonresume",
+        "url": "https://github.com/gesposito/next-jsonresume"
+      },
+      "commits": 56,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday"
+      },
+      "commits": 16,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/next-wildcard",
+        "url": "https://github.com/gesposito/next-wildcard"
+      },
+      "commits": 15,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "PostHog/posthog.com",
+        "url": "https://github.com/PostHog/posthog.com"
+      },
+      "commits": 3,
+      "prs": 3,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/netlify-functions-proxy",
+        "url": "https://github.com/devdayit/netlify-functions-proxy"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "devdayit/gatsby-devday-events",
+        "url": "https://github.com/devdayit/gatsby-devday-events"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "webpack/style-loader",
+        "url": "https://github.com/webpack/style-loader"
+      },
+      "commits": 1,
+      "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    }
+  ],
+  "merged": [
+    {
+      "title": "Update style-loader README.md",
+      "url": "https://github.com/webpack/style-loader/pull/533",
+      "mergedAt": "2021-08-18T12:54:02Z",
+      "repository": {
+        "nameWithOwner": "webpack/style-loader",
+        "url": "https://github.com/webpack/style-loader",
+        "isPrivate": false,
+        "stargazerCount": 1666,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/2105791?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Improve Lighthouse performance for ContributorAvatars",
+      "url": "https://github.com/PostHog/posthog.com/pull/1392",
+      "mergedAt": "2021-05-21T08:32:13Z",
+      "repository": {
+        "nameWithOwner": "PostHog/posthog.com",
+        "url": "https://github.com/PostHog/posthog.com",
+        "isPrivate": false,
+        "stargazerCount": 1195,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/60330232?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update `Working with Design` link in design.md",
+      "url": "https://github.com/PostHog/posthog.com/pull/1330",
+      "mergedAt": "2021-05-10T08:36:28Z",
+      "repository": {
+        "nameWithOwner": "PostHog/posthog.com",
+        "url": "https://github.com/PostHog/posthog.com",
+        "isPrivate": false,
+        "stargazerCount": 1195,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/60330232?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Update training budget link in benefits.md",
+      "url": "https://github.com/PostHog/posthog.com/pull/1285",
+      "mergedAt": "2021-05-03T08:49:13Z",
+      "repository": {
+        "nameWithOwner": "PostHog/posthog.com",
+        "url": "https://github.com/PostHog/posthog.com",
+        "isPrivate": false,
+        "stargazerCount": 1195,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/60330232?s=80&v=4"
+        }
+      }
+    }
+  ],
+  "created": [
+    {
+      "name": "next-wildcard",
+      "nameWithOwner": "gesposito/next-wildcard",
+      "url": "https://github.com/gesposito/next-wildcard",
+      "owner": "gesposito",
+      "description": null,
+      "language": "JavaScript",
+      "isArchived": false,
+      "createdAt": "2021-04-27T09:53:38Z"
+    },
+    {
+      "name": "next-jsonresume",
+      "nameWithOwner": "gesposito/next-jsonresume",
+      "url": "https://github.com/gesposito/next-jsonresume",
+      "owner": "gesposito",
+      "description": "A JSON Resume renderer in React (Next.js)",
+      "language": "JavaScript",
+      "isArchived": false,
+      "createdAt": "2021-05-25T16:58:40Z"
+    }
+  ],
+  "released": [],
+  "days": [4, 2, 5, 1, 1, 5, 2, 6, 5, 1, 6, 3, 5, 2, 5, 7, 4, 2, 1, 1, 1, 3, 0, 0, 0, 1, 1, 2, 6, 1, 1, 1, 3, 3, 3, 3, 1, 3, 4, 3, 8, 3, 3, 0, 0, 0, 4, 1, 3, 0, 0, 8, 0, 2, 2, 1, 1, 2, 0, 1, 5, 0, 7, 8, 0, 0, 2, 3, 0, 0, 3, 0, 0, 0, 5, 6, 4, 3, 2, 2, 2, 3, 0, 1, 3, 0, 2, 0, 2, 0, 6, 7, 0, 0, 3, 2, 2, 4, 4, 0, 0, 2, 1, 0, 3, 2, 2, 3, 2, 1, 2, 3, 2, 6, 0, 3, 15, 1, 2, 2, 0, 0, 4, 2, 0, 1, 1, 1, 0, 3, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 9, 0, 0, 0, 16, 19, 22, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 3, 16, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 3, 1, 0, 0, 4, 8, 8, 11, 8, 7, 0, 4, 5, 12, 13, 11, 0, 0, 4, 11, 2, 1, 8, 0, 0, 0, 7, 9, 4, 4, 0, 0, 10, 3, 16, 7, 10, 1, 0, 2, 8, 10, 10, 7, 13, 1, 12, 13, 18, 7, 15, 0, 0, 4, 1, 2, 2, 11, 0, 0, 0, 11, 7, 1, 3, 3, 0, 2, 6, 7, 4, 16, 0, 0, 5, 6, 4, 3, 25, 5, 0, 3, 8, 8, 16, 11, 0, 6, 15, 5, 9, 4, 3, 0, 0, 0, 0, 3, 4, 2, 0, 0, 7, 0, 2, 3, 1, 0, 0, 7, 5, 10, 6, 3, 0, 0, 7, 4, 0, 8, 10, 0, 0, 2, 5, 5, 9, 1, 3, 0, 4, 3, 12, 3, 3, 0, 0, 1, 4, 4, 20, 14]
+}
