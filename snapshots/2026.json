@@ -2,8 +2,8 @@
   "year": 2026,
   "final": false,
   "totals": {
-    "public": 4083,
-    "private": 10594
+    "public": 4094,
+    "private": 10640
   },
   "activity": [
     {
@@ -11,8 +11,8 @@
         "nameWithOwner": "gesposito/mobile-agent",
         "url": "https://github.com/gesposito/mobile-agent"
       },
-      "commits": 2528,
-      "prs": 57,
+      "commits": 2535,
+      "prs": 60,
       "issues": 0,
       "reviews": 0
     },
@@ -111,7 +111,7 @@
         "nameWithOwner": "gesposito/gesposito",
         "url": "https://github.com/gesposito/gesposito"
       },
-      "commits": 13,
+      "commits": 14,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -434,7 +434,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 794,
+        "stargazerCount": 795,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -448,7 +448,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 794,
+        "stargazerCount": 795,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -462,7 +462,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 794,
+        "stargazerCount": 795,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -476,7 +476,7 @@
         "nameWithOwner": "fabon-f/temporal-polyfill-lite",
         "url": "https://github.com/fabon-f/temporal-polyfill-lite",
         "isPrivate": false,
-        "stargazerCount": 114,
+        "stargazerCount": 115,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/8928378?s=80&u=c1633200ec40870a5853c08025e69b93c038f775&v=4"
         }
@@ -804,6 +804,17 @@
       }
     },
     {
+      "tagName": "v0.1.0-alpha.1",
+      "url": "https://github.com/gesposito/mobile-agent/releases/tag/v0.1.0-alpha.1",
+      "publishedAt": "2026-11-05T14:10:47Z",
+      "repo": {
+        "name": "mobile-agent",
+        "nameWithOwner": "gesposito/mobile-agent",
+        "url": "https://github.com/gesposito/mobile-agent",
+        "owner": "gesposito"
+      }
+    },
+    {
       "tagName": "v0.1.0",
       "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.1.0",
       "publishedAt": "2026-11-28T08:51:30Z",
@@ -846,7 +857,18 @@
         "url": "https://github.com/pipevals/workflow-walker",
         "owner": "pipevals"
       }
+    },
+    {
+      "tagName": "v0.1.0-alpha.2",
+      "url": "https://github.com/gesposito/mobile-agent/releases/tag/v0.1.0-alpha.2",
+      "publishedAt": "2026-12-09T13:37:06Z",
+      "repo": {
+        "name": "mobile-agent",
+        "nameWithOwner": "gesposito/mobile-agent",
+        "url": "https://github.com/gesposito/mobile-agent",
+        "owner": "gesposito"
+      }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 14, 5, 17, 12, 0, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 13, 17, 0, 6, 16, 14, 4, 4, 19, 30, 15, 4, 14, 14, 5, 14, 3, 11, 18, 40, 28, 41, 19, 16, 23, 10, 23, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 74, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 16, 83, 82, 104, 103, 59, 270, 53, 75, 32, 138, 60, 69, 74, 88, 260, 221, 164, 119, 99, 119, 53, 43, 43, 81, 41, 59, 182, 63, 109, 152, 92, 95, 114, 200, 653, 101, 87, 59, 82, 160, 86, 86, 120, 88, 268, 265, 288, 209, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 57, 60, 12, 47, 147, 134, 101, 88, 74, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 66, 91, 184, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 160, 177, 35, 55, 234, 62, 34, 68, 44, 109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 14, 5, 17, 12, 0, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 13, 17, 0, 6, 16, 14, 4, 4, 19, 30, 15, 4, 14, 14, 5, 14, 3, 11, 18, 40, 28, 41, 19, 16, 23, 10, 23, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 74, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 16, 83, 82, 104, 103, 59, 270, 53, 75, 32, 138, 60, 69, 74, 88, 260, 221, 164, 119, 99, 119, 53, 43, 43, 81, 41, 59, 182, 63, 109, 152, 92, 95, 114, 200, 653, 101, 87, 59, 82, 160, 86, 86, 120, 88, 268, 265, 288, 209, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 57, 60, 12, 47, 147, 134, 101, 88, 74, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 66, 91, 184, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 160, 177, 35, 55, 234, 62, 34, 68, 44, 120, 14, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }

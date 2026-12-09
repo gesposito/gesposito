@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="106" viewBox="0 0 400 106" role="img" aria-label="mobile-agent: Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step. Rust. Created Sep 27. 2,528 commits in 2026.">
-<title>mobile-agent: Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step. Rust. Created Sep 27. 2,528 commits in 2026.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="106" viewBox="0 0 400 106" role="img" aria-label="mobile-agent: Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step. Rust. Created Sep 27. 2,535 commits in 2026.">
+<title>mobile-agent: Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step. Rust. Created Sep 27. 2,535 commits in 2026.</title>
 <foreignObject x="0" y="0" width="400" height="106">
 <div xmlns="http://www.w3.org/1999/xhtml" class="card repo" style="width:400px;height:106px">
 <style><![CDATA[
@@ -21,7 +21,7 @@ code { font: 400 0.92em var(--mono); }
 .repo .meta > i { flex: none; width: 8px; height: 8px; border-radius: 4px; }
 .repo .meta em { margin-left: auto; font-style: normal; }
 ]]></style>
-<div class="name"><b>mobile-agent</b></div><p>Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step</p><div class="meta"><i style="background:#dea584"></i><span>Rust</span><span>·</span><span>Created Sep 27</span><em>2,528 commits in 2026</em></div>
+<div class="name"><b>mobile-agent</b></div><p>Experimental, pre-release. Drives Android devices and emulators, iOS Simulators and iPhones for AI agents: a daemon with a live mirror of every screen, a CLI and an MCP server, built around the latency of each tap-and-observe step</p><div class="meta"><i style="background:#dea584"></i><span>Rust</span><span>·</span><span>Created Sep 27</span><em>2,535 commits in 2026</em></div>
 </div>
 </foreignObject>
 </svg>
