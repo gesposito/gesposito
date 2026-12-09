@@ -54,7 +54,7 @@
       "title": "Latest releases",
       "limit": 5,
       "maxAgeDays": 365,
-      "prereleases": false
+      "prereleases": true
     },
     "contributions": {
       "enabled": true,
@@ -75,7 +75,7 @@
     "dir": "reviews",
     "since": null,
     "topRepos": 10,
-    "prereleases": false,
+    "prereleases": true,
     "cards": ["year", "dial", "history", "heatmap"],
     "style": "images"
   }
