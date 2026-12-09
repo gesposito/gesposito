@@ -224,7 +224,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55913,
+        "stargazerCount": 55916,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -238,7 +238,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55913,
+        "stargazerCount": 55916,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -280,7 +280,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55913,
+        "stargazerCount": 55916,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -405,6 +405,29 @@
       "createdAt": "2015-11-17T20:46:14Z"
     }
   ],
-  "released": [],
+  "released": [
+    {
+      "tagName": "v0.0.1",
+      "url": "https://github.com/gesposito/bare-webpack/releases/tag/v0.0.1",
+      "publishedAt": "2015-08-15T08:22:33Z",
+      "repo": {
+        "name": "bare-webpack",
+        "nameWithOwner": "gesposito/bare-webpack",
+        "url": "https://github.com/gesposito/bare-webpack",
+        "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "v0.0.1",
+      "url": "https://github.com/gesposito/ftw-npm/releases/tag/v0.0.1",
+      "publishedAt": "2015-09-03T18:44:52Z",
+      "repo": {
+        "name": "ftw-npm",
+        "nameWithOwner": "gesposito/ftw-npm",
+        "url": "https://github.com/gesposito/ftw-npm",
+        "owner": "gesposito"
+      }
+    }
+  ],
   "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 8, 0, 0, 0, 3, 0, 5, 1, 0, 0, 1, 12, 3, 10, 1, 1, 2, 0, 0, 0, 1, 0, 6, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 11, 0, 32, 2, 0, 0, 0, 2, 4, 0, 8, 0, 10, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
