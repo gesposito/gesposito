@@ -2,8 +2,8 @@
   "year": 2026,
   "final": false,
   "totals": {
-    "public": 4098,
-    "private": 11638
+    "public": 4220,
+    "private": 11970
   },
   "activity": [
     {
@@ -68,6 +68,16 @@
     },
     {
       "repo": {
+        "nameWithOwner": "portable-markdown/pmd-rs",
+        "url": "https://github.com/portable-markdown/pmd-rs"
+      },
+      "commits": 103,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
         "nameWithOwner": "gesposito/agent-librarian",
         "url": "https://github.com/gesposito/agent-librarian"
       },
@@ -118,10 +128,30 @@
     },
     {
       "repo": {
+        "nameWithOwner": "portable-markdown/pmd-web",
+        "url": "https://github.com/portable-markdown/pmd-web"
+      },
+      "commits": 9,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
         "nameWithOwner": "gesposito/launchjob",
         "url": "https://github.com/gesposito/launchjob"
       },
       "commits": 8,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/site",
+        "url": "https://github.com/portable-markdown/site"
+      },
+      "commits": 7,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -158,32 +188,22 @@
     },
     {
       "repo": {
+        "nameWithOwner": "portable-markdown/spec",
+        "url": "https://github.com/portable-markdown/spec"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill"
       },
       "commits": 3,
       "prs": 3,
       "issues": 3,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "newrelic/newrelic-browser-agent",
-        "url": "https://github.com/newrelic/newrelic-browser-agent"
-      },
-      "commits": 2,
-      "prs": 2,
-      "issues": 2,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "gesposito/jest-idle-restart-repro",
-        "url": "https://github.com/gesposito/jest-idle-restart-repro"
-      },
-      "commits": 2,
-      "prs": 0,
-      "issues": 0,
       "reviews": 0
     },
     {
@@ -208,10 +228,20 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/vision-ocr",
-        "url": "https://github.com/gesposito/vision-ocr"
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent"
       },
-      "commits": 1,
+      "commits": 2,
+      "prs": 2,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/jest-idle-restart-repro",
+        "url": "https://github.com/gesposito/jest-idle-restart-repro"
+      },
+      "commits": 2,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -223,6 +253,16 @@
       },
       "commits": 1,
       "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/vision-ocr",
+        "url": "https://github.com/gesposito/vision-ocr"
+      },
+      "commits": 1,
+      "prs": 0,
       "issues": 0,
       "reviews": 0
     },
@@ -420,7 +460,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -434,7 +474,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 795,
+        "stargazerCount": 796,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -448,7 +488,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 795,
+        "stargazerCount": 796,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -462,7 +502,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 795,
+        "stargazerCount": 796,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -518,7 +558,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -532,7 +572,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -546,7 +586,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -560,7 +600,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -574,7 +614,7 @@
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx",
         "isPrivate": false,
-        "stargazerCount": 28205,
+        "stargazerCount": 28204,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
         }
@@ -870,5 +910,5 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 14, 5, 17, 12, 0, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 14, 3, 11, 18, 40, 28, 41, 19, 16, 23, 10, 23, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 74, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 57, 125, 12, 47, 151, 144, 101, 88, 74, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 66, 91, 184, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 160, 183, 35, 55, 305, 210, 97, 68, 44, 170, 14, 104, 340, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 14, 5, 17, 12, 0, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 14, 3, 11, 18, 40, 28, 41, 19, 16, 23, 10, 23, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 74, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 57, 125, 12, 47, 151, 144, 101, 88, 74, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 66, 91, 184, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 160, 183, 35, 55, 305, 210, 97, 68, 44, 170, 14, 115, 450, 333, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
