@@ -9,7 +9,7 @@
 
 `bun generate` rewrites those blocks from GitHub data, draws the images they
 use into `assets/`, and writes one file per year to `reviews/`. A workflow runs
-it every day and commits what changed. Move a pair of markers to move its
+it four times a day and commits what changed. Move a pair of markers to move its
 section, and delete the pair to drop it.
 
 ## Commands
@@ -252,7 +252,7 @@ A run asks GitHub only about the years whose snapshot is missing or was taken
 before the year ended, which after the first run means this year alone. The
 snapshot of a year that is over is taken once more, marked final, and then never
 again. So the past keeps what GitHub knew at the time, even for a repository
-that is renamed or deleted later, and a daily run stays short.
+that is renamed or deleted later, and each run stays short.
 
 `--refresh` takes a final snapshot again on purpose: after changing
 `privateContributions`, `orgs` or `exclude`, which decide what a snapshot holds,

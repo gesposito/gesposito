@@ -1,8 +1,10 @@
 name: Update profile
 
 on:
+  # GitHub starts a scheduled run late, up to most of a day, and may drop one:
+  # four a day keep the profile within hours of the latest push.
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "23 */6 * * *"
   workflow_dispatch:
     inputs:
       year:
