@@ -196,23 +196,9 @@
         "nameWithOwner": "gajus/react-css-modules",
         "url": "https://github.com/gajus/react-css-modules",
         "isPrivate": false,
-        "stargazerCount": 5153,
+        "stargazerCount": 5152,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/973543?s=80&u=00847b4ebb892b1c5c6e424ec741bd9bf2786cb1&v=4"
-        }
-      }
-    },
-    {
-      "title": "changed title",
-      "url": "https://github.com/devdayit/devday/pull/1",
-      "mergedAt": "2015-11-06T11:59:32Z",
-      "repository": {
-        "nameWithOwner": "devdayit/devday",
-        "url": "https://github.com/devdayit/devday",
-        "isPrivate": false,
-        "stargazerCount": 9,
-        "owner": {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
         }
       }
     },
@@ -224,7 +210,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55916,
+        "stargazerCount": 55910,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -238,7 +224,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55916,
+        "stargazerCount": 55910,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -252,7 +238,7 @@
         "nameWithOwner": "gatsbyjs/gatsby-starter-default",
         "url": "https://github.com/gatsbyjs/gatsby-starter-default",
         "isPrivate": false,
-        "stargazerCount": 1394,
+        "stargazerCount": 1393,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -266,7 +252,7 @@
         "nameWithOwner": "gatsbyjs/gatsby-starter-documentation",
         "url": "https://github.com/gatsbyjs/gatsby-starter-documentation",
         "isPrivate": false,
-        "stargazerCount": 65,
+        "stargazerCount": 64,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -280,7 +266,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55916,
+        "stargazerCount": 55910,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -294,7 +280,7 @@
         "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
         "url": "https://github.com/gatsbyjs/gatsby-starter-blog",
         "isPrivate": false,
-        "stargazerCount": 3503,
+        "stargazerCount": 3501,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -373,6 +359,16 @@
       "language": "JavaScript",
       "isArchived": true,
       "createdAt": "2015-08-29T19:53:15Z"
+    },
+    {
+      "name": "devday",
+      "nameWithOwner": "devdayit/devday",
+      "url": "https://github.com/devdayit/devday",
+      "owner": "devdayit",
+      "description": "DevDay's website",
+      "language": "JavaScript",
+      "isArchived": false,
+      "createdAt": "2015-11-06T11:51:44Z"
     },
     {
       "name": "codemotion_milan_2015_data",

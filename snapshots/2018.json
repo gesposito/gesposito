@@ -578,7 +578,7 @@
         "nameWithOwner": "circleci/circleci-docs",
         "url": "https://github.com/circleci/circleci-docs",
         "isPrivate": false,
-        "stargazerCount": 847,
+        "stargazerCount": 846,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/1231870?s=80&v=4"
         }
@@ -695,6 +695,76 @@
       "language": "JavaScript",
       "isArchived": true,
       "createdAt": "2018-09-14T09:21:09Z"
+    },
+    {
+      "name": "netlify-functions-proxy",
+      "nameWithOwner": "devdayit/netlify-functions-proxy",
+      "url": "https://github.com/devdayit/netlify-functions-proxy",
+      "owner": "devdayit",
+      "description": "API proxy prossimi eventi Meetup",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-10-13T08:35:38Z"
+    },
+    {
+      "name": "gatsby-devday-events",
+      "nameWithOwner": "devdayit/gatsby-devday-events",
+      "url": "https://github.com/devdayit/gatsby-devday-events",
+      "owner": "devdayit",
+      "description": "Calendario prossimi eventi Meetup",
+      "language": "CSS",
+      "isArchived": false,
+      "createdAt": "2018-10-13T09:41:18Z"
+    },
+    {
+      "name": "devday-salerno",
+      "nameWithOwner": "devdayit/devday-salerno",
+      "url": "https://github.com/devdayit/devday-salerno",
+      "owner": "devdayit",
+      "description": "salerno.devday.it",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-11-11T11:12:48Z"
+    },
+    {
+      "name": "devday-napoli",
+      "nameWithOwner": "devdayit/devday-napoli",
+      "url": "https://github.com/devdayit/devday-napoli",
+      "owner": "devdayit",
+      "description": "napoli.devday.it",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-11-11T11:13:16Z"
+    },
+    {
+      "name": "devday-caserta",
+      "nameWithOwner": "devdayit/devday-caserta",
+      "url": "https://github.com/devdayit/devday-caserta",
+      "owner": "devdayit",
+      "description": "caserta.devday.it",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-11-11T11:13:27Z"
+    },
+    {
+      "name": "devday-benevento",
+      "nameWithOwner": "devdayit/devday-benevento",
+      "url": "https://github.com/devdayit/devday-benevento",
+      "owner": "devdayit",
+      "description": "benevento.devday.it",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-11-11T11:13:39Z"
+    },
+    {
+      "name": "devday-avellino",
+      "nameWithOwner": "devdayit/devday-avellino",
+      "url": "https://github.com/devdayit/devday-avellino",
+      "owner": "devdayit",
+      "description": "avellino.devday.it",
+      "language": "HTML",
+      "isArchived": false,
+      "createdAt": "2018-11-11T11:13:53Z"
     }
   ],
   "released": [

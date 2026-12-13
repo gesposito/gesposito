@@ -78,8 +78,8 @@
     },
     {
       "repo": {
-        "nameWithOwner": "necolas/react-native-web",
-        "url": "https://github.com/necolas/react-native-web"
+        "nameWithOwner": "react/react-native-web",
+        "url": "https://github.com/react/react-native-web"
       },
       "commits": 0,
       "prs": 0,
@@ -99,34 +99,6 @@
   ],
   "merged": [
     {
-      "title": "Bump react-scripts from 0.9.5 to 3.4.0",
-      "url": "https://github.com/devdayit/devday/pull/19",
-      "mergedAt": "2020-03-01T10:51:24Z",
-      "repository": {
-        "nameWithOwner": "devdayit/devday",
-        "url": "https://github.com/devdayit/devday",
-        "isPrivate": false,
-        "stargazerCount": 9,
-        "owner": {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
-        }
-      }
-    },
-    {
-      "title": "Update logo fonts",
-      "url": "https://github.com/devdayit/devday/pull/18",
-      "mergedAt": "2020-03-01T10:23:35Z",
-      "repository": {
-        "nameWithOwner": "devdayit/devday",
-        "url": "https://github.com/devdayit/devday",
-        "isPrivate": false,
-        "stargazerCount": 9,
-        "owner": {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
-        }
-      }
-    },
-    {
       "title": "Add syntax highlighting in README.md",
       "url": "https://github.com/marcellomontemagno/react-ufo/pull/1",
       "mergedAt": "2020-02-11T00:31:12Z",
@@ -137,20 +109,6 @@
         "stargazerCount": 84,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/10496578?s=80&u=1406b18ae940486c2b0a006a258b0fc08e599d7d&v=4"
-        }
-      }
-    },
-    {
-      "title": "Update YouTube channel's url",
-      "url": "https://github.com/devdayit/devday/pull/16",
-      "mergedAt": "2020-01-31T14:15:52Z",
-      "repository": {
-        "nameWithOwner": "devdayit/devday",
-        "url": "https://github.com/devdayit/devday",
-        "isPrivate": false,
-        "stargazerCount": 9,
-        "owner": {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/25240493?s=80&v=4"
         }
       }
     }

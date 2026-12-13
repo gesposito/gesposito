@@ -216,7 +216,7 @@
         "nameWithOwner": "kwhitley/apicache",
         "url": "https://github.com/kwhitley/apicache",
         "isPrivate": false,
-        "stargazerCount": 1248,
+        "stargazerCount": 1247,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/865416?s=80&u=0ef1f6695bb574194177db9bec7c52a1db05e732&v=4"
         }
@@ -230,7 +230,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55913,
+        "stargazerCount": 55910,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -258,7 +258,7 @@
         "nameWithOwner": "gatsbyjs/gatsby-starter-blog",
         "url": "https://github.com/gatsbyjs/gatsby-starter-blog",
         "isPrivate": false,
-        "stargazerCount": 3503,
+        "stargazerCount": 3501,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -272,7 +272,7 @@
         "nameWithOwner": "gatsbyjs/gatsby",
         "url": "https://github.com/gatsbyjs/gatsby",
         "isPrivate": false,
-        "stargazerCount": 55913,
+        "stargazerCount": 55910,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
         }
@@ -309,6 +309,16 @@
       "language": "JavaScript",
       "isArchived": true,
       "createdAt": "2016-03-14T09:27:30Z"
+    },
+    {
+      "name": "paddock",
+      "nameWithOwner": "nutcore/paddock",
+      "url": "https://github.com/nutcore/paddock",
+      "owner": "nutcore",
+      "description": "Up and Running development environment built with `parse-server` and `docker`",
+      "language": "JavaScript",
+      "isArchived": false,
+      "createdAt": "2016-04-05T22:46:15Z"
     },
     {
       "name": "ES6",
@@ -361,6 +371,17 @@
         "nameWithOwner": "gesposito/native",
         "url": "https://github.com/gesposito/native",
         "owner": "gesposito"
+      }
+    },
+    {
+      "tagName": "novembre2015",
+      "url": "https://github.com/devdayit/devday/releases/tag/novembre2015",
+      "publishedAt": "2016-02-14T14:14:58Z",
+      "repo": {
+        "name": "devday",
+        "nameWithOwner": "devdayit/devday",
+        "url": "https://github.com/devdayit/devday",
+        "owner": "devdayit"
       }
     },
     {
