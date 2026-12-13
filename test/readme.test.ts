@@ -282,6 +282,21 @@ describe("visual styles", () => {
     );
   });
 
+  test("projects as columns: a name without a language keeps in line with the others", () => {
+    const repos = [repo("app", { language: "Rust" }), repo("spec", { language: null })];
+    const groups = [{ title: "All", repos: ["app", "spec"] }];
+    const { lines } = section(
+      "projects",
+      { sections: { projects: { style: "columns", groups } } },
+      {
+        repos,
+      },
+    );
+    expect(lines).toContain(
+      '<td valign="top"><img src="assets/lang/rust.svg" width="10" height="10" alt=""> <a href="https://github.com/octo/app">app</a><br><img src="assets/no-language.svg" width="10" height="10" alt=""> <a href="https://github.com/octo/spec">spec</a></td>',
+    );
+  });
+
   test("contributions as a table: avatar, latest pull request, how many", () => {
     const merged = [
       pr("big/lib", 3, "2026-11-13T00:00:00Z", { title: "fix: `a[0]` <b>", stars: 28204 }),

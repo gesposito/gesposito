@@ -1084,6 +1084,14 @@ describe("buildAssets", () => {
     ]);
   });
 
+  test("an empty dot, when a repository has no language", () => {
+    const plain = { ...data, repos: [...repos, repo("spec", { language: null })] };
+    const off = config({ sections: { activity: { enabled: false } } });
+    const assets = buildAssets(off, plain, NOW);
+    expect([...assets.keys()].sort()).toEqual([...dots, "assets/no-language.svg"]);
+    expect(assets.get("assets/no-language.svg")).not.toContain("circle");
+  });
+
   test("no cards when the section is off", () => {
     const off = config({ sections: { activity: { enabled: false } } });
     expect([...buildAssets(off, data, NOW).keys()].sort()).toEqual(dots);

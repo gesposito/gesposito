@@ -354,6 +354,12 @@ export function languageDot(color: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="${attr(color)}"/></svg>\n`;
 }
 
+/** An empty dot, for a repository without one in a column of dots. */
+export const NO_DOT = "assets/no-language.svg";
+
+export const noDot = () =>
+  '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"/>\n';
+
 /** Where the dot of a language lives, or null for a language without a colour. */
 export function languageDotPath(repo: Pick<Repo, "language" | "languageColor">): string | null {
   if (!repo.language || !repo.languageColor) return null;
@@ -392,6 +398,7 @@ export function buildAssets(config: Config, data: CardData, now: Date): Map<stri
   })) {
     const path = languageDotPath(repo);
     if (path && repo.languageColor) assets.set(path, languageDot(repo.languageColor));
+    else assets.set(NO_DOT, noDot());
   }
   return assets;
 }

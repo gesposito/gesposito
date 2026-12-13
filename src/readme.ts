@@ -3,6 +3,7 @@ import {
   type CardData,
   gallery,
   languageDotPath,
+  NO_DOT,
   recentCards,
   upstreamCards,
   WIDE,
@@ -173,7 +174,9 @@ function projectColumns(groups: { title: string; repos: Repo[] }[], config: Conf
               ? `&nbsp;${stars(repo.stargazerCount).replace(" ", "&nbsp;")}`
               : "";
           const name = link(repo.url, html(repoLabel(repo, config.user)));
-          return `${dot(repo)}${name}${count}`;
+          // An empty dot keeps a name without a language in line with the others.
+          const blank = `<img src="${NO_DOT}" width="10" height="10" alt=""> `;
+          return `${dot(repo) || blank}${name}${count}`;
         });
         return `<td valign="top">${repos.join("<br>")}</td>`;
       }),
