@@ -37,12 +37,17 @@ or of the wrong type, stops the run with a message that names it.
 | Option                 | Default              | Meaning                                                                      |
 | :--------------------- | :------------------- | :--------------------------------------------------------------------------- |
 | `user`                 | the repository owner | Whose profile this is                                                        |
-| `orgs`                 | `[]`                 | Organizations whose public repositories count as yours                       |
+| `orgs`                 | `[]`                 | Organizations whose public repositories you worked on count as yours         |
 | `exclude.repos`        | `[]`                 | Names, `owner/name` pairs or globs (`*-repro`) never shown, reviews included |
 | `exclude.archived`     | `true`               | Keep archived repositories out of the README. Reviews always include them    |
 | `privateContributions` | `false`              | Count contributions to private repositories. See below                       |
 | `descriptionLength`    | `120`                | Cut descriptions at this length. `0` keeps them whole                        |
 | `headingLevel`         | `3`                  | Heading level of the section titles                                          |
+
+Only public repositories are ever read. Of an organization, a repository counts
+as yours once you have committed to it or opened a pull request in it, in any
+year: an organization you belong to holds the work of others too. Pull requests
+merged in it are no longer "merged upstream".
 
 Every section under `sections` takes `enabled` and `title`, and a section with
 an empty title has no heading:

@@ -31,7 +31,7 @@ import {
   viewerLogin,
 } from "./github.ts";
 import { fillReadme } from "./readme.ts";
-import { upstreamGroups } from "./repos.ts";
+import { ownWork, upstreamGroups } from "./repos.ts";
 import { renderReview, yearsToBuild } from "./review.ts";
 import {
   parseSnapshot,
@@ -80,7 +80,6 @@ for (const [year, text] of await yearFiles(join(root, SNAPSHOTS), "json")) {
 }
 
 const owners = [config.user, ...config.orgs];
-const repos = owners.flatMap(fetchRepos);
 
 // The first year is known from the snapshots once they exist.
 const first =
@@ -92,6 +91,12 @@ const first =
 const refresh = flags.refresh ? (flags["all-years"] ? "all" : [only as number]) : undefined;
 const stale = yearsToFetch({ first, thisYear, snapshots, refresh });
 const totals = fetchTotals(config.user, stale, config.privateContributions);
+const fresh = new Map(stale.map((year) => [year, fetchActivity(owners, year)]));
+// What the user worked on, in any year, before the snapshots name its new repositories.
+const repos = ownWork(owners.flatMap(fetchRepos), config.user, [
+  ...[...snapshots.values()].flatMap((s) => s.activity),
+  ...[...fresh.values()].flat(),
+]);
 for (const year of stale) {
   const counted = totals.find((t) => t.year === year);
   const snapshot = takeSnapshot(config, {
@@ -99,7 +104,7 @@ for (const year of stale) {
     final: year < thisYear,
     totals: counted ?? { public: 0, private: 0 },
     days: counted?.days,
-    activity: fetchActivity(owners, year),
+    activity: fresh.get(year) ?? [],
     merged: searchMergedPRs(owners, `${year}-01-01..${year}-12-31`),
     repos,
   });

@@ -28,7 +28,7 @@ import {
   searchMergedPRs,
   viewerLogin,
 } from "./github.ts";
-import { upstreamGroups } from "./repos.ts";
+import { ownWork, upstreamGroups } from "./repos.ts";
 import { parseSnapshot } from "./snapshot.ts";
 
 const root = resolve(import.meta.dir, "..");
@@ -63,9 +63,15 @@ if (!fetched.commits) {
   await Bun.write(cache, JSON.stringify(fetched));
 }
 
+const years = (await Promise.all(snapshots)).sort((a, b) => a.year - b.year);
 const data: CardData = {
   ...fetched,
-  snapshots: (await Promise.all(snapshots)).sort((a, b) => a.year - b.year),
+  repos: ownWork(
+    fetched.repos,
+    config.user,
+    years.flatMap((s) => s.activity),
+  ),
+  snapshots: years,
 };
 const activity = activityCards(config, data, now, ACTIVITY_CARDS);
 const recent = recentCards(config, data, now);

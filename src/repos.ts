@@ -1,6 +1,6 @@
 import type { Config } from "./config.ts";
 import { globToRegex } from "./format.ts";
-import type { PullRequest, Release, Repo, RepoRef } from "./github.ts";
+import type { Activity, PullRequest, Release, Repo, RepoRef } from "./github.ts";
 
 type Named = Pick<Repo, "name" | "nameWithOwner">;
 
@@ -18,6 +18,23 @@ export function isHidden(repo: Named, config: Config): boolean {
     repo.nameWithOwner.toLowerCase() === `${config.user}/${config.user}`.toLowerCase() ||
     repo.name === ".github" ||
     config.exclude.repos.some((pattern) => matches(repo, pattern))
+  );
+}
+
+/**
+ * The repositories that are the user's own work: all of their own, and those of
+ * an organization that they committed to or opened a pull request in, in any
+ * year. An organization they only belong to has the work of others too.
+ */
+export function ownWork(repos: Repo[], user: string, activity: Iterable<Activity>): Repo[] {
+  const worked = new Set<string>();
+  for (const row of activity) {
+    if (row.commits + row.prs > 0) worked.add(row.repo.nameWithOwner.toLowerCase());
+  }
+  return repos.filter(
+    (repo) =>
+      repo.owner.toLowerCase() === user.toLowerCase() ||
+      worked.has(repo.nameWithOwner.toLowerCase()),
   );
 }
 
