@@ -16,7 +16,7 @@ import { parseArgs } from "node:util";
 
 import { Glob } from "bun";
 
-import { buildAssets, GAP, gapImage, renderBoth, reviewCards } from "./cards/index.ts";
+import { buildAssets, GAP, gapImage, renderBoth, reviewCards, shareCards } from "./cards/index.ts";
 import { needsCommitTimes, parseConfig } from "./config.ts";
 import { daysBefore } from "./format.ts";
 import {
@@ -119,33 +119,6 @@ for (const { year, days } of fetchTotals(config.user, dayless, config.privateCon
 }
 
 const chart = { repos, snapshots: [...snapshots.values()].sort((a, b) => a.year - b.year) };
-const warned = new Set<string>();
-
-// Reviews before the README, so that it can link every year that has one.
-const dir = join(root, config.reviews.dir);
-const existing = await yearFiles(dir, "md");
-if (config.reviews.enabled) {
-  for (const year of yearsToBuild({ first, thisYear, existing, all: flags["all-years"], only })) {
-    const snapshot = snapshots.get(year);
-    const cards = snapshot ? reviewCards(config, chart, snapshot, now) : undefined;
-    const review = snapshot ? renderReview(config, snapshot, cards) : null;
-    if (!review) continue;
-    await Bun.write(join(dir, `${year}.md`), review);
-    // The images of a review live next to it, and are drawn again only with it.
-    rmSync(join(dir, "assets", String(year)), { recursive: true, force: true });
-    for (const [path, content] of [...(cards?.activity ?? []), ...(cards?.created ?? [])].flatMap(
-      renderBoth,
-    )) {
-      await Bun.write(join(dir, path), content);
-    }
-    if (cards?.activity.length || cards?.created.length)
-      await Bun.write(join(dir, GAP), gapImage());
-    for (const warning of cards?.warnings ?? []) warned.add(`reviews: ${warning}`);
-    existing.set(year, review);
-    console.log(`${config.reviews.dir}/${year}.md`);
-  }
-}
-for (const warning of warned) console.warn(`warning: ${warning}`);
 
 const { contributions } = config.sections;
 const since = daysBefore(now, contributions.sinceDays).toISOString().slice(0, 10);
@@ -162,15 +135,42 @@ const commits = needsCommitTimes(config)
       now.toISOString(),
     )
   : undefined;
-const data = {
+const cardData = {
   ...chart,
   commits,
   merged,
   avatars: await fetchImages(shown.map(({ repo }) => repo.owner.avatarUrl)),
-  years: [...existing.keys()],
 };
+// The README's cards before the reviews, which show the ones they share.
+const assets = buildAssets(config, cardData, now);
+const warned = new Set<string>();
 
-const assets = buildAssets(config, data, now);
+// Reviews before the README, so that it can link every year that has one.
+const dir = join(root, config.reviews.dir);
+const existing = await yearFiles(dir, "md");
+if (config.reviews.enabled) {
+  for (const year of yearsToBuild({ first, thisYear, existing, all: flags["all-years"], only })) {
+    const snapshot = snapshots.get(year);
+    if (!snapshot) continue;
+    const cards = reviewCards(config, chart, snapshot, now);
+    const shared = shareCards(cards.activity, snapshot, assets, relative(dir, root));
+    const review = renderReview(config, snapshot, { ...cards, activity: shared.cards });
+    if (!review) continue;
+    await Bun.write(join(dir, `${year}.md`), review);
+    // The images of a review live next to it, and are drawn again only with it.
+    rmSync(join(dir, "assets", String(year)), { recursive: true, force: true });
+    for (const [path, content] of [...shared.own, ...cards.created].flatMap(renderBoth)) {
+      await Bun.write(join(dir, path), content);
+    }
+    if (cards.activity.length || cards.created.length) await Bun.write(join(dir, GAP), gapImage());
+    for (const warning of cards.warnings) warned.add(`reviews: ${warning}`);
+    existing.set(year, review);
+    console.log(`${config.reviews.dir}/${year}.md`);
+  }
+}
+for (const warning of warned) console.warn(`warning: ${warning}`);
+
+const data = { ...cardData, years: [...existing.keys()] };
 for (const [path, content] of assets) await Bun.write(join(root, path), content);
 // An image that no card draws any more would stay in the repository for good.
 const drawn = new Glob("assets/**/*.svg").scan({ cwd: root, absolute: true });

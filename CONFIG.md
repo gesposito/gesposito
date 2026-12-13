@@ -282,6 +282,9 @@ it is the record, and text can be searched and followed.
 - The images of a review are in `reviews/assets/<year>/`, next to it. They are
   drawn when the review is written and removed with it, so a final review keeps
   its images as it keeps its text.
+- The review of the running year shows the README's own file of a card that
+  the README draws the same, rather than a copy that would change with it every
+  day. It gets its own copies when the year is over.
 - A year that is over is drawn as seen from its last day, from the snapshots up
   to it.
 - A year with fewer than seven days of contributions gets no card drawn from

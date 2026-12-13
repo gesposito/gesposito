@@ -27,6 +27,7 @@ import {
   QUIET_YEAR,
   recentCards,
   reviewCards,
+  shareCards,
   SIZES,
   upstreamCards,
 } from "../src/cards/index.ts";
@@ -992,6 +993,40 @@ describe("reviewCards", () => {
     expect(activity.map((card) => card.name)).toEqual(["year"]);
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toStartWith('the "records" card is drawn from the count of each day');
+  });
+});
+
+describe("shareCards", () => {
+  const sharing = (table: boolean) =>
+    config({
+      ...options,
+      sections: { activity: { cards: ["year", "history"], table } },
+      reviews: { cards: ["year", "history", "records"] },
+    });
+  const running = snapshots.find((s) => s.year === 2026) as (typeof snapshots)[number];
+  const share = (over: ReturnType<typeof sharing>, of = running) =>
+    shareCards(reviewCards(over, data, of, NOW).activity, of, buildAssets(over, data, NOW), "..");
+
+  test("the running year's review shows the cards the README draws the same", () => {
+    const { cards, own } = share(sharing(false));
+    expect(cards.map((card) => card.file)).toEqual([
+      "../assets/year",
+      "../assets/history",
+      "assets/2026/records",
+    ]);
+    expect(own.map((card) => card.file)).toEqual(["assets/2026/records"]);
+  });
+
+  // The README's history says its numbers are in the table under it; the review's says them.
+  test("a card the README draws otherwise stays the review's", () => {
+    const { own } = share(sharing(true));
+    expect(own.map((card) => card.file)).toEqual(["assets/2026/history", "assets/2026/records"]);
+  });
+
+  test("a year that is over keeps every card of its own", () => {
+    const { cards, own } = share(sharing(false), { ...running, final: true });
+    expect(own).toEqual(cards);
+    expect(own).toHaveLength(3);
   });
 });
 

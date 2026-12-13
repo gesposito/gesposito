@@ -260,6 +260,33 @@ export function reviewCards(
   return { activity: placed, created, warnings };
 }
 
+/**
+ * The cards of the running year's review that the README draws the same, at
+ * the README's files: copies would change with it every day. A year that is
+ * over keeps its own, as the README moves on. `root` leads from the reviews to
+ * the README. `own` are the cards the review still draws.
+ */
+export function shareCards(
+  cards: Placed[],
+  snapshot: Pick<Snapshot, "final">,
+  assets: Map<string, string>,
+  root: string,
+): { cards: Placed[]; own: Placed[] } {
+  const own: Placed[] = [];
+  const shown = cards.map((card) => {
+    const file = `assets/${card.file.slice(card.file.lastIndexOf("/") + 1)}`;
+    const same =
+      !snapshot.final &&
+      renderBoth(card).every(
+        ([path, svg]) => assets.get(file + path.slice(card.file.length)) === svg,
+      );
+    if (same) return { ...card, file: `${root}/${file}` };
+    own.push(card);
+    return card;
+  });
+  return { cards: shown, own };
+}
+
 // Two cards to a row where the window is wide, one where it is narrow, and in
 // both cases from one edge of the page to the other. Markdown on GitHub has no
 // styles to do that with, so it is done with what a <picture> can do: a
