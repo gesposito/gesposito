@@ -1,6 +1,6 @@
 {
   "user": "gesposito",
-  "orgs": ["pipevals"],
+  "orgs": ["pipevals", "portable-markdown"],
   "exclude": {
     "repos": ["*-repro", "nextjs-detached-flush-orphan"],
     "archived": true
@@ -46,6 +46,15 @@
         {
           "title": "macOS and CLI",
           "repos": ["notes-tui", "vision-ocr", "launchjob"]
+        },
+        {
+          "title": "Portable Markdown",
+          "repos": [
+            "portable-markdown/spec",
+            "portable-markdown/pmd-rs",
+            "portable-markdown/pmd-web",
+            "portable-markdown/site"
+          ]
         }
       ]
     },
