@@ -4,7 +4,7 @@
 import { Avatar } from "@ui-sdk/react/avatar";
 import { Fragment, type ReactNode } from "react";
 
-import { count, date, number, plural, stars } from "../format.ts";
+import { count, counted, date, number, plural, stars } from "../format.ts";
 import type { PullRequest, Repo, RepoRef } from "../github.ts";
 import type { Drawn } from "./activity.tsx";
 import { Sparkline, SparklinePoint } from "./parts/sparkline.ts";
@@ -79,7 +79,7 @@ export function repoCard(repo: CardRepo, options: RepoCardOptions): Drawn {
   const said = [
     description,
     language,
-    starred ? plural(repo.stargazerCount, "star") : "",
+    starred ? counted(repo.stargazerCount, "star") : "",
     pushed,
     created,
     archived,
@@ -119,6 +119,6 @@ export function upstreamCard(
       </div>
     </>
   );
-  const label = `${repo.nameWithOwner}, ${plural(repo.stargazerCount, "star")}: ${plural(prs.length, "pull request")} merged${latest ? `, the latest "${latest.title}"` : ""}.`;
+  const label = `${repo.nameWithOwner}, ${counted(repo.stargazerCount, "star")}: ${plural(prs.length, "pull request")} merged${latest ? `, the latest "${latest.title}"` : ""}.`;
   return { name: "row", node, label };
 }

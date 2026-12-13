@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { count, date, esc, globToRegex, plural, sub, truncate } from "../src/format.ts";
+import { count, counted, date, esc, globToRegex, plural, sub, truncate } from "../src/format.ts";
 import { NOW } from "./fixtures.ts";
 
 describe("globToRegex", () => {
@@ -46,6 +46,13 @@ test("count rounds large numbers", () => {
   expect(count(950)).toBe("950");
   expect(count(1234)).toBe("1.2k");
   expect(count(28204)).toBe("28k");
+});
+
+test("counted says in words what count writes", () => {
+  expect(counted(1, "star")).toBe("1 star");
+  expect(counted(950, "star")).toBe("950 stars");
+  expect(counted(1234, "star")).toBe("1.2 thousand stars");
+  expect(counted(28204, "star")).toBe("28 thousand stars");
 });
 
 test("plural", () => {

@@ -387,6 +387,10 @@ describe("the cards of the days", () => {
     // The legend shows every shade, whatever the counts.
     expect(cells(legend)).toEqual(["0", "1", "2", "3", "4", "5"]);
     expect(svg).toContain("Week by week since 2025");
+    // Without the count of the year, which grows every day while no cell changes.
+    expect(card?.label).toBe(
+      "Contributions week by week, 2025 to 2026, as a grid with a row per year and a darker cell for a busier week. The busiest year is 2026.",
+    );
   });
 
   test("years without days are left out, and none of them is no card", () => {
@@ -765,6 +769,12 @@ describe("upstreamCard", () => {
       `<span data-slot="avatar" data-loading-status="idle"><img data-slot="avatar-image" src="${avatar}" alt=""/></span>`,
     );
     expect(markup(render(second as Drawn))).not.toContain("avatar");
+  });
+
+  test("says the stars as the card shows them", () => {
+    expect(first?.label).toBe(
+      'big/lib, 28 thousand stars: 2 pull requests merged, the latest "Fix `parse` of <a>".',
+    );
   });
 
   test("links to the merged pull requests, and is named after the project", () => {

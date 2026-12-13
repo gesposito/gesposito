@@ -252,7 +252,7 @@ export function heatmapCard(years: YearDays[], now: Date): Drawn | null {
     </Heatmap>
   );
   const busiest = rows.reduce((best, y) => (total(y.days) > total(best.days) ? y : best), first);
-  const label = `Contributions week by week, ${first.year} to ${last.year}, as a grid with a row per year and a darker cell for a busier week. The busiest year is ${busiest.year}, with ${plural(total(busiest.days), "contribution")}.`;
+  const label = `Contributions week by week, ${first.year} to ${last.year}, as a grid with a row per year and a darker cell for a busier week. The busiest year is ${busiest.year}.`;
   return { name: "heatmap", node, label };
 }
 

@@ -32,6 +32,13 @@ export function count(n: number): string {
 
 export const stars = (n: number) => `★ ${count(n)}`;
 
+/**
+ * As `count` writes it, in words, for a label: "28 thousand stars". The exact
+ * number would change the image every day while the card shows the same.
+ */
+export const counted = (n: number, one: string, many = `${one}s`) =>
+  n >= 1000 ? `${count(n).slice(0, -1)} thousand ${many}` : plural(n, one, many);
+
 export const number = (n: number) => n.toLocaleString("en-US");
 
 export const plural = (n: number, one: string, many = `${one}s`) =>
