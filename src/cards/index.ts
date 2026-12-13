@@ -166,23 +166,23 @@ export function recentCards(config: Config, data: CardData, now: Date): Placed[]
       year,
       now,
     });
-    return { ...drawn, ...SIZES.repo, file: repoFile("recent", repo), href: repo.url };
+    return { ...drawn, ...SIZES.repo, file: repoFile("assets/recent", repo), href: repo.url };
   });
 }
 
 /**
  * The card of a repository is named after it, not after its place: when the
- * order changes, only the README does. No owner has two hyphens in a row.
+ * order changes, only the page does. No owner has two hyphens in a row.
  */
-const repoFile = (section: string, repo: Pick<RepoRef, "nameWithOwner">) =>
-  `assets/${section}/${repo.nameWithOwner.toLowerCase().replace("/", "--")}`;
+const repoFile = (dir: string, repo: Pick<RepoRef, "nameWithOwner">) =>
+  `${dir}/${repo.nameWithOwner.toLowerCase().replace("/", "--")}`;
 
 export function upstreamCards(config: Config, data: CardData): Placed[] {
   return upstreamGroups(data.merged, config).map(({ repo, prs }) => {
     const drawn = upstreamCard(repo, prs, { avatar: data.avatars?.[repo.owner.avatarUrl] });
     // The card leads to the pull requests themselves.
     const href = mergedBy(repo, config.user);
-    return { ...drawn, ...SIZES.upstream, file: repoFile("upstream", repo), href };
+    return { ...drawn, ...SIZES.upstream, file: repoFile("assets/upstream", repo), href };
   });
 }
 
@@ -236,7 +236,7 @@ export function reviewCards(
       r.language && r.languageColor ? [[r.language, r.languageColor]] : [],
     ),
   );
-  const created = snapshot.created.map((repo, i) => {
+  const created = snapshot.created.map((repo) => {
     const active = snapshot.activity.find(
       (a) => a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
     );
@@ -255,7 +255,7 @@ export function reviewCards(
         now: at,
       },
     );
-    return { ...drawn, ...SIZES.repo, file: `${dir}/repo-${i + 1}`, href: repo.url };
+    return { ...drawn, ...SIZES.repo, file: repoFile(dir, repo), href: repo.url };
   });
   return { activity: placed, created, warnings };
 }

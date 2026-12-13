@@ -938,11 +938,11 @@ describe("reviewCards", () => {
     expect(dial?.label).toEndWith("; and 3 more repositories with 276 commits.");
   });
 
-  test("a card per repository made in the year, with what the snapshot knows of it", () => {
+  test("a card per repository made in the year, named after it, with what the snapshot knows of it", () => {
     const { created } = of(2026);
     expect(created.map((card) => [card.file, card.href])).toEqual([
-      ["assets/2026/repo-1", "https://github.com/octo/app"],
-      ["assets/2026/repo-2", "https://github.com/octo/site"],
+      ["assets/2026/octo--app", "https://github.com/octo/app"],
+      ["assets/2026/octo--site", "https://github.com/octo/site"],
     ]);
     const svg = markup(
       renderCard(created[0]?.node, { className: "repo", ...SIZES.repo, theme: light, label: "" }),

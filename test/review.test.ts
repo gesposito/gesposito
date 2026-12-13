@@ -138,7 +138,7 @@ describe("renderReview", () => {
         ...rows(
           [
             shown(
-              "assets/2026/repo-1",
+              "assets/2026/octo--app",
               "app: About app. TypeScript. Created Mar 1. 12 commits in 2026.",
               768,
               "https://github.com/octo/app",
