@@ -406,13 +406,13 @@ describe("sections as images", () => {
       ...rows(
         [
           shown(
-            "assets/recent-1",
+            "assets/recent/octo--agent",
             "agent: About agent. TypeScript. 8 stars. Pushed Dec 6.",
             1100,
             "https://github.com/octo/agent",
           ),
           shown(
-            "assets/recent-2",
+            "assets/recent/octo--notes",
             "notes: About notes. TypeScript. Pushed Dec 5.",
             1100,
             "https://github.com/octo/notes",
@@ -431,7 +431,7 @@ describe("sections as images", () => {
       ...rows(
         [
           shown(
-            "assets/upstream-1",
+            "assets/upstream/big--lib",
             "big/lib, 100 stars: 2 pull requests merged, the latest &quot;Fix 2&quot;.",
             1100,
             "https://github.com/big/lib/pulls?q=is%3Apr%20is%3Amerged%20author%3Aocto",

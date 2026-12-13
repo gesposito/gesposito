@@ -713,9 +713,26 @@ describe("repoCard", () => {
     expect(markup(render(plain as Drawn))).not.toContain("sparkline");
   });
 
-  test("links to the repository, and is named by its place", () => {
-    expect(first).toMatchObject({ file: "assets/recent-1", href: "https://github.com/octo/app" });
-    expect(second).toMatchObject({ file: "assets/recent-2", href: "https://github.com/octo/site" });
+  test("links to the repository, and is named after it", () => {
+    expect(first).toMatchObject({
+      file: "assets/recent/octo--app",
+      href: "https://github.com/octo/app",
+    });
+    expect(second).toMatchObject({
+      file: "assets/recent/octo--site",
+      href: "https://github.com/octo/site",
+    });
+  });
+
+  // Named by place, a push to the last repository rewrote every card before it.
+  test("keeps its file when the order changes", () => {
+    const pushed = repos.map((r) =>
+      r.name === "site"
+        ? { ...r, nameWithOwner: "Octo/Site", pushedAt: "2026-12-08T00:00:00Z" }
+        : r,
+    );
+    const files = recentCards(everyCard, { ...data, repos: pushed }, NOW).map((card) => card.file);
+    expect(files.slice(0, 2)).toEqual(["assets/recent/octo--site", "assets/recent/octo--app"]);
   });
 
   test("shows only what the config asks for", () => {
@@ -750,10 +767,14 @@ describe("upstreamCard", () => {
     expect(markup(render(second as Drawn))).not.toContain("avatar");
   });
 
-  test("links to the merged pull requests", () => {
+  test("links to the merged pull requests, and is named after the project", () => {
     expect(first?.href).toBe(
       "https://github.com/big/lib/pulls?q=is%3Apr%20is%3Amerged%20author%3Aocto",
     );
+    expect([first?.file, second?.file]).toEqual([
+      "assets/upstream/big--lib",
+      "assets/upstream/small--tool",
+    ]);
   });
 
   test("as many projects as the limit, and all of them when it is 0", () => {
@@ -809,8 +830,8 @@ describe("a card in a page", () => {
   test("is two pictures, of which the window shows one, inside the link of the card", () => {
     expect(html).toBe(
       '<a href="https://github.com/big/lib/pulls?q=is%3Apr%20is%3Amerged%20author%3Aocto">' +
-        '<picture><source media="not all and (min-width: 1100px)" srcset="assets/gap.svg" width="0"><source media="(prefers-color-scheme: dark)" srcset="assets/upstream-1-dark.svg" width="49.55%"><img src="assets/upstream-1-light.svg" width="49.55%" alt=""></picture>' +
-        '<picture><source media="(min-width: 1100px)" srcset="assets/gap.svg" width="0"><source media="(prefers-color-scheme: dark)" srcset="assets/upstream-1-dark.svg" width="100%"><img src="assets/upstream-1-light.svg" width="100%" alt="Say &quot;hi&quot;"></picture>' +
+        '<picture><source media="not all and (min-width: 1100px)" srcset="assets/gap.svg" width="0"><source media="(prefers-color-scheme: dark)" srcset="assets/upstream/big--lib-dark.svg" width="49.55%"><img src="assets/upstream/big--lib-light.svg" width="49.55%" alt=""></picture>' +
+        '<picture><source media="(min-width: 1100px)" srcset="assets/gap.svg" width="0"><source media="(prefers-color-scheme: dark)" srcset="assets/upstream/big--lib-dark.svg" width="100%"><img src="assets/upstream/big--lib-light.svg" width="100%" alt="Say &quot;hi&quot;"></picture>' +
         "</a>",
     );
   });
@@ -1009,12 +1030,12 @@ describe("buildAssets", () => {
     expect([...buildAssets(images, data, NOW).keys()].sort()).toEqual([
       "assets/gap.svg",
       ...dots,
-      "assets/recent-1-dark.svg",
-      "assets/recent-1-light.svg",
-      "assets/upstream-1-dark.svg",
-      "assets/upstream-1-light.svg",
-      "assets/upstream-2-dark.svg",
-      "assets/upstream-2-light.svg",
+      "assets/recent/octo--app-dark.svg",
+      "assets/recent/octo--app-light.svg",
+      "assets/upstream/big--lib-dark.svg",
+      "assets/upstream/big--lib-light.svg",
+      "assets/upstream/small--tool-dark.svg",
+      "assets/upstream/small--tool-light.svg",
     ]);
   });
 

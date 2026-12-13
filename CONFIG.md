@@ -209,7 +209,9 @@ front of each language, in the colour GitHub gives it. The dots are files in
 
 Everything in `assets/` is written by `bun generate`, which also removes the
 images that no card draws any more: change the drawing in `src/cards/`, not the
-files.
+files. The card of a repository is named after it, as in
+`assets/recent/owner--name-dark.svg`, so a card that changes place keeps its
+file and only the README changes.
 
 ## Private contributions
 

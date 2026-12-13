@@ -4,7 +4,7 @@
 import type { ActivityCard, Config } from "../config.ts";
 import { DAY_CARDS } from "../config.ts";
 import { attr, slug } from "../format.ts";
-import type { PullRequest, Repo } from "../github.ts";
+import type { PullRequest, Repo, RepoRef } from "../github.ts";
 import { mergedBy, recentRepos, repoLabel, upstreamGroups, visible } from "../repos.ts";
 import type { Snapshot } from "../snapshot.ts";
 import {
@@ -153,7 +153,7 @@ export function activityCards(
 export function recentCards(config: Config, data: CardData, now: Date): Placed[] {
   const year = now.getUTCFullYear();
   const activity = snapshotOf(data, year).activity;
-  return recentRepos(data.repos, config).map((repo, i) => {
+  return recentRepos(data.repos, config).map((repo) => {
     const commits = activity.find(
       (a) => a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
     );
@@ -166,17 +166,23 @@ export function recentCards(config: Config, data: CardData, now: Date): Placed[]
       year,
       now,
     });
-    // Named by place, not by repository, so that no file is left behind.
-    return { ...drawn, ...SIZES.repo, file: `assets/recent-${i + 1}`, href: repo.url };
+    return { ...drawn, ...SIZES.repo, file: repoFile("recent", repo), href: repo.url };
   });
 }
 
+/**
+ * The card of a repository is named after it, not after its place: when the
+ * order changes, only the README does. No owner has two hyphens in a row.
+ */
+const repoFile = (section: string, repo: Pick<RepoRef, "nameWithOwner">) =>
+  `assets/${section}/${repo.nameWithOwner.toLowerCase().replace("/", "--")}`;
+
 export function upstreamCards(config: Config, data: CardData): Placed[] {
-  return upstreamGroups(data.merged, config).map(({ repo, prs }, i) => {
+  return upstreamGroups(data.merged, config).map(({ repo, prs }) => {
     const drawn = upstreamCard(repo, prs, { avatar: data.avatars?.[repo.owner.avatarUrl] });
     // The card leads to the pull requests themselves.
     const href = mergedBy(repo, config.user);
-    return { ...drawn, ...SIZES.upstream, file: `assets/upstream-${i + 1}`, href };
+    return { ...drawn, ...SIZES.upstream, file: repoFile("upstream", repo), href };
   });
 }
 
