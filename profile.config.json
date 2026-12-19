@@ -74,6 +74,15 @@
       "minStars": 0,
       "exclude": []
     },
+    "issues": {
+      "enabled": true,
+      "title": "Issues filed",
+      "style": "images",
+      "limit": 0,
+      "sinceDays": 365,
+      "minStars": 0,
+      "exclude": []
+    },
     "reviews": {
       "enabled": true,
       "title": "Year in review"

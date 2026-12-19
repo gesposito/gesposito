@@ -61,6 +61,9 @@
 </p>
 <!-- profile:contributions:end -->
 
+<!-- profile:issues:start -->
+<!-- profile:issues:end -->
+
 <!-- profile:releases:start -->
 ### Latest releases
 
