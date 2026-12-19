@@ -396,5 +396,97 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 5, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 9, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 4, 0, 2, 2, 2, 6, 4, 12, 6, 6, 2, 3, 2, 2, 4, 10, 0, 0, 8, 20, 0, 0, 0, 1, 5, 0, 0, 12, 10, 24, 4, 8, 0, 2, 8, 10, 2, 2, 10, 10, 8, 8, 21, 20, 13, 10, 4, 12, 15, 19, 9, 7, 4, 0, 1, 0, 0, 1, 0, 0, 1, 2, 0, 6, 2, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 6, 0, 0, 0, 0, 0, 4, 6, 0, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 6]
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 5, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 9, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 4, 0, 2, 2, 2, 6, 4, 12, 6, 6, 2, 3, 2, 2, 4, 10, 0, 0, 8, 20, 0, 0, 0, 1, 5, 0, 0, 12, 10, 24, 4, 8, 0, 2, 8, 10, 2, 2, 10, 10, 8, 8, 21, 20, 13, 10, 4, 12, 15, 19, 9, 7, 4, 0, 1, 0, 0, 1, 0, 0, 1, 2, 0, 6, 2, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 6, 0, 0, 0, 0, 0, 4, 6, 0, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 6],
+  "filed": [
+    {
+      "title": "24 Pull Requests",
+      "url": "https://github.com/gatsbyjs/gatsby/issues/592",
+      "createdAt": "2016-12-02T09:40:29Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55902,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Hacktoberfest 2016",
+      "url": "https://github.com/gatsbyjs/gatsby/issues/492",
+      "createdAt": "2016-10-10T09:55:43Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55902,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "reactjs.it",
+      "url": "https://github.com/reactjsit/reactjs.it/issues/1",
+      "createdAt": "2016-08-07T11:22:05Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "reactjsit/reactjs.it",
+        "url": "https://github.com/reactjsit/reactjs.it",
+        "isPrivate": false,
+        "stargazerCount": 0,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/20886291?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Deployment to GitHub Pages",
+      "url": "https://github.com/react/create-react-app/issues/383",
+      "createdAt": "2016-08-06T08:40:22Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "react/create-react-app",
+        "url": "https://github.com/react/create-react-app",
+        "isPrivate": false,
+        "stargazerCount": 103186,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/102812?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Paste from Google Docs",
+      "url": "https://github.com/facebookarchive/draft-js/issues/393",
+      "createdAt": "2016-05-14T00:13:56Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "facebookarchive/draft-js",
+        "url": "https://github.com/facebookarchive/draft-js",
+        "isPrivate": false,
+        "stargazerCount": 22530,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/7560860?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Investigate the use of <base> instead of linkPrefix",
+      "url": "https://github.com/gatsbyjs/gatsby/issues/161",
+      "createdAt": "2016-02-28T18:39:05Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "gatsbyjs/gatsby",
+        "url": "https://github.com/gatsbyjs/gatsby",
+        "isPrivate": false,
+        "stargazerCount": 55902,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/12551863?s=80&v=4"
+        }
+      }
+    }
+  ]
 }

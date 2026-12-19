@@ -791,5 +791,202 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 5, 11, 5, 27, 0, 0, 1, 0, 7, 4, 10, 0, 0, 0, 5, 8, 6, 7, 0, 0, 4, 3, 18, 5, 7, 0, 0, 2, 12, 12, 3, 0, 0, 0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 8, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 12, 0, 0, 16, 13, 22, 32, 9, 0, 0, 7, 7, 3, 2, 2, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 2, 4, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 5, 11, 5, 27, 0, 0, 1, 0, 7, 4, 10, 0, 0, 0, 5, 8, 6, 7, 0, 0, 4, 3, 18, 5, 7, 0, 0, 2, 12, 12, 3, 0, 0, 0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 8, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 12, 0, 0, 16, 13, 22, 32, 9, 0, 0, 7, 7, 3, 2, 2, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 2, 4, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "filed": [
+    {
+      "title": "Add storybook-addon-a11y",
+      "url": "https://github.com/italia/design-react-kit/issues/49",
+      "createdAt": "2018-05-29T10:17:13Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Add propTables to Storybook",
+      "url": "https://github.com/italia/design-react-kit/issues/43",
+      "createdAt": "2018-05-24T15:02:04Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Fix styles in Storybook Addons",
+      "url": "https://github.com/italia/design-react-kit/issues/42",
+      "createdAt": "2018-05-24T14:50:54Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Select component",
+      "url": "https://github.com/italia/design-react-kit/issues/40",
+      "createdAt": "2018-05-24T10:20:33Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Autocomplete component",
+      "url": "https://github.com/italia/design-react-kit/issues/39",
+      "createdAt": "2018-05-24T10:13:12Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Offcanvas component",
+      "url": "https://github.com/italia/design-react-kit/issues/38",
+      "createdAt": "2018-05-24T10:06:43Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Navbar component",
+      "url": "https://github.com/italia/design-react-kit/issues/37",
+      "createdAt": "2018-05-24T09:45:27Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Collapse component",
+      "url": "https://github.com/italia/design-react-kit/issues/36",
+      "createdAt": "2018-05-24T09:34:33Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Create Accordion component",
+      "url": "https://github.com/italia/design-react-kit/issues/35",
+      "createdAt": "2018-05-24T09:32:32Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Fix Radio Inline",
+      "url": "https://github.com/italia/design-react-kit/issues/34",
+      "createdAt": "2018-05-24T08:36:26Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Fix Checkbox inline",
+      "url": "https://github.com/italia/design-react-kit/issues/33",
+      "createdAt": "2018-05-24T08:33:32Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Review Offcanvas component",
+      "url": "https://github.com/italia/design-react-kit/issues/31",
+      "createdAt": "2018-05-23T12:40:00Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "italia/design-react-kit",
+        "url": "https://github.com/italia/design-react-kit",
+        "isPrivate": false,
+        "stargazerCount": 181,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/15377824?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Duplicate screenshots with 1.1.0-alpha.1",
+      "url": "https://github.com/reg-viz/storycap/issues/39",
+      "createdAt": "2018-04-12T15:41:37Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "reg-viz/storycap",
+        "url": "https://github.com/reg-viz/storycap",
+        "isPrivate": false,
+        "stargazerCount": 757,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/30194316?s=80&v=4"
+        }
+      }
+    }
+  ]
 }
