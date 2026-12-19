@@ -2,7 +2,7 @@
   "year": 2026,
   "final": false,
   "totals": {
-    "public": 4446,
+    "public": 4449,
     "private": 13391
   },
   "activity": [
@@ -121,7 +121,7 @@
         "nameWithOwner": "gesposito/gesposito",
         "url": "https://github.com/gesposito/gesposito"
       },
-      "commits": 29,
+      "commits": 32,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -611,6 +611,338 @@
       }
     }
   ],
+  "filed": [
+    {
+      "title": "Git Sync: A bare y key in a YAML dashboard file is read as true",
+      "url": "https://github.com/grafana/grafana/issues/139113",
+      "createdAt": "2026-11-27T10:59:32Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "grafana/grafana",
+        "url": "https://github.com/grafana/grafana",
+        "isPrivate": false,
+        "stargazerCount": 78616,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/7195757?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Session inactivity timer leaks a `visibilitychange` listener on every session reset (since 1.321.0)",
+      "url": "https://github.com/newrelic/newrelic-browser-agent/issues/1954",
+      "createdAt": "2026-11-25T11:08:12Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent",
+        "isPrivate": false,
+        "stargazerCount": 137,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/31739?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "`ProcedureContract`'s `Symbol.hasInstance` breaks `ContractBuilder` under Babel's class transform",
+      "url": "https://github.com/middleapi/orpc/issues/2480",
+      "createdAt": "2026-11-16T10:37:19Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "middleapi/orpc",
+        "url": "https://github.com/middleapi/orpc",
+        "isPrivate": false,
+        "stargazerCount": 5836,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/173978236?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Time zone equality relies on Intl canonicalizing link names, which JavaScriptCore no longer does",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/issues/118",
+      "createdAt": "2026-10-25T10:10:28Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 800,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Intl.DateTimeFormat and Temporal reject EST5EDT, CST6CDT, MST7MDT and PST8PDT on macOS in Bun 1.4.4",
+      "url": "https://github.com/oven-sh/bun/issues/46865",
+      "createdAt": "2026-10-25T10:10:26Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun",
+        "isPrivate": false,
+        "stargazerCount": 97392,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Date#setMonth returns Invalid Date when the result lies more than 8.64e15 ms from the date",
+      "url": "https://github.com/oven-sh/bun/issues/46342",
+      "createdAt": "2026-10-21T12:37:46Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun",
+        "isPrivate": false,
+        "stargazerCount": 97392,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "toString with smallestUnit/fractionalSecondDigits and Instant#round round pre-1970 instants toward 1970",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/issues/117",
+      "createdAt": "2026-10-21T12:37:24Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 800,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "9 tests fail on Node 26: V8 replaces the U+202F before AM/PM in formatToParts too",
+      "url": "https://github.com/moment/luxon/issues/1828",
+      "createdAt": "2026-10-21T09:19:06Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "moment/luxon",
+        "url": "https://github.com/moment/luxon",
+        "isPrivate": false,
+        "stargazerCount": 16462,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/4129662?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Cache the ISO date-time on ZonedDateTime so its field getters stop recomputing it",
+      "url": "https://github.com/boa-dev/temporal/issues/756",
+      "createdAt": "2026-10-21T09:19:04Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "boa-dev/temporal",
+        "url": "https://github.com/boa-dev/temporal",
+        "isPrivate": false,
+        "stargazerCount": 250,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/65306342?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Temporal objects before 1582-10-15 are formatted in the Julian calendar (fixed in V8 14.8 by 3102739e)",
+      "url": "https://github.com/nodejs/node/issues/66847",
+      "createdAt": "2026-10-19T13:08:50Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "nodejs/node",
+        "url": "https://github.com/nodejs/node",
+        "isPrivate": false,
+        "stargazerCount": 122604,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/9950313?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "bun test: toMatchSnapshot() fails when the snapshot file is read-only, even though it matches",
+      "url": "https://github.com/oven-sh/bun/issues/46051",
+      "createdAt": "2026-10-19T11:25:04Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun",
+        "isPrivate": false,
+        "stargazerCount": 97392,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "bun test: snapshots don't serialize values through toJSON() like Jest and Vitest",
+      "url": "https://github.com/oven-sh/bun/issues/46043",
+      "createdAt": "2026-10-19T10:59:20Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun",
+        "isPrivate": false,
+        "stargazerCount": 97392,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Unminified builds attach _str_ to every object: 30-70% slower in Node, where the console doesn't show it",
+      "url": "https://github.com/fullcalendar/temporal-polyfill/issues/116",
+      "createdAt": "2026-10-19T10:53:43Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "fullcalendar/temporal-polyfill",
+        "url": "https://github.com/fullcalendar/temporal-polyfill",
+        "isPrivate": false,
+        "stargazerCount": 800,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "--cpu-prof and --cpu-prof-md count event-loop idle time as JavaScript self time",
+      "url": "https://github.com/oven-sh/bun/issues/44077",
+      "createdAt": "2026-09-26T23:29:04Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "oven-sh/bun",
+        "url": "https://github.com/oven-sh/bun",
+        "isPrivate": false,
+        "stargazerCount": 97392,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "ICE \"runtime-optional local is missing its value or undefined arm\" when a type predicate or instanceof narrows a for-of binding or array element",
+      "url": "https://github.com/vercel-labs/scriptc/issues/477",
+      "createdAt": "2026-09-26T23:23:38Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6881,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "SC1012 rejects `import path from \"node:path\"` in a `module: NodeNext` project unless tsconfig spells out `esModuleInterop`",
+      "url": "https://github.com/vercel-labs/scriptc/issues/467",
+      "createdAt": "2026-09-26T17:40:30Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6881,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "process.stdout / process.stderr writableLength, writableHighWaterMark and writableNeedDrain are undefined, so flush-before-exit helpers wait out their timeout",
+      "url": "https://github.com/PerryTS/perry/issues/11418",
+      "createdAt": "2026-09-26T16:09:35Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "PerryTS/perry",
+        "url": "https://github.com/PerryTS/perry",
+        "isPrivate": false,
+        "stargazerCount": 5265,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/264572526?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Share `Locale` instances between DateTimes with the same configuration",
+      "url": "https://github.com/moment/luxon/issues/1802",
+      "createdAt": "2026-09-14T20:56:08Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "moment/luxon",
+        "url": "https://github.com/moment/luxon",
+        "isPrivate": false,
+        "stargazerCount": 16462,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/4129662?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Bundled web-vitals 4.2.4 leaks a document `visibilitychange` listener per INP report cycle",
+      "url": "https://github.com/newrelic/newrelic-browser-agent/issues/1845",
+      "createdAt": "2026-09-02T11:52:23Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent",
+        "isPrivate": false,
+        "stargazerCount": 137,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/31739?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "`detached-flush` never exits, leaking a reparented process per `next dev` shutdown (regression in 16.0.3)",
+      "url": "https://github.com/vercel/next.js/issues/97716",
+      "createdAt": "2026-08-21T21:09:37Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "vercel/next.js",
+        "url": "https://github.com/vercel/next.js",
+        "isPrivate": false,
+        "stargazerCount": 144061,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "`detached-flush` never exits, leaking a reparented process per `next dev` shutdown (regression in 16.0.3)",
+      "url": "https://github.com/vercel/next.js/issues/97715",
+      "createdAt": "2026-08-21T21:05:37Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "vercel/next.js",
+        "url": "https://github.com/vercel/next.js",
+        "isPrivate": false,
+        "stargazerCount": 144061,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Generic ESM bundles evaluate `process.env.NODE_ENV` per `__DEV__` check: ~10× write overhead for Node ESM consumers",
+      "url": "https://github.com/mobxjs/mobx/issues/4692",
+      "createdAt": "2026-08-17T11:39:36Z",
+      "completed": true,
+      "repository": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx",
+        "isPrivate": false,
+        "stargazerCount": 28204,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/17475736?s=80&v=4"
+        }
+      }
+    }
+  ],
   "created": [
     {
       "name": "pipevals",
@@ -916,5 +1248,5 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 339, 114, 165, 85, 218, 225, 281, 131, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 339, 114, 165, 85, 218, 225, 281, 131, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
