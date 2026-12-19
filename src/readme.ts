@@ -2,6 +2,7 @@ import {
   activityCards,
   type CardData,
   gallery,
+  issueCards,
   languageDotPath,
   NO_DOT,
   recentCards,
@@ -10,9 +11,11 @@ import {
 } from "./cards/index.ts";
 import type { Config, Group, Show } from "./config.ts";
 import { attr, date, daysBefore, esc, html, number, stars, sub, truncate } from "./format.ts";
-import type { Repo } from "./github.ts";
+import type { Repo, RepoRef } from "./github.ts";
 import {
+  filedBy,
   isHidden,
+  issueGroups,
   matches,
   mergedBy,
   recentRepos,
@@ -232,42 +235,62 @@ function releases(config: Config, data: ReadmeData, now: Date): Rendered {
   return { lines, warnings: [] };
 }
 
-/** One entry per repository: its latest merged pull request, and how many there were. */
-function contributions(config: Config, data: ReadmeData): Rendered {
-  const { style } = config.sections.contributions;
-  if (style === "images")
-    return { lines: gallery(upstreamCards(config, data), WIDE.readme), warnings: [] };
-  const groups = upstreamGroups(data.merged, config);
-  if (!groups.length) return { lines: [], warnings: [] };
-
+/** A line or a row per project of others: its latest item, and how many there were. */
+function upstreamLines(
+  style: "list" | "table",
+  groups: { repo: RepoRef; items: { title: string; url: string }[] }[],
+  word: "merged" | "filed",
+  search: (repo: RepoRef) => string,
+): string[] {
   if (style === "table") {
-    const rows = groups.flatMap(({ repo, prs }) => {
-      const latest = prs[0];
+    const rows = groups.flatMap(({ repo, items }) => {
+      const latest = items[0];
       if (!latest) return [];
       const avatar = `<img src="${attr(repo.owner.avatarUrl)}" width="36" height="36" align="left" alt="">`;
       const name = `${link(repo.url, `<b>${html(repo.nameWithOwner)}</b>`)} ${stars(repo.stargazerCount)}`;
-      const count = link(mergedBy(repo, config.user), `<b>${prs.length}</b>`);
+      const count = link(search(repo), `<b>${items.length}</b>`);
       return [
         "<tr>",
         // The avatar floats in the cell of the text: in a cell of its own, a
         // narrow page squeezes it away.
         `<td>${link(repo.url, avatar)}${name}<br>${link(latest.url, html(latest.title))}</td>`,
-        `<td align="center">${count}<br><sub>merged</sub></td>`,
+        `<td align="center">${count}<br><sub>${word}</sub></td>`,
         "</tr>",
       ];
     });
-    return { lines: ["<table>", ...rows, "</table>"], warnings: [] };
+    return rows.length ? ["<table>", ...rows, "</table>"] : [];
   }
-
-  const lines = groups.flatMap(({ repo, prs }) => {
-    const [latest, ...rest] = prs;
+  return groups.flatMap(({ repo, items }) => {
+    const [latest, ...rest] = items;
     if (!latest) return [];
-    const more = rest.length ? ` and [${rest.length} more](${mergedBy(repo, config.user)})` : "";
+    const more = rest.length ? ` and [${rest.length} more](${search(repo)})` : "";
     // Beside a name, the stars stay on its line: <sub> would lower them.
     const name = `**[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`;
     return [`- ${name} — [${esc(latest.title)}](${latest.url})${more}`];
   });
-  return { lines, warnings: [] };
+}
+
+/** One entry per project: its latest merged pull request, and how many there were. */
+function contributions(config: Config, data: ReadmeData): Rendered {
+  const { style } = config.sections.contributions;
+  if (style === "images")
+    return { lines: gallery(upstreamCards(config, data), WIDE.readme), warnings: [] };
+  const groups = upstreamGroups(data.merged, config).map(({ repo, prs }) => ({ repo, items: prs }));
+  const search = (repo: RepoRef) => mergedBy(repo, config.user);
+  return { lines: upstreamLines(style, groups, "merged", search), warnings: [] };
+}
+
+/** One entry per project: the latest issue the user filed in it, and how many there were. */
+function issues(config: Config, data: ReadmeData): Rendered {
+  const { style } = config.sections.issues;
+  if (style === "images")
+    return { lines: gallery(issueCards(config, data), WIDE.readme), warnings: [] };
+  const groups = issueGroups(data.filed ?? [], config).map(({ repo, issues: items }) => ({
+    repo,
+    items,
+  }));
+  const search = (repo: RepoRef) => filedBy(repo, config.user);
+  return { lines: upstreamLines(style, groups, "filed", search), warnings: [] };
 }
 
 function reviews(config: Config, data: ReadmeData): Rendered {
@@ -284,6 +307,7 @@ const SECTIONS: Record<Section, (config: Config, data: ReadmeData, now: Date) =>
   projects,
   releases,
   contributions,
+  issues,
   reviews,
 };
 

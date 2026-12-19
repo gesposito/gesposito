@@ -22,6 +22,7 @@ import {
   buildAssets,
   DIAL_RINGS,
   gallery,
+  issueCards,
   languageDotPath,
   picture,
   QUIET_YEAR,
@@ -37,7 +38,7 @@ import { THEMES } from "../src/cards/theme.ts";
 import { ACTIVITY_CARDS } from "../src/config.ts";
 import { slug } from "../src/format.ts";
 import { lastDays, records, versus, type YearStats } from "../src/stats.ts";
-import { activity, config, NOW, pr, repo, snapshot } from "./fixtures.ts";
+import { activity, config, issue, NOW, pr, repo, snapshot } from "./fixtures.ts";
 
 const [light, dark] = THEMES;
 
@@ -772,6 +773,27 @@ describe("upstreamCard", () => {
     expect(markup(render(second as Drawn))).not.toContain("avatar");
   });
 
+  test("or the issues filed, and how many were closed as completed", () => {
+    const filed = [
+      issue("big/lib", 9, "2026-11-20T00:00:00Z", { title: "Leak", stars: 28000 }),
+      issue("big/lib", 4, "2026-10-01T00:00:00Z", { stars: 28000, completed: true }),
+    ];
+    const [card] = issueCards(config({ sections: { issues: { style: "images" } } }), {
+      ...data,
+      filed,
+    });
+    expect(markup(render(card as Drawn))).toContain(
+      '<div class="count"><b>2</b><span>filed</span></div>',
+    );
+    expect(card?.label).toBe(
+      'big/lib, 28 thousand stars: 2 issues filed, 1 of them closed as completed, the latest "Leak".',
+    );
+    expect(card).toMatchObject({
+      file: "assets/issues/big--lib",
+      href: "https://github.com/big/lib/issues?q=is%3Aissue%20author%3Aocto",
+    });
+  });
+
   test("says the stars as the card shows them", () => {
     expect(first?.label).toBe(
       'big/lib, 28 thousand stars: 2 pull requests merged, the latest "Fix `parse` of <a>".',
@@ -1081,6 +1103,19 @@ describe("buildAssets", () => {
       "assets/upstream/big--lib-light.svg",
       "assets/upstream/small--tool-dark.svg",
       "assets/upstream/small--tool-light.svg",
+    ]);
+  });
+
+  test("the cards of the issues, when they are images", () => {
+    const images = config({
+      sections: { activity: { enabled: false }, issues: { style: "images" } },
+    });
+    const filed = [issue("big/lib", 1, "2026-11-01T00:00:00Z")];
+    expect([...buildAssets(images, { ...data, filed }, NOW).keys()].sort()).toEqual([
+      "assets/gap.svg",
+      "assets/issues/big--lib-dark.svg",
+      "assets/issues/big--lib-light.svg",
+      ...dots,
     ]);
   });
 

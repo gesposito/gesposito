@@ -4,8 +4,16 @@
 import type { ActivityCard, Config } from "../config.ts";
 import { DAY_CARDS } from "../config.ts";
 import { attr, slug } from "../format.ts";
-import type { PullRequest, Repo, RepoRef } from "../github.ts";
-import { mergedBy, recentRepos, repoLabel, upstreamGroups, visible } from "../repos.ts";
+import type { Issue, PullRequest, Repo, RepoRef } from "../github.ts";
+import {
+  filedBy,
+  issueGroups,
+  mergedBy,
+  recentRepos,
+  repoLabel,
+  upstreamGroups,
+  visible,
+} from "../repos.ts";
 import type { Snapshot } from "../snapshot.ts";
 import {
   type ChartData,
@@ -48,6 +56,8 @@ import { THEMES } from "./theme.ts";
 export interface CardData extends ChartData {
   /** Pull requests merged elsewhere within `sections.contributions.sinceDays`. */
   merged: PullRequest[];
+  /** Issues filed elsewhere within `sections.issues.sinceDays`. */
+  filed?: Issue[];
   /** Avatars as data URIs, by their address. */
   avatars?: Record<string, string>;
   /** When this year's public commits were made, for the sparklines of the repositories. */
@@ -183,6 +193,16 @@ export function upstreamCards(config: Config, data: CardData): Placed[] {
     // The card leads to the pull requests themselves.
     const href = mergedBy(repo, config.user);
     return { ...drawn, ...SIZES.upstream, file: repoFile("assets/upstream", repo), href };
+  });
+}
+
+export function issueCards(config: Config, data: CardData): Placed[] {
+  return issueGroups(data.filed ?? [], config).map(({ repo, issues }) => {
+    const avatar = data.avatars?.[repo.owner.avatarUrl];
+    const drawn = upstreamCard(repo, issues, { avatar, kind: "filed" });
+    // The card leads to the issues themselves.
+    const href = filedBy(repo, config.user);
+    return { ...drawn, ...SIZES.upstream, file: repoFile("assets/issues", repo), href };
   });
 }
 
@@ -383,13 +403,14 @@ export function renderBoth(card: Placed): [string, string][] {
 
 /** Every image the README refers to, by path. */
 export function buildAssets(config: Config, data: CardData, now: Date): Map<string, string> {
-  const { activity, recent, contributions } = config.sections;
+  const { activity, recent, contributions, issues } = config.sections;
   const cards: Placed[] = [];
   if (activity.enabled) cards.push(...activityCards(config, data, now).placed);
   if (recent.enabled && recent.style === "images") cards.push(...recentCards(config, data, now));
   if (contributions.enabled && contributions.style === "images") {
     cards.push(...upstreamCards(config, data));
   }
+  if (issues.enabled && issues.style === "images") cards.push(...issueCards(config, data));
   const assets = new Map<string, string>(cards.flatMap(renderBoth));
   if (cards.length) assets.set(GAP, gapImage());
   for (const repo of visible(data.repos, {

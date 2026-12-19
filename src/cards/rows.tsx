@@ -91,14 +91,18 @@ export function repoCard(repo: CardRepo, options: RepoCardOptions): Drawn {
 export interface UpstreamCardOptions {
   /** The avatar of the owner as a data URI: an image cannot load another one. */
   avatar: string | undefined;
+  /** Pull requests merged, or issues filed. */
+  kind?: "merged" | "filed";
 }
 
+/** A project of others, and what the user brought to it: newest first. */
 export function upstreamCard(
   repo: RepoRef,
-  prs: PullRequest[],
+  items: (Pick<PullRequest, "title"> & { completed?: boolean })[],
   options: UpstreamCardOptions,
 ): Drawn {
-  const latest = prs[0];
+  const kind = options.kind ?? "merged";
+  const latest = items[0];
   const node = (
     <>
       {options.avatar ? (
@@ -114,11 +118,16 @@ export function upstreamCard(
         {latest ? <p>{rich(latest.title)}</p> : null}
       </div>
       <div className="count">
-        <b>{number(prs.length)}</b>
-        <span>merged</span>
+        <b>{number(items.length)}</b>
+        <span>{kind}</span>
       </div>
     </>
   );
-  const label = `${repo.nameWithOwner}, ${counted(repo.stargazerCount, "star")}: ${plural(prs.length, "pull request")} merged${latest ? `, the latest "${latest.title}"` : ""}.`;
+  const completed = items.filter((item) => item.completed).length;
+  const what =
+    kind === "merged"
+      ? `${plural(items.length, "pull request")} merged`
+      : `${plural(items.length, "issue")} filed${completed ? `, ${number(completed)} of them closed as completed` : ""}`;
+  const label = `${repo.nameWithOwner}, ${counted(repo.stargazerCount, "star")}: ${what}${latest ? `, the latest "${latest.title}"` : ""}.`;
   return { name: "row", node, label };
 }

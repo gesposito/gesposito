@@ -86,6 +86,15 @@ export interface Config {
       minStars: number;
       exclude: string[];
     };
+    issues: {
+      enabled: boolean;
+      title: string;
+      style: "list" | "table" | "images";
+      limit: number;
+      sinceDays: number;
+      minStars: number;
+      exclude: string[];
+    };
     reviews: { enabled: boolean; title: string };
   };
   reviews: {
@@ -134,6 +143,15 @@ export const DEFAULTS: Config = {
       minStars: 0,
       exclude: [],
     },
+    issues: {
+      enabled: true,
+      title: "Issues filed",
+      style: "list",
+      limit: 6,
+      sinceDays: 365,
+      minStars: 0,
+      exclude: [],
+    },
     reviews: { enabled: true, title: "Year in review" },
   },
   reviews: {
@@ -158,6 +176,7 @@ const STYLES = {
   recent: ["list", "cards", "images"],
   projects: ["compact", "list", "columns"],
   contributions: ["list", "table", "images"],
+  issues: ["list", "table", "images"],
 } as const;
 
 type Plain = Record<string, unknown>;

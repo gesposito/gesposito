@@ -1,7 +1,18 @@
 import { describe, expect, test } from "bun:test";
 
 import { fillReadme, type ReadmeData } from "../src/readme.ts";
-import { activity, config, NOW, pr, release, repo, rows, shown, snapshot } from "./fixtures.ts";
+import {
+  activity,
+  config,
+  issue,
+  NOW,
+  pr,
+  release,
+  repo,
+  rows,
+  shown,
+  snapshot,
+} from "./fixtures.ts";
 
 const marked = (name: string) => `<!-- profile:${name}:start -->\n<!-- profile:${name}:end -->`;
 
@@ -59,7 +70,14 @@ describe("fillReadme", () => {
   test("warns about an enabled section that has no markers", () => {
     const off = { enabled: false };
     const only = config({
-      sections: { activity: off, projects: off, releases: off, contributions: off, reviews: off },
+      sections: {
+        activity: off,
+        projects: off,
+        releases: off,
+        contributions: off,
+        issues: off,
+        reviews: off,
+      },
     });
     const { text, warnings } = fillReadme("# Hello\n", only, readmeData(), NOW);
     expect(text).toBe("# Hello\n");
@@ -206,6 +224,63 @@ describe("contributions", () => {
 
     const limit = { sections: { contributions: { limit: 1 } } };
     expect(section("contributions", limit, { merged }).lines).toHaveLength(3);
+  });
+});
+
+describe("issues", () => {
+  const filed = [
+    issue("big/lib", 7, "2026-11-20T00:00:00Z", { title: "Crash on `a | b`", stars: 28204 }),
+    issue("small/tool", 3, "2026-11-01T00:00:00Z", { stars: 15, completed: true }),
+    issue("big/lib", 5, "2026-08-19T00:00:00Z", { stars: 28204, completed: true }),
+  ];
+
+  test("one line per project: the latest, and a link to the rest", () => {
+    expect(section("issues", {}, { filed }).lines).toEqual([
+      "### Issues filed",
+      "",
+      "- **[big/lib](https://github.com/big/lib)** ★ 28k — [Crash on `a | b`](https://github.com/big/lib/issues/7) and [1 more](https://github.com/big/lib/issues?q=is%3Aissue%20author%3Aocto)",
+      "- **[small/tool](https://github.com/small/tool)** ★ 15 — [Bug 3](https://github.com/small/tool/issues/3)",
+    ]);
+  });
+
+  test("as a table, the count leads to the issues", () => {
+    const over = { sections: { issues: { style: "table", limit: 1 } } };
+    const { lines } = section("issues", over, { filed });
+    expect(lines.slice(2, 4)).toEqual(["<table>", "<tr>"]);
+    expect(lines[5]).toBe(
+      '<td align="center"><a href="https://github.com/big/lib/issues?q=is%3Aissue%20author%3Aocto"><b>2</b></a><br><sub>filed</sub></td>',
+    );
+    expect(lines.at(-1)).toBe("</table>");
+  });
+
+  test("minStars, exclude and limit, as for merged pull requests", () => {
+    const stars = { sections: { issues: { minStars: 50 } } };
+    expect(section("issues", stars, { filed }).lines).toHaveLength(3);
+    const exclude = { sections: { issues: { exclude: ["lib"] } } };
+    expect(section("issues", exclude, { filed }).lines.slice(2)).toHaveLength(1);
+    const limit = { sections: { issues: { limit: 1 } } };
+    expect(section("issues", limit, { filed }).lines).toHaveLength(3);
+  });
+
+  test("as cards, linked to the issues, and none without issues", () => {
+    const over = { sections: { issues: { style: "images" } } };
+    const { lines } = section("issues", over, { filed: filed.slice(1, 2) });
+    expect(lines).toEqual([
+      "### Issues filed",
+      "",
+      ...rows(
+        [
+          shown(
+            "assets/issues/small--tool",
+            "small/tool, 15 stars: 1 issue filed, 1 of them closed as completed, the latest &quot;Bug 3&quot;.",
+            1100,
+            "https://github.com/small/tool/issues?q=is%3Aissue%20author%3Aocto",
+          ),
+        ],
+        1100,
+      ),
+    ]);
+    expect(section("issues", over, {}).lines).toEqual([]);
   });
 });
 

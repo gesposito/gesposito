@@ -70,6 +70,11 @@ an empty title has no heading:
 |                 | `sinceDays`   | `365`             | How far back to look for merged pull requests                                                      |
 |                 | `minStars`    | `0`               | Leave out repositories with fewer stars                                                            |
 |                 | `exclude`     | `[]`              | Repositories to leave out, such as `my-employer/*`                                                 |
+| `issues`        | `style`       | `list`            | As for `contributions`, of the issues you filed in public repositories of others                   |
+|                 | `limit`       | `6`               | How many repositories, most recent issue first. `0` shows all of them                              |
+|                 | `sinceDays`   | `365`             | How far back to look for issues                                                                    |
+|                 | `minStars`    | `0`               | Leave out repositories with fewer stars                                                            |
+|                 | `exclude`     | `[]`              | Repositories to leave out                                                                          |
 | `reviews`       |               |                   | The links to the yearly reviews                                                                    |
 
 A group of `sections.projects.groups`:
@@ -138,8 +143,9 @@ for readers who cannot use a chart. Every card also says what it shows in its
 alternative text. With `table` off there is no table, and the alternative text
 of the `history` card says the numbers of every year it shows instead.
 
-With `style: "images"`, `recent` is a card per repository, linked to it, and
-`contributions` a card per project, linked to your merged pull requests there.
+With `style: "images"`, `recent` is a card per repository, linked to it,
+`contributions` a card per project, linked to your merged pull requests there,
+and `issues` a card per project, linked to the issues you filed there.
 A card is easier to read on a phone than a table, but its text cannot be
 selected or searched, and the whole card is one link.
 
@@ -193,8 +199,8 @@ Four things follow from a card being an image, and the tests hold them:
 - It carries its own styles. Of ui-sdk's stylesheet only the rules of the parts
   in the card are kept, and of the cards' own (`src/cards/styles.ts`) only the
   rules that match.
-- It cannot load anything. The avatars of the `contributions` cards are fetched
-  by `bun generate` and written into the file.
+- It cannot load anything. The avatars of the `contributions` and `issues`
+  cards are fetched by `bun generate` and written into the file.
 - Its text is drawn with the fonts of whoever looks at it, and those differ: the
   serif of a Mac is not the one of Windows, whose digits are uneven. So a card
   with large numbers carries their font, the digits of

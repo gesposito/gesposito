@@ -27,11 +27,12 @@ import {
   fetchRepos,
   fetchTotals,
   fetchUserId,
+  searchFiledIssues,
   searchMergedPRs,
   viewerLogin,
 } from "./github.ts";
 import { fillReadme } from "./readme.ts";
-import { ownWork, upstreamGroups } from "./repos.ts";
+import { issueGroups, ownWork, upstreamGroups } from "./repos.ts";
 import { renderReview, yearsToBuild } from "./review.ts";
 import {
   parseSnapshot,
@@ -125,11 +126,17 @@ for (const { year, days } of fetchTotals(config.user, dayless, config.privateCon
 
 const chart = { repos, snapshots: [...snapshots.values()].sort((a, b) => a.year - b.year) };
 
-const { contributions } = config.sections;
-const since = daysBefore(now, contributions.sinceDays).toISOString().slice(0, 10);
-const merged = contributions.enabled ? searchMergedPRs(owners, `>=${since}`) : [];
+const { contributions, issues } = config.sections;
+const since = (days: number) => daysBefore(now, days).toISOString().slice(0, 10);
+const merged = contributions.enabled
+  ? searchMergedPRs(owners, `>=${since(contributions.sinceDays)}`)
+  : [];
+const filed = issues.enabled ? searchFiledIssues(owners, `>=${since(issues.sinceDays)}`) : [];
 // A card cannot load an image, so the avatars it shows are put inside it.
-const shown = contributions.style === "images" ? upstreamGroups(merged, config) : [];
+const shown = [
+  ...(contributions.style === "images" ? upstreamGroups(merged, config) : []),
+  ...(issues.style === "images" ? issueGroups(filed, config) : []),
+];
 // The times of the commits are asked for only when a card that draws them is.
 const yearStart = `${thisYear}-01-01T00:00:00Z`;
 const commits = needsCommitTimes(config)
@@ -144,6 +151,7 @@ const cardData = {
   ...chart,
   commits,
   merged,
+  filed,
   avatars: await fetchImages(shown.map(({ repo }) => repo.owner.avatarUrl)),
 };
 // The README's cards before the reviews, which show the ones they share.

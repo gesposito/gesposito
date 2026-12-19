@@ -1,5 +1,5 @@
 import { type Config, DEFAULTS, merge } from "../src/config.ts";
-import type { Activity, PullRequest, Release, Repo } from "../src/github.ts";
+import type { Activity, Issue, PullRequest, Release, Repo } from "../src/github.ts";
 import { type Snapshot, takeSnapshot, type YearData } from "../src/snapshot.ts";
 
 export const NOW = new Date("2026-12-07T12:00:00Z");
@@ -56,6 +56,22 @@ export function pr(
       stargazerCount: over.stars ?? 100,
       owner: { avatarUrl: `https://avatars.example.test/${repoName.split("/")[0]}?s=80&v=4` },
     },
+  };
+}
+
+export function issue(
+  repoName: string,
+  number: number,
+  createdAt: string,
+  over: { title?: string; stars?: number; completed?: boolean } = {},
+): Issue {
+  const { repository } = pr(repoName, number, createdAt, over);
+  return {
+    title: over.title ?? `Bug ${number}`,
+    url: `https://github.com/${repoName}/issues/${number}`,
+    createdAt,
+    completed: over.completed ?? false,
+    repository,
   };
 }
 

@@ -42,6 +42,15 @@ export interface PullRequest {
   repository: RepoRef;
 }
 
+export interface Issue {
+  title: string;
+  url: string;
+  createdAt: string;
+  /** Closed as completed, as opposed to open, or closed as not planned or a duplicate. */
+  completed: boolean;
+  repository: RepoRef;
+}
+
 export interface Activity {
   repo: { nameWithOwner: string; url: string };
   commits: number;
@@ -225,6 +234,50 @@ export function toPullRequests(nodes: Partial<PullRequest>[]): PullRequest[] {
     .filter((pr): pr is PullRequest => Boolean(pr.url && pr.mergedAt && pr.repository))
     .filter((pr) => !pr.repository.isPrivate)
     .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt));
+}
+
+/** Issues opened in public repositories outside the given accounts, newest first. */
+export function searchFiledIssues(owners: string[], range: string): Issue[] {
+  const [user, ...orgs] = owners;
+  const mine = [`-user:${user}`, ...orgs.map((org) => `-org:${org}`)].join(" ");
+  const q = `author:${user} is:issue is:public ${mine} created:${range}`;
+  const found: IssueNode[] = [];
+  let after: string | null = null;
+  do {
+    const data: { search: Page<IssueNode> } = gql(
+      `query($q: String!, $after: String) {
+        search(query: $q, type: ISSUE, first: 100, after: $after) {
+          pageInfo { hasNextPage endCursor }
+          nodes { ... on Issue {
+            title url createdAt stateReason
+            repository { nameWithOwner url isPrivate stargazerCount owner { avatarUrl(size: 80) } }
+          } }
+        }
+      }`,
+      { q, after },
+    );
+    found.push(...data.search.nodes);
+    after = data.search.pageInfo.hasNextPage ? data.search.pageInfo.endCursor : null;
+  } while (after);
+  return toIssues(found);
+}
+
+export type IssueNode = Partial<Omit<Issue, "completed">> & { stateReason?: string | null };
+
+export function toIssues(nodes: IssueNode[]): Issue[] {
+  return nodes
+    .filter((node): node is IssueNode & Omit<Issue, "completed"> =>
+      Boolean(node.url && node.createdAt && node.repository),
+    )
+    .filter((node) => !node.repository.isPrivate)
+    .map(({ title, url, createdAt, repository, stateReason }) => ({
+      title,
+      url,
+      createdAt,
+      completed: stateReason === "COMPLETED",
+      repository,
+    }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 /** What the user did in one calendar year, per public repository. */

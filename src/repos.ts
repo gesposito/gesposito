@@ -1,6 +1,6 @@
 import type { Config } from "./config.ts";
 import { globToRegex } from "./format.ts";
-import type { Activity, PullRequest, Release, Repo, RepoRef } from "./github.ts";
+import type { Activity, Issue, PullRequest, Release, Repo, RepoRef } from "./github.ts";
 
 type Named = Pick<Repo, "name" | "nameWithOwner">;
 
@@ -68,15 +68,38 @@ export function releasesOf(repos: Repo[], prereleases: boolean): PublishedReleas
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-/** Groups pull requests by repository, keeping the order they arrive in. */
-export function byRepo(prs: PullRequest[]): { repo: RepoRef; prs: PullRequest[] }[] {
-  const groups = new Map<string, { repo: RepoRef; prs: PullRequest[] }>();
-  for (const pr of prs) {
-    const group = groups.get(pr.repository.nameWithOwner) ?? { repo: pr.repository, prs: [] };
-    group.prs.push(pr);
-    groups.set(pr.repository.nameWithOwner, group);
+/** Groups by repository, keeping the order things arrive in. */
+function grouped<T extends { repository: RepoRef }>(items: T[]): { repo: RepoRef; items: T[] }[] {
+  const groups = new Map<string, { repo: RepoRef; items: T[] }>();
+  for (const item of items) {
+    const group = groups.get(item.repository.nameWithOwner) ?? {
+      repo: item.repository,
+      items: [],
+    };
+    group.items.push(item);
+    groups.set(item.repository.nameWithOwner, group);
   }
   return [...groups.values()];
+}
+
+/** Groups pull requests by repository, keeping the order they arrive in. */
+export function byRepo(prs: PullRequest[]): { repo: RepoRef; prs: PullRequest[] }[] {
+  return grouped(prs).map(({ repo, items }) => ({ repo, prs: items }));
+}
+
+/** Leaves out the projects under `minStars`, or that `exclude` names. */
+function worthShowing<T extends { repository: RepoRef }>(
+  items: T[],
+  { minStars, exclude }: { minStars: number; exclude: string[] },
+): T[] {
+  const name = (repo: RepoRef) => repo.nameWithOwner.split("/")[1] ?? repo.nameWithOwner;
+  return items.filter(
+    ({ repository }) =>
+      repository.stargazerCount >= minStars &&
+      !exclude.some((pattern) =>
+        matches({ name: name(repository), nameWithOwner: repository.nameWithOwner }, pattern),
+      ),
+  );
 }
 
 /** The pull requests of the user that a project merged, as a search on GitHub. */
@@ -91,15 +114,27 @@ export interface Upstream {
 
 /** The projects of the "contributions" section, by their latest merged pull request: all of them when the limit is 0. */
 export function upstreamGroups(merged: PullRequest[], config: Config): Upstream[] {
-  const { limit, minStars, exclude } = config.sections.contributions;
-  const name = (repo: RepoRef) => repo.nameWithOwner.split("/")[1] ?? repo.nameWithOwner;
-  const kept = merged.filter(
-    ({ repository }) =>
-      repository.stargazerCount >= minStars &&
-      !exclude.some((pattern) =>
-        matches({ name: name(repository), nameWithOwner: repository.nameWithOwner }, pattern),
-      ),
-  );
-  const groups = byRepo(kept);
+  const { limit } = config.sections.contributions;
+  const groups = byRepo(worthShowing(merged, config.sections.contributions));
+  return limit > 0 ? groups.slice(0, limit) : groups;
+}
+
+/** The issues of the user in a project, as a search on GitHub. */
+export const filedBy = (repo: RepoRef, user: string) =>
+  `${repo.url}/issues?q=${encodeURIComponent(`is:issue author:${user}`)}`;
+
+export interface Filed {
+  repo: RepoRef;
+  /** Newest first. */
+  issues: Issue[];
+}
+
+/** The projects of the "issues" section, by their latest issue: all of them when the limit is 0. */
+export function issueGroups(filed: Issue[], config: Config): Filed[] {
+  const { limit } = config.sections.issues;
+  const groups = grouped(worthShowing(filed, config.sections.issues)).map(({ repo, items }) => ({
+    repo,
+    issues: items,
+  }));
   return limit > 0 ? groups.slice(0, limit) : groups;
 }

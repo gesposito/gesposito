@@ -5,11 +5,12 @@ import {
   type ContributionsCollection,
   toActivity,
   toCommitTimes,
+  toIssues,
   toPullRequests,
   toRepos,
   toTotals,
 } from "../src/github.ts";
-import { pr } from "./fixtures.ts";
+import { issue, pr } from "./fixtures.ts";
 
 function contribution(
   nameWithOwner: string,
@@ -115,6 +116,41 @@ describe("toPullRequests", () => {
       "https://github.com/big/lib/pull/2",
       "https://github.com/big/lib/pull/1",
     ]);
+  });
+});
+
+describe("toIssues", () => {
+  const node = (
+    repoName: string,
+    number: number,
+    createdAt: string,
+    stateReason: string | null,
+  ) => {
+    const { completed: _, ...rest } = issue(repoName, number, createdAt);
+    return { ...rest, stateReason };
+  };
+
+  test("drops private repositories and empty search nodes, newest first", () => {
+    const secret = node("employer/internal", 1, "2026-06-01T00:00:00Z", null);
+    secret.repository.isPrivate = true;
+    const found = toIssues([
+      node("big/lib", 1, "2026-01-01T00:00:00Z", null),
+      {},
+      secret,
+      node("big/lib", 2, "2026-03-01T00:00:00Z", null),
+    ]);
+    expect(found.map((i) => i.url)).toEqual([
+      "https://github.com/big/lib/issues/2",
+      "https://github.com/big/lib/issues/1",
+    ]);
+  });
+
+  test("completed only when closed as completed", () => {
+    const reasons = ["COMPLETED", "NOT_PLANNED", "DUPLICATE", "REOPENED", null];
+    const found = toIssues(
+      reasons.map((r, i) => node("big/lib", i, `2026-0${i + 1}-01T00:00:00Z`, r)),
+    );
+    expect(found.toReversed().map((i) => i.completed)).toEqual([true, false, false, false, false]);
   });
 });
 
