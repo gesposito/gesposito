@@ -129,12 +129,14 @@ export interface Filed {
   issues: Issue[];
 }
 
+/** Groups issues by repository, keeping the order they arrive in. */
+export function issuesByRepo(issues: Issue[]): Filed[] {
+  return grouped(issues).map(({ repo, items }) => ({ repo, issues: items }));
+}
+
 /** The projects of the "issues" section, by their latest issue: all of them when the limit is 0. */
 export function issueGroups(filed: Issue[], config: Config): Filed[] {
   const { limit } = config.sections.issues;
-  const groups = grouped(worthShowing(filed, config.sections.issues)).map(({ repo, items }) => ({
-    repo,
-    issues: items,
-  }));
+  const groups = issuesByRepo(worthShowing(filed, config.sections.issues));
   return limit > 0 ? groups.slice(0, limit) : groups;
 }

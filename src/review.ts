@@ -2,7 +2,7 @@ import { gallery, type ReviewCards, WIDE } from "./cards/index.ts";
 import type { Config } from "./config.ts";
 import { esc, number, plural, stars, sub, truncate } from "./format.ts";
 import type { Activity } from "./github.ts";
-import { byRepo, repoLabel } from "./repos.ts";
+import { byRepo, issuesByRepo, repoLabel } from "./repos.ts";
 import { isEmpty, type ReleaseSummary, type Snapshot } from "./snapshot.ts";
 
 export const IN_PROGRESS = "<!-- profile:review:in-progress -->";
@@ -19,12 +19,15 @@ export function yearsToBuild(options: {
   existing: Map<number, string>;
   all?: boolean;
   only?: number | null;
+  /** Years whose snapshot gained something that their review should show. */
+  also?: number[];
 }): number[] {
   const years: number[] = [];
   for (let year = options.first; year <= options.thisYear; year++) {
     const text = options.existing.get(year);
     const settled = text !== undefined && !text.includes(IN_PROGRESS);
-    if (!settled || options.all || options.only === year) years.push(year);
+    const asked = options.all || options.only === year || options.also?.includes(year);
+    if (!settled || asked) years.push(year);
   }
   return years;
 }
@@ -102,7 +105,7 @@ export function renderReview(
   cards?: Pick<ReviewCards, "activity" | "created">,
 ): string | null {
   if (isEmpty(snapshot)) return null;
-  const { year, final, activity, merged, created, released } = snapshot;
+  const { year, final, activity, merged, filed, created, released } = snapshot;
 
   const out = [`# ${year} in review`, ""];
   if (!final) {
@@ -143,6 +146,21 @@ export function renderReview(
       // Beside a name, the stars stay on its line: <sub> would lower them.
       out.push(`- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`);
       for (const pr of prs.toReversed()) out.push(`  - [${esc(pr.title)}](${pr.url})`);
+    }
+    out.push("");
+  }
+
+  if (filed?.length) {
+    out.push("## Issues filed", "");
+    const groups = issuesByRepo(filed).sort(
+      (a, b) => b.issues.length - a.issues.length || b.repo.stargazerCount - a.repo.stargazerCount,
+    );
+    for (const { repo, issues } of groups) {
+      out.push(`- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`);
+      for (const issue of issues.toReversed()) {
+        const closed = issue.completed ? " — closed as completed" : "";
+        out.push(`  - [${esc(issue.title)}](${issue.url})${closed}`);
+      }
     }
     out.push("");
   }

@@ -2,7 +2,18 @@ import { describe, expect, test } from "bun:test";
 
 import { reviewCards } from "../src/cards/index.ts";
 import { FINAL, IN_PROGRESS, renderReview, yearsToBuild } from "../src/review.ts";
-import { activity, config, NOW, pr, release, repo, rows, shown, snapshot } from "./fixtures.ts";
+import {
+  activity,
+  config,
+  issue,
+  NOW,
+  pr,
+  release,
+  repo,
+  rows,
+  shown,
+  snapshot,
+} from "./fixtures.ts";
 
 function review(
   over: Parameters<typeof snapshot>[1] & { year?: number } = {},
@@ -31,6 +42,10 @@ describe("yearsToBuild", () => {
   test("one final year, or all of them, on request", () => {
     expect(yearsToBuild({ ...range, only: 2024 })).toEqual([2023, 2024, 2026]);
     expect(yearsToBuild({ ...range, all: true })).toEqual([2023, 2024, 2025, 2026]);
+  });
+
+  test("a final year whose snapshot gained something", () => {
+    expect(yearsToBuild({ ...range, also: [2025] })).toEqual([2023, 2025, 2026]);
   });
 });
 
@@ -169,6 +184,35 @@ describe("renderReview", () => {
     expect(text).toContain(
       "- **[app](https://github.com/octo/app)** — About app <sub>TypeScript</sub>",
     );
+  });
+
+  test("the issues filed elsewhere, by project, the completed ones said so", () => {
+    const text = review({
+      filed: [
+        issue("small/tool", 3, "2026-09-01T00:00:00Z", { stars: 15 }),
+        issue("big/lib", 8, "2026-08-01T00:00:00Z", { stars: 28204, title: "Leak | crash" }),
+        issue("big/lib", 5, "2026-03-01T00:00:00Z", { stars: 28204, completed: true }),
+      ],
+    });
+    const at = (text ?? "").indexOf("## Issues filed");
+    expect((text ?? "").slice(at).split("\n").slice(0, 7)).toEqual([
+      "## Issues filed",
+      "",
+      "- **[big/lib](https://github.com/big/lib)** ★ 28k",
+      "  - [Bug 5](https://github.com/big/lib/issues/5) — closed as completed",
+      "  - [Leak \\| crash](https://github.com/big/lib/issues/8)",
+      "- **[small/tool](https://github.com/small/tool)** ★ 15",
+      "  - [Bug 3](https://github.com/small/tool/issues/3)",
+    ]);
+  });
+
+  test("issues alone make a review, and a snapshot from before them has none", () => {
+    expect(review({ filed: [issue("big/lib", 1, "2026-03-01T00:00:00Z")] })).toContain(
+      "## Issues filed",
+    );
+    const before = { ...snapshot(2026, { activity: [activity("octo/app", { commits: 1 })] }) };
+    delete before.filed;
+    expect(renderReview(config(), before)).not.toContain("## Issues filed");
   });
 
   test("a year in progress says so, and is marked to be built again", () => {

@@ -7,8 +7,9 @@ import {
   takeSnapshot,
   yearsToFetch,
   yearsWithoutDays,
+  yearsWithoutIssues,
 } from "../src/snapshot.ts";
-import { activity, config, pr, release, repo, snapshot } from "./fixtures.ts";
+import { activity, config, issue, pr, release, repo, snapshot } from "./fixtures.ts";
 
 describe("takeSnapshot", () => {
   const repos = [
@@ -33,7 +34,12 @@ describe("takeSnapshot", () => {
     totals: { year: 2026, public: 40, private: 2 } as { public: number; private: number },
     activity: [activity("octo/early", { commits: 38 })],
     merged: [pr("big/lib", 1, "2026-11-01T00:00:00Z")],
+    filed: [issue("big/lib", 4, "2026-10-01T00:00:00Z")],
     repos,
+  });
+
+  test("keeps the issues filed elsewhere", () => {
+    expect(taken.filed?.map((i) => i.url)).toEqual(["https://github.com/big/lib/issues/4"]);
   });
 
   test("keeps the repositories made in the year, oldest first, archived ones too", () => {
@@ -98,9 +104,20 @@ test("parseSnapshot refuses a file that is something else", () => {
   );
 });
 
+describe("the issues filed", () => {
+  test("the snapshots taken before them are the ones to ask about", () => {
+    const old = { ...snapshot(2024) };
+    delete old.filed;
+    expect(yearsWithoutIssues([old, snapshot(2025)])).toEqual([2024]);
+  });
+});
+
 describe("isEmpty", () => {
   test("a year with nothing in it", () => {
     expect(isEmpty(snapshot(2012))).toBe(true);
+    expect(isEmpty(snapshot(2012, { filed: [issue("big/lib", 1, "2012-03-01T00:00:00Z")] }))).toBe(
+      false,
+    );
   });
 
   test("a private count alone is something", () => {

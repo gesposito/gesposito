@@ -98,6 +98,7 @@ export function snapshot(
     final: false,
     totals: { public: open, private: hidden },
     activity: [],
+    filed: [],
     merged: [],
     repos: [],
     ...data,

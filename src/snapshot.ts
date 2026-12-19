@@ -3,7 +3,7 @@
 // past do not change when a repository is renamed or deleted later.
 
 import type { Config } from "./config.ts";
-import type { Activity, PullRequest, Repo, YearTotals } from "./github.ts";
+import type { Activity, Issue, PullRequest, Repo, YearTotals } from "./github.ts";
 import { isHidden, releasesOf } from "./repos.ts";
 
 export interface RepoSummary {
@@ -34,6 +34,11 @@ export interface Snapshot {
   activity: Activity[];
   /** Pull requests merged in repositories of others, newest first. */
   merged: PullRequest[];
+  /**
+   * Issues filed in public repositories of others, newest first. Missing from a
+   * snapshot taken before they were kept.
+   */
+  filed?: Issue[];
   /** Public repositories created in the year, oldest first. */
   created: RepoSummary[];
   /** Releases published in the year, oldest first. */
@@ -52,6 +57,7 @@ export interface YearData {
   days?: number[];
   activity: Activity[];
   merged: PullRequest[];
+  filed: Issue[];
   /** Every public repository, archived ones too: they are history as well. */
   repos: Repo[];
 }
@@ -77,6 +83,7 @@ export function takeSnapshot(config: Config, data: YearData): Snapshot {
     totals: { public: data.totals.public, private: data.totals.private },
     activity: data.activity,
     merged: data.merged,
+    filed: data.filed,
     created: history
       .filter((repo) => inYear(repo.createdAt))
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
@@ -94,8 +101,8 @@ export function takeSnapshot(config: Config, data: YearData): Snapshot {
 
 /** Whether the year left any trace: an empty one gets no review. */
 export function isEmpty(snapshot: Snapshot): boolean {
-  const { totals, activity, merged, created, released } = snapshot;
-  const lists = activity.length + merged.length + created.length + released.length;
+  const { totals, activity, merged, created, released, filed = [] } = snapshot;
+  const lists = activity.length + merged.length + filed.length + created.length + released.length;
   return lists === 0 && totals.public + totals.private === 0;
 }
 
@@ -125,6 +132,10 @@ export function yearsWithoutDays(config: Config, snapshots: Iterable<Snapshot>):
   if (!config.privateContributions) return [];
   return [...snapshots].filter((s) => !s.days?.length).map((s) => s.year);
 }
+
+/** The snapshots taken before the issues were kept: only the issues are asked for again. */
+export const yearsWithoutIssues = (snapshots: Iterable<Snapshot>): number[] =>
+  [...snapshots].filter((s) => !s.filed).map((s) => s.year);
 
 export function parseSnapshot(text: string, file: string): Snapshot {
   const value = JSON.parse(text) as Partial<Snapshot>;

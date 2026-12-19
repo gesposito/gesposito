@@ -254,10 +254,14 @@ was later squashed or rewritten, so the two can differ.
 ## Snapshots
 
 `snapshots/<year>.json` holds what GitHub said about a year: the contribution
-counts, the activity per repository, the pull requests merged elsewhere, and the
-repositories and releases made in it. With `privateContributions` on it also
-holds the count of each day, public and private together. The reviews and the
-cards are drawn from these files.
+counts, the activity per repository, the pull requests merged and the issues
+filed elsewhere, and the repositories and releases made in it. With
+`privateContributions` on it also holds the count of each day, public and
+private together. The reviews and the cards are drawn from these files.
+
+A snapshot taken before the issues were kept gets them on the next run, and
+nothing else of it changes. If the year had any, its review is written again to
+list them, final or not.
 
 A run asks GitHub only about the years whose snapshot is missing or was taken
 before the year ended, which after the first run means this year alone. The

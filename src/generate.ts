@@ -41,6 +41,7 @@ import {
   takeSnapshot,
   yearsToFetch,
   yearsWithoutDays,
+  yearsWithoutIssues,
 } from "./snapshot.ts";
 
 const SNAPSHOTS = "snapshots";
@@ -107,6 +108,7 @@ for (const year of stale) {
     days: counted?.days,
     activity: fresh.get(year) ?? [],
     merged: searchMergedPRs(owners, `${year}-01-01..${year}-12-31`),
+    filed: searchFiledIssues(owners, `${year}-01-01..${year}-12-31`),
     repos,
   });
   snapshots.set(year, snapshot);
@@ -122,6 +124,18 @@ for (const { year, days } of fetchTotals(config.user, dayless, config.privateCon
   snapshot.days = days;
   await Bun.write(join(root, SNAPSHOTS, `${year}.json`), serializeSnapshot(snapshot));
   console.log(`${SNAPSHOTS}/${year}.json (days)`);
+}
+
+// Snapshots from before the issues were kept get them, and their reviews are
+// written again to list them.
+const backfilled: number[] = [];
+for (const year of yearsWithoutIssues(snapshots.values())) {
+  const snapshot = snapshots.get(year);
+  if (!snapshot) continue;
+  snapshot.filed = searchFiledIssues(owners, `${year}-01-01..${year}-12-31`);
+  if (snapshot.filed.length) backfilled.push(year);
+  await Bun.write(join(root, SNAPSHOTS, `${year}.json`), serializeSnapshot(snapshot));
+  console.log(`${SNAPSHOTS}/${year}.json (issues)`);
 }
 
 const chart = { repos, snapshots: [...snapshots.values()].sort((a, b) => a.year - b.year) };
@@ -162,7 +176,8 @@ const warned = new Set<string>();
 const dir = join(root, config.reviews.dir);
 const existing = await yearFiles(dir, "md");
 if (config.reviews.enabled) {
-  for (const year of yearsToBuild({ first, thisYear, existing, all: flags["all-years"], only })) {
+  const all = flags["all-years"];
+  for (const year of yearsToBuild({ first, thisYear, existing, all, only, also: backfilled })) {
     const snapshot = snapshots.get(year);
     if (!snapshot) continue;
     const cards = reviewCards(config, chart, snapshot, now);
