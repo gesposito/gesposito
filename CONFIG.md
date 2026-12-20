@@ -25,9 +25,15 @@ section, and delete the pair to drop it.
 | `bun preview reviews/2026.md`        | The same for another file                              |
 | `bun gallery`                        | Draw every card there is, with your data, and open it  |
 | `bun gallery --fetch`                | The same, asking GitHub again for what it fetched      |
-| `bun run verify`                     | `bun fmt --check`, `bun lint`, `bun check`, `bun test` |
+| `bun run check`                      | Type check, format check, lint and test, as CI does    |
+| `bun run format`                     | Format the code, configs and this file, with `bun fmt` |
 
 Generating and previewing need the `gh` CLI, signed in.
+
+`mise.toml` pins the version of Bun, and `packageManager` in `package.json`
+names the same one, which the workflows install. `bunfig.toml` holds new
+versions of packages back for seven days, and makes `bun add` write exact
+versions. `bun run check` lints with oxlint, and a warning fails it.
 
 ## Options
 
