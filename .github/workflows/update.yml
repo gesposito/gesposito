@@ -19,8 +19,7 @@ on:
       - package.json
       - bun.lock
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: update-profile
@@ -28,8 +27,15 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commits and pushes the generated profile
     steps:
+      # The last step pushes with this checkout's token, so the token stays
+      # in the job's git config here.
+      # oss-ignore: GHA-07
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked]
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
