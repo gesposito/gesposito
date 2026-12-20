@@ -7,14 +7,17 @@
     "generate": "bun src/generate.ts",
     "preview": "bun src/preview.ts --open",
     "gallery": "bun src/gallery.ts --open",
-    "lint": "oxlint",
-    "verify": "bun fmt --check && bun lint && bun check && bun test"
+    "check": "bun run typecheck && bun run format:check && bun run lint && bun test",
+    "typecheck": "bun check --no-script",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "lint": "oxlint --deny-warnings"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "oxlint": "^1.97.0",
+    "oxlint": "1.97.0",
     "typescript": "7.0.2"
   },
   "dependencies": {
