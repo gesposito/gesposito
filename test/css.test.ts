@@ -31,20 +31,27 @@ const sheet = `@layer ui-sdk {
 
 describe("topLevelRules", () => {
   test("braces in strings and comments do not count", () => {
-    const rules = topLevelRules(`a { content: "}"; } /* { */ b { c { d: e; } }`);
+    const rules = topLevelRules(
+      `a { content: "}"; } /* { */ b { c { d: e; } }`,
+    );
     expect(rules.map((rule) => rule.prelude)).toEqual(["a", "b"]);
     expect(rules[1]?.block.trim()).toBe("c { d: e; }");
   });
 });
 
 describe("shake", () => {
-  const html = '<div data-slot="meter-track"><div data-slot="meter-indicator"></div></div>';
+  const html =
+    '<div data-slot="meter-track"><div data-slot="meter-indicator"></div></div>';
   const out = shake(sheet, html);
 
   test("keeps the rules of the parts in the markup, nested ones included", () => {
-    expect(out).toContain('[data-slot="meter-track"]) { background: var(--ui-muted);');
+    expect(out).toContain(
+      '[data-slot="meter-track"]) { background: var(--ui-muted);',
+    );
     expect(out).toContain("&[data-wide] { height: 1rem; }");
-    expect(out).toContain('[data-slot="meter-indicator"] { background: var(--ui-primary); }');
+    expect(out).toContain(
+      '[data-slot="meter-indicator"] { background: var(--ui-primary); }',
+    );
   });
 
   test("drops the rules of other parts, of plain elements, and of media queries", () => {
@@ -62,7 +69,9 @@ describe("shake", () => {
   });
 
   test("keeps the tokens the card's own CSS uses", () => {
-    expect(shake(sheet, "", ".x { color: var(--ui-unused); }")).toContain("--ui-unused: red;");
+    expect(shake(sheet, "", ".x { color: var(--ui-unused); }")).toContain(
+      "--ui-unused: red;",
+    );
   });
 
   test("stays in its layer, so that the card's own CSS wins", () => {

@@ -33,8 +33,11 @@ const heatmap = definePrimitive({
       props: { value: "number", level: "number" },
       attrs: (state, part) => {
         const { value, level: given } = part.props;
-        if (given === undefined && value === undefined) return { "data-pending": "" };
-        return { "data-level": String(given ?? level(value ?? 0, state.steps)) };
+        if (given === undefined && value === undefined)
+          return { "data-pending": "" };
+        return {
+          "data-level": String(given ?? level(value ?? 0, state.steps)),
+        };
       },
     }),
   }),

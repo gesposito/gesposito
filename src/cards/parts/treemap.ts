@@ -31,7 +31,8 @@ interface Branch<T> {
 
 type TreemapNode<T> = Leaf<T> | Branch<T>;
 
-const sum = (items: { value: number }[]) => items.reduce((total, item) => total + item.value, 0);
+const sum = (items: { value: number }[]) =>
+  items.reduce((total, item) => total + item.value, 0);
 
 /**
  * Cuts a rectangle in two again and again, along its longer side, until each
@@ -43,7 +44,9 @@ function treemapLayout<T>(
   width: number,
   height: number,
 ): TreemapNode<T> | null {
-  const sorted = items.filter((item) => item.value > 0).sort((a, b) => b.value - a.value);
+  const sorted = items
+    .filter((item) => item.value > 0)
+    .sort((a, b) => b.value - a.value);
   const [only] = sorted;
   if (!only) return null;
   if (sorted.length === 1) return { kind: "leaf", ...only, width, height };
@@ -72,7 +75,12 @@ function treemapLayout<T>(
         ];
   const [first, second] = halves;
   if (!first || !second) return first ?? second ?? null;
-  return { kind: "branch", value: total, orientation, children: [first, second] };
+  return {
+    kind: "branch",
+    value: total,
+    orientation,
+    children: [first, second],
+  };
 }
 
 const top = (options: TreemapOptions) => ({ max: options.max ?? 0 });

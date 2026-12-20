@@ -1,6 +1,8 @@
 /** A glob where `*` matches any run of characters, case ignored. */
 export function globToRegex(pattern: string): RegExp {
-  const source = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+  const source = pattern
+    .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/\*/g, ".*");
   return new RegExp(`^${source}$`, "i");
 }
 
@@ -10,7 +12,9 @@ export function esc(text: string | null | undefined): string {
     .replace(/\s+/g, " ")
     .trim()
     .split(/(`[^`]*`)/)
-    .map((part, i) => (i % 2 ? part : part.replace(/</g, "&lt;").replace(/[[\]|*]/g, "\\$&")))
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/</g, "&lt;").replace(/[[\]|*]/g, "\\$&"),
+    )
     .join("");
 }
 
@@ -37,7 +41,9 @@ export const stars = (n: number) => `★ ${count(n)}`;
  * number would change the image every day while the card shows the same.
  */
 export const counted = (n: number, one: string, many = `${one}s`) =>
-  n >= 1000 ? `${count(n).slice(0, -1)} thousand ${many}` : plural(n, one, many);
+  n >= 1000
+    ? `${count(n).slice(0, -1)} thousand ${many}`
+    : plural(n, one, many);
 
 export const number = (n: number) => n.toLocaleString("en-US");
 
@@ -55,10 +61,12 @@ export function date(iso: string, now: Date): string {
   });
 }
 
-export const daysBefore = (now: Date, days: number) => new Date(now.getTime() - days * 86400000);
+export const daysBefore = (now: Date, days: number) =>
+  new Date(now.getTime() - days * 86400000);
 
 /** Small print after a line: language, stars, a date. */
-export const sub = (parts: string[]) => (parts.length ? ` <sub>${parts.join(" · ")}</sub>` : "");
+export const sub = (parts: string[]) =>
+  parts.length ? ` <sub>${parts.join(" · ")}</sub>` : "";
 
 const entities = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -69,7 +77,9 @@ export function html(text: string | null | undefined): string {
     .replace(/\s+/g, " ")
     .trim()
     .split(/(`[^`]*`)/)
-    .map((part, i) => (i % 2 ? `<code>${entities(part.slice(1, -1))}</code>` : entities(part)))
+    .map((part, i) =>
+      i % 2 ? `<code>${entities(part.slice(1, -1))}</code>` : entities(part),
+    )
     .join("");
 }
 

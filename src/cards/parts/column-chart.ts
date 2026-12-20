@@ -21,7 +21,9 @@ const scale = (options: ColumnChartOptions) => ({
 
 const sized = (value: number | undefined, max: number) => ({
   "data-empty": value !== undefined && value <= 0 ? "" : undefined,
-  style: css({ "--column-chart-size": value === undefined ? undefined : share(value, max) }),
+  style: css({
+    "--column-chart-size": value === undefined ? undefined : share(value, max),
+  }),
 });
 
 /**
@@ -39,7 +41,9 @@ const columnChart = definePrimitive({
     axis: slot({}),
     tick: slot({}),
     plot: slot({
-      attrs: (state) => ({ style: css({ "--column-chart-steps": String(state.steps) }) }),
+      attrs: (state) => ({
+        style: css({ "--column-chart-steps": String(state.steps) }),
+      }),
     }),
     column: slot<Sized & { highlighted?: boolean }>({
       props: { value: "number", highlighted: "boolean" },

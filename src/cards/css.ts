@@ -42,7 +42,10 @@ export function topLevelRules(css: string): Rule[] {
     } else if (css[i] === "}") {
       depth--;
       if (depth === 0) {
-        rules.push({ prelude: css.slice(start, open).trim(), block: css.slice(open + 1, i) });
+        rules.push({
+          prelude: css.slice(start, open).trim(),
+          block: css.slice(open + 1, i),
+        });
         start = i + 1;
       }
     }
@@ -67,7 +70,9 @@ function declarations(block: string): string[] {
 }
 
 const classesIn = (text: string) =>
-  new Set([...text.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1] as string));
+  new Set(
+    [...text.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1] as string),
+  );
 
 /**
  * The rules of the cards' own CSS that `html` can match: a selector stays when
@@ -75,12 +80,15 @@ const classesIn = (text: string) =>
  */
 export function prune(css: string, html: string): string {
   const classes = new Set(
-    [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => (m[1] as string).split(/\s+/)),
+    [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) =>
+      (m[1] as string).split(/\s+/),
+    ),
   );
   const slots = slotsIn(html);
   const live = (selector: string) =>
-    [...classesIn(selector.replace(/"[^"]*"/g, ""))].every((name) => classes.has(name)) &&
-    [...slotsIn(selector)].every((slot) => slots.has(slot));
+    [...classesIn(selector.replace(/"[^"]*"/g, ""))].every((name) =>
+      classes.has(name),
+    ) && [...slotsIn(selector)].every((slot) => slots.has(slot));
   return topLevelRules(css)
     .filter((rule) => rule.prelude.split(",").some(live))
     .map((rule) => `${rule.prelude} {${rule.block.replace(/\s+/g, " ")}}`)
@@ -88,7 +96,9 @@ export function prune(css: string, html: string): string {
 }
 
 const slotsIn = (text: string) =>
-  new Set([...text.matchAll(/data-slot="([^"]+)"/g)].map((m) => m[1] as string));
+  new Set(
+    [...text.matchAll(/data-slot="([^"]+)"/g)].map((m) => m[1] as string),
+  );
 
 const tokensIn = (text: string) =>
   [...text.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1] as string);
@@ -99,13 +109,18 @@ const tokensIn = (text: string) =>
  * tokens are kept too.
  */
 export function shake(css: string, html: string, own = ""): string {
-  const layer = topLevelRules(css).find((rule) => rule.prelude.startsWith("@layer"));
-  if (!layer) throw new Error("ui-sdk's stylesheet is not the one layer it used to be");
+  const layer = topLevelRules(css).find((rule) =>
+    rule.prelude.startsWith("@layer"),
+  );
+  if (!layer)
+    throw new Error("ui-sdk's stylesheet is not the one layer it used to be");
   const used = slotsIn(html);
   const rules = topLevelRules(layer.block);
   const root = rules.find((rule) => rule.prelude.startsWith(":where(:root"));
   const kept = rules.filter(
-    (rule) => !rule.prelude.startsWith("@") && [...slotsIn(rule.prelude)].some((s) => used.has(s)),
+    (rule) =>
+      !rule.prelude.startsWith("@") &&
+      [...slotsIn(rule.prelude)].some((s) => used.has(s)),
   );
 
   // Tokens refer to other tokens: follow them until nothing new turns up.
@@ -113,7 +128,8 @@ export function shake(css: string, html: string, own = ""): string {
   for (const declaration of root ? declarations(root.block) : []) {
     const colon = declaration.indexOf(":");
     const name = declaration.slice(0, colon).trim();
-    if (name.startsWith("--")) tokens.set(name, declaration.slice(colon + 1).trim());
+    if (name.startsWith("--"))
+      tokens.set(name, declaration.slice(colon + 1).trim());
   }
   const needed = new Set<string>();
   const queue = tokensIn(kept.map((rule) => rule.block).join("\n") + own);
@@ -129,6 +145,7 @@ export function shake(css: string, html: string, own = ""): string {
     .filter(([name]) => needed.has(name))
     .map(([name, value]) => `${name}: ${squeeze(value)};`);
   const out = lines.length ? [`${root?.prelude} { ${lines.join(" ")} }`] : [];
-  for (const rule of kept) out.push(`${squeeze(rule.prelude)} { ${squeeze(rule.block)} }`);
+  for (const rule of kept)
+    out.push(`${squeeze(rule.prelude)} { ${squeeze(rule.block)} }`);
   return `@layer ui-sdk {\n${out.join("\n")}\n}`;
 }

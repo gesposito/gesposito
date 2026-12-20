@@ -15,7 +15,10 @@ import type { Theme } from "./theme.ts";
 
 let webCss: string | undefined;
 const uiSdkCss = () =>
-  (webCss ??= readFileSync(fileURLToPath(import.meta.resolve("@ui-sdk/core/web.css")), "utf8"));
+  (webCss ??= readFileSync(
+    fileURLToPath(import.meta.resolve("@ui-sdk/core/web.css")),
+    "utf8",
+  ));
 
 let figuresFace: string | undefined;
 // A browser takes the large numbers from whatever serif the system has, and the
@@ -50,9 +53,13 @@ function tokens(theme: Theme): string {
     "--edge": theme.edge,
     "--public": theme.public,
     "--private": theme.private,
-    ...Object.fromEntries(theme.ramp.map((colour, i) => [`--heat-${i + 1}`, colour])),
+    ...Object.fromEntries(
+      theme.ramp.map((colour, i) => [`--heat-${i + 1}`, colour]),
+    ),
   };
-  const body = Object.entries(values).map(([name, value]) => `${name}: ${value};`);
+  const body = Object.entries(values).map(
+    ([name, value]) => `${name}: ${value};`,
+  );
   return `.card { ${body.join(" ")} }`;
 }
 
@@ -64,7 +71,9 @@ export function renderCard(node: ReactNode, options: CardOptions): string {
   // The root is not in the markup of the node, and its classes count.
   const own = prune(STYLES, `<div class="card ${className}">${html}`);
   const faces = own.includes("var(--serif)") ? [figures()] : [];
-  const css = [...faces, shake(uiSdkCss(), html, own), tokens(theme), own].join("\n");
+  const css = [...faces, shake(uiSdkCss(), html, own), tokens(theme), own].join(
+    "\n",
+  );
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${attr(label)}">`,
     `<title>${xml(label)}</title>`,

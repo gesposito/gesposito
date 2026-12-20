@@ -42,7 +42,8 @@ export const snapshotOf = (data: ChartData, year: number): Snapshot =>
 /** The headline numbers of a year, from its snapshot. */
 export function yearStats(data: ChartData, year: number): YearStats {
   const snapshot = snapshotOf(data, year);
-  const sum = (kind: "commits" | "prs") => snapshot.activity.reduce((n, a) => n + a[kind], 0);
+  const sum = (kind: "commits" | "prs") =>
+    snapshot.activity.reduce((n, a) => n + a[kind], 0);
   return {
     year,
     public: snapshot.totals.public,
@@ -56,18 +57,25 @@ export function yearStats(data: ChartData, year: number): YearStats {
 }
 
 export const yearTotals = (snapshots: Snapshot[]): YearTotals[] =>
-  snapshots.map((s) => ({ year: s.year, ...s.totals })).sort((a, b) => a.year - b.year);
+  snapshots
+    .map((s) => ({ year: s.year, ...s.totals }))
+    .sort((a, b) => a.year - b.year);
 
 /** The last `sections.activity.years` snapshots, or all of them. */
-export function chartSnapshots(config: Config, snapshots: Snapshot[]): Snapshot[] {
+export function chartSnapshots(
+  config: Config,
+  snapshots: Snapshot[],
+): Snapshot[] {
   const { years } = config.sections.activity;
   const sorted = snapshots.toSorted((a, b) => a.year - b.year);
   return years > 0 ? sorted.slice(-years) : sorted;
 }
 
 /** The years the history card shows. */
-export const chartYears = (config: Config, snapshots: Snapshot[]): YearTotals[] =>
-  yearTotals(chartSnapshots(config, snapshots));
+export const chartYears = (
+  config: Config,
+  snapshots: Snapshot[],
+): YearTotals[] => yearTotals(chartSnapshots(config, snapshots));
 
 export function yearLabel(stats: YearStats, withPrivate: boolean): string {
   const split = withPrivate
@@ -86,17 +94,25 @@ export function yearLabel(stats: YearStats, withPrivate: boolean): string {
  * What the chart of the years says. With a table under it the numbers are there,
  * and without one they are here: nowhere else could they be read.
  */
-export function historyLabel(totals: YearTotals[], withPrivate: boolean, table = true): string {
+export function historyLabel(
+  totals: YearTotals[],
+  withPrivate: boolean,
+  table = true,
+): string {
   const first = totals[0];
   const last = totals.at(-1);
   if (!first || !last) return "Contributions by year.";
   const range = `Contributions by year, ${first.year} to ${last.year}`;
   const split = (t: YearTotals) =>
-    withPrivate && t.public + t.private > 0 ? `, ${number(t.public)} of them public` : "";
+    withPrivate && t.public + t.private > 0
+      ? `, ${number(t.public)} of them public`
+      : "";
   if (table) {
     return `${range}. ${number(last.public + last.private)} in ${last.year}${split(last)}. The numbers of every year are in the table below.`;
   }
-  const years = totals.map((t) => `${number(t.public + t.private)} in ${t.year}${split(t)}`);
+  const years = totals.map(
+    (t) => `${number(t.public + t.private)} in ${t.year}${split(t)}`,
+  );
   return `${range}: ${years.join("; ")}.`;
 }
 
@@ -105,7 +121,10 @@ export function niceTicks(max: number): number[] {
   if (max <= 0) return [0, 1];
   const rough = max / 3;
   const power = 10 ** Math.floor(Math.log10(rough));
-  const step = Math.max(1, [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? rough);
+  const step = Math.max(
+    1,
+    [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? rough,
+  );
   const count = Math.ceil(max / step);
   return Array.from({ length: count + 1 }, (_, i) => i * step);
 }
@@ -113,7 +132,8 @@ export function niceTicks(max: number): number[] {
 const DAY = 86400000;
 
 /** The date of a day of the year, counted from 0. */
-export const dayDate = (year: number, index: number) => new Date(Date.UTC(year, 0, index + 1));
+export const dayDate = (year: number, index: number) =>
+  new Date(Date.UTC(year, 0, index + 1));
 
 /** How many days of the year have begun: all of them once it is over. */
 export function elapsedDays(year: number, length: number, now: Date): number {
@@ -155,11 +175,15 @@ export function records(year: number, days: number[], now: Date): Records {
     if (run > streak.length) streak = { length: run, end: i };
   });
   const weeks = weekly(past);
-  const top = weeks.reduce((at, sum, i) => (sum > (weeks[at] ?? 0) ? i : at), -1);
+  const top = weeks.reduce(
+    (at, sum, i) => (sum > (weeks[at] ?? 0) ? i : at),
+    -1,
+  );
   return {
     active: past.filter((count) => count > 0).length,
     elapsed,
-    best: best < 0 ? null : { count: past[best] ?? 0, date: dayDate(year, best) },
+    best:
+      best < 0 ? null : { count: past[best] ?? 0, date: dayDate(year, best) },
     streak: streak.length
       ? {
           length: streak.length,
@@ -167,7 +191,8 @@ export function records(year: number, days: number[], now: Date): Records {
           to: dayDate(year, streak.end),
         }
       : null,
-    week: top < 0 ? null : { count: weeks[top] ?? 0, from: dayDate(year, top * 7) },
+    week:
+      top < 0 ? null : { count: weeks[top] ?? 0, from: dayDate(year, top * 7) },
   };
 }
 
@@ -185,11 +210,14 @@ export function weekdayTotals(year: number, days: number[]): number[] {
 
 const sameRepo = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-const nameOf = (nameWithOwner: string) => nameWithOwner.split("/")[1] ?? nameWithOwner;
+const nameOf = (nameWithOwner: string) =>
+  nameWithOwner.split("/")[1] ?? nameWithOwner;
 
 /** A repository of the user by its name alone, any other with its owner. */
 export const shortName = (nameWithOwner: string, user: string) =>
-  sameRepo(nameWithOwner.split("/")[0] ?? "", user) ? nameOf(nameWithOwner) : nameWithOwner;
+  sameRepo(nameWithOwner.split("/")[0] ?? "", user)
+    ? nameOf(nameWithOwner)
+    : nameWithOwner;
 
 export interface RepoCommits {
   label: string;
@@ -198,7 +226,11 @@ export interface RepoCommits {
 }
 
 /** Where the public commits of the year went, most first. */
-export function topRepos(config: Config, snapshot: Snapshot, limit: number): RepoCommits[] {
+export function topRepos(
+  config: Config,
+  snapshot: Snapshot,
+  limit: number,
+): RepoCommits[] {
   return snapshot.activity
     .filter((a) => a.commits > 0)
     .filter((a) => {
@@ -233,12 +265,16 @@ export function repoYears(
   const { year } = snapshot;
   const length = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / DAY;
   const last = Math.max(0, elapsedDays(year, length, now) - 1);
-  const day = (iso: string) => Math.floor((Date.parse(iso) - Date.UTC(year, 0, 1)) / DAY);
+  const day = (iso: string) =>
+    Math.floor((Date.parse(iso) - Date.UTC(year, 0, 1)) / DAY);
   return topRepos(config, snapshot, limit).map((repo) => {
     const live = data.repos.find((r) => sameRepo(r.url, repo.url));
     if (!live) return { ...repo, span: null };
     const from = Math.min(last, Math.max(0, day(live.createdAt)));
-    return { ...repo, span: { from, to: Math.max(from, Math.min(last, day(live.pushedAt))) } };
+    return {
+      ...repo,
+      span: { from, to: Math.max(from, Math.min(last, day(live.pushedAt))) },
+    };
   });
 }
 
@@ -254,11 +290,17 @@ export interface LanguageShare {
  * Past `limit` languages, under one commit in a hundred, and for repositories
  * whose language is not known, the commits go under "Other".
  */
-export function languageMix(data: ChartData, snapshot: Snapshot, limit: number): LanguageShare[] {
+export function languageMix(
+  data: ChartData,
+  snapshot: Snapshot,
+  limit: number,
+): LanguageShare[] {
   const byName = new Map<string, LanguageShare>();
   let other = 0;
   for (const { repo, commits } of snapshot.activity) {
-    const found = data.repos.find((r) => sameRepo(r.nameWithOwner, repo.nameWithOwner));
+    const found = data.repos.find((r) =>
+      sameRepo(r.nameWithOwner, repo.nameWithOwner),
+    );
     if (!found?.language || !found.languageColor) {
       other += commits;
       continue;
@@ -274,8 +316,12 @@ export function languageMix(data: ChartData, snapshot: Snapshot, limit: number):
   const all = snapshot.activity.reduce((sum, a) => sum + a.commits, 0);
   const sorted = [...byName.values()].sort((a, b) => b.commits - a.commits);
   const kept = sorted.filter((s) => s.commits * 100 >= all).slice(0, limit);
-  other += sorted.filter((s) => !kept.includes(s)).reduce((sum, s) => sum + s.commits, 0);
-  return other > 0 ? [...kept, { name: "Other", color: null, commits: other }] : kept;
+  other += sorted
+    .filter((s) => !kept.includes(s))
+    .reduce((sum, s) => sum + s.commits, 0);
+  return other > 0
+    ? [...kept, { name: "Other", color: null, commits: other }]
+    : kept;
 }
 
 export interface Span {
@@ -286,16 +332,29 @@ export interface Span {
 }
 
 /** The repositories created in the year, each from its first day to its latest push. */
-export function repoSpans(data: ChartData, snapshot: Snapshot, now: Date): Span[] {
+export function repoSpans(
+  data: ChartData,
+  snapshot: Snapshot,
+  now: Date,
+): Span[] {
   const { year } = snapshot;
   const length = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / DAY;
   const last = elapsedDays(year, length, now) - 1;
-  const day = (iso: string) => Math.floor((Date.parse(iso) - Date.UTC(year, 0, 1)) / DAY);
+  const day = (iso: string) =>
+    Math.floor((Date.parse(iso) - Date.UTC(year, 0, 1)) / DAY);
   return snapshot.created.flatMap((created) => {
-    const live = data.repos.find((r) => sameRepo(r.nameWithOwner, created.nameWithOwner));
+    const live = data.repos.find((r) =>
+      sameRepo(r.nameWithOwner, created.nameWithOwner),
+    );
     if (!live) return [];
     const from = Math.max(0, day(created.createdAt));
-    return [{ name: created.name, from, to: Math.max(from, Math.min(last, day(live.pushedAt))) }];
+    return [
+      {
+        name: created.name,
+        from,
+        to: Math.max(from, Math.min(last, day(live.pushedAt))),
+      },
+    ];
   });
 }
 
@@ -310,12 +369,18 @@ export interface RecentDays {
 }
 
 /** The last `count` days up to today, reaching into last year when this one is young. */
-export function lastDays(data: ChartData, now: Date, count: number): RecentDays | null {
+export function lastDays(
+  data: ChartData,
+  now: Date,
+  count: number,
+): RecentDays | null {
   const year = now.getUTCFullYear();
   const days = snapshotOf(data, year).days ?? [];
   const current = days.slice(0, elapsedDays(year, days.length, now));
   if (!current.length) return null;
-  const values = [...(snapshotOf(data, year - 1).days ?? []), ...current].slice(-count);
+  const values = [...(snapshotOf(data, year - 1).days ?? []), ...current].slice(
+    -count,
+  );
   const today = Date.UTC(year, now.getUTCMonth(), now.getUTCDate());
   return { from: new Date(today - (values.length - 1) * DAY), values };
 }
@@ -343,8 +408,10 @@ export function versus(data: ChartData, now: Date): Versus | null {
   const before = data.snapshots.find((s) => s.year === year - 1);
   if (!before?.days?.length || !current.days?.length) return null;
   const elapsed = elapsedDays(year, current.days.length, now);
-  const sum = (days: number[]) => days.slice(0, elapsed).reduce((total, n) => total + n, 0);
-  const active = (days: number[]) => days.slice(0, elapsed).filter((n) => n > 0).length;
+  const sum = (days: number[]) =>
+    days.slice(0, elapsed).reduce((total, n) => total + n, 0);
+  const active = (days: number[]) =>
+    days.slice(0, elapsed).filter((n) => n > 0).length;
   // The same day a year earlier, to its end.
   const cutoff = Date.UTC(year - 1, now.getUTCMonth(), now.getUTCDate() + 1);
   const by = <T>(list: T[], when: (item: T) => string) =>
@@ -353,8 +420,16 @@ export function versus(data: ChartData, now: Date): Versus | null {
     year,
     upTo: new Date(cutoff - DAY),
     stats: [
-      { label: "Contributions", value: sum(current.days), previous: sum(before.days) },
-      { label: "Active days", value: active(current.days), previous: active(before.days) },
+      {
+        label: "Contributions",
+        value: sum(current.days),
+        previous: sum(before.days),
+      },
+      {
+        label: "Active days",
+        value: active(current.days),
+        previous: active(before.days),
+      },
       {
         label: "New repos",
         value: current.created.length,
@@ -373,9 +448,15 @@ export function versus(data: ChartData, now: Date): Versus | null {
 export type CommitTimes = Record<string, string[]>;
 
 /** The commit times of one year, every repository together or one alone. */
-export function commitsIn(times: CommitTimes, year: number, nameWithOwner?: string): string[] {
+export function commitsIn(
+  times: CommitTimes,
+  year: number,
+  nameWithOwner?: string,
+): string[] {
   const all = nameWithOwner
-    ? Object.entries(times).flatMap(([name, list]) => (sameRepo(name, nameWithOwner) ? list : []))
+    ? Object.entries(times).flatMap(([name, list]) =>
+        sameRepo(name, nameWithOwner) ? list : [],
+      )
     : Object.values(times).flat();
   return all.filter((time) => time.startsWith(`${year}-`));
 }
@@ -385,7 +466,9 @@ export function weeklyCommits(times: string[], year: number): number[] {
   const length = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / DAY;
   const weeks = Array.from({ length: Math.ceil(length / 7) }, () => 0);
   for (const time of times) {
-    const week = Math.floor((Date.parse(time) - Date.UTC(year, 0, 1)) / DAY / 7);
+    const week = Math.floor(
+      (Date.parse(time) - Date.UTC(year, 0, 1)) / DAY / 7,
+    );
     if (week in weeks) weeks[week] = (weeks[week] ?? 0) + 1;
   }
   return weeks;

@@ -24,7 +24,8 @@ async function markdown(path: string): Promise<string> {
     stderr: "inherit",
   });
   const html = await new Response(proc.stdout).text();
-  if ((await proc.exited) !== 0) throw new Error(`gh api markdown exited with ${proc.exitCode}`);
+  if ((await proc.exited) !== 0)
+    throw new Error(`gh api markdown exited with ${proc.exitCode}`);
   return html;
 }
 
@@ -53,13 +54,14 @@ const page = (path: string, body: string) => `<!doctype html>
 `;
 
 /** The files of this repository that the page links to on GitHub, and that are here. */
-const LINK = /href="https:\/\/github\.com\/[^/"]+\/[^/"]+\/blob\/HEAD\/([^"#?]+\.md)"/g;
+const LINK =
+  /href="https:\/\/github\.com\/[^/"]+\/[^/"]+\/blob\/HEAD\/([^"#?]+\.md)"/g;
 
 async function write(path: string, follow: boolean): Promise<string> {
   let body = await markdown(path);
-  const linked = [...new Set([...body.matchAll(LINK)].map((m) => m[1] as string))].filter(
-    (target) => existsSync(resolve(root, target)),
-  );
+  const linked = [
+    ...new Set([...body.matchAll(LINK)].map((m) => m[1] as string)),
+  ].filter((target) => existsSync(resolve(root, target)));
   // Addresses are read from the folder of the file, as GitHub reads them.
   const here = relative(dirname(path), join(".preview"));
   body = body.replace(LINK, (whole, target: string) =>

@@ -8,12 +8,26 @@ import {
   ColumnChartPlot,
   ColumnChartSegment,
 } from "../src/cards/parts/column-chart.ts";
-import { Dial, dialArc, DialHole, DialRing, DialTick } from "../src/cards/parts/dial.ts";
+import {
+  Dial,
+  dialArc,
+  DialHole,
+  DialRing,
+  DialTick,
+} from "../src/cards/parts/dial.ts";
 import { Heatmap, HeatmapCell } from "../src/cards/parts/heatmap.ts";
-import { SegmentedMeter, SegmentedMeterSegment } from "../src/cards/parts/segmented-meter.ts";
+import {
+  SegmentedMeter,
+  SegmentedMeterSegment,
+} from "../src/cards/parts/segmented-meter.ts";
 import { level, share } from "../src/cards/parts/share.ts";
 import { Sparkline, SparklinePoint } from "../src/cards/parts/sparkline.ts";
-import { changeOf, Stat, StatChange, StatValue } from "../src/cards/parts/stat.ts";
+import {
+  changeOf,
+  Stat,
+  StatChange,
+  StatValue,
+} from "../src/cards/parts/stat.ts";
 import { currentRun, Streak, StreakDay } from "../src/cards/parts/streak.ts";
 import {
   Treemap,
@@ -33,7 +47,9 @@ describe("share and level", () => {
   });
 
   test("a level is how many steps a value has reached", () => {
-    expect([0, 1, 4, 5, 99].map((value) => level(value, [1, 5, 15]))).toEqual([0, 1, 1, 2, 3]);
+    expect([0, 1, 4, 5, 99].map((value) => level(value, [1, 5, 15]))).toEqual([
+      0, 1, 1, 2, 3,
+    ]);
   });
 });
 
@@ -47,8 +63,12 @@ describe("ColumnChart", () => {
         </ColumnChartPlot>
       </ColumnChart>,
     );
-    expect(html).toStartWith('<div aria-label="Sales" data-slot="column-chart" role="img">');
-    expect(html).toContain('<div data-slot="column-chart-plot" style="--column-chart-steps:4">');
+    expect(html).toStartWith(
+      '<div aria-label="Sales" data-slot="column-chart" role="img">',
+    );
+    expect(html).toContain(
+      '<div data-slot="column-chart-plot" style="--column-chart-steps:4">',
+    );
     expect(html).toContain(
       '<div data-slot="column-chart-column" data-highlighted="" style="--column-chart-size:25%">',
     );
@@ -79,7 +99,9 @@ describe("Heatmap", () => {
     );
 
   test("a cell takes the shade its value has reached", () => {
-    expect(cell({ value: 0 })).toContain('data-slot="heatmap-cell" data-level="0"');
+    expect(cell({ value: 0 })).toContain(
+      'data-slot="heatmap-cell" data-level="0"',
+    );
     expect(cell({ value: 10 })).toContain('data-level="2"');
     expect(cell({ value: 5000 })).toContain('data-level="3"');
   });
@@ -110,7 +132,11 @@ describe("SegmentedMeter", () => {
 describe("Stat", () => {
   test("which way a number went, by how much, and against what", () => {
     expect(changeOf(150, 100)).toEqual({ trend: "up", delta: 50, ratio: 0.5 });
-    expect(changeOf(50, 100)).toEqual({ trend: "down", delta: -50, ratio: -0.5 });
+    expect(changeOf(50, 100)).toEqual({
+      trend: "down",
+      delta: -50,
+      ratio: -0.5,
+    });
     expect(changeOf(7, 7)).toEqual({ trend: "flat", delta: 0, ratio: 0 });
     expect(changeOf(7, 0)).toEqual({ trend: "up", delta: 7, ratio: null });
   });
@@ -154,8 +180,14 @@ describe("treemapLayout", () => {
 
   test("a box is cut along its longer side", () => {
     const tree = treemapLayout(items, 200, 100);
-    expect(tree).toMatchObject({ kind: "branch", orientation: "horizontal", value: 12 });
-    expect(treemapLayout(items, 100, 200)).toMatchObject({ orientation: "vertical" });
+    expect(tree).toMatchObject({
+      kind: "branch",
+      orientation: "horizontal",
+      value: 12,
+    });
+    expect(treemapLayout(items, 100, 200)).toMatchObject({
+      orientation: "vertical",
+    });
     // The half of 3, 2 and 1 is a square, cut side by side, and what is left of it is tall.
     const rest = tree?.kind === "branch" ? tree.children[1] : null;
     expect(rest).toMatchObject({ orientation: "horizontal" });
@@ -166,7 +198,9 @@ describe("treemapLayout", () => {
 
   test("what has no value has no box", () => {
     expect(treemapLayout([{ value: 0, item: "none" }], 10, 10)).toBeNull();
-    expect(treemapLayout([...items, { value: 0, item: "none" }], 10, 10)).toMatchObject({
+    expect(
+      treemapLayout([...items, { value: 0, item: "none" }], 10, 10),
+    ).toMatchObject({
       value: 12,
     });
     expect(treemapLayout([{ value: 4, item: "one" }], 10, 5)).toEqual({
@@ -221,7 +255,9 @@ describe("Streak", () => {
     expect(html).toContain("<b>2 of 3</b>");
     expect(html).toContain('<i data-slot="streak-day" data-level="1"></i>');
     expect(html).toContain('<i data-slot="streak-day" data-level="0"></i>');
-    expect(html).toContain('<i data-slot="streak-day" data-level="1" data-current=""></i>');
+    expect(html).toContain(
+      '<i data-slot="streak-day" data-level="1" data-current=""></i>',
+    );
     expect(html).toContain(
       '<i data-slot="streak-day" data-level="2" data-current="" data-today=""></i>',
     );

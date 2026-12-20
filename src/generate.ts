@@ -16,7 +16,14 @@ import { parseArgs } from "node:util";
 
 import { Glob } from "bun";
 
-import { buildAssets, GAP, gapImage, renderBoth, reviewCards, shareCards } from "./cards/index.ts";
+import {
+  buildAssets,
+  GAP,
+  gapImage,
+  renderBoth,
+  reviewCards,
+  shareCards,
+} from "./cards/index.ts";
 import { needsCommitTimes, parseConfig } from "./config.ts";
 import { daysBefore } from "./format.ts";
 import {
@@ -63,11 +70,16 @@ if (flags.refresh && !only && !flags["all-years"]) {
 }
 
 const configFile = Bun.file(join(root, "profile.config.json"));
-const config = parseConfig((await configFile.exists()) ? await configFile.json() : {});
+const config = parseConfig(
+  (await configFile.exists()) ? await configFile.json() : {},
+);
 config.user ||= Bun.env.GITHUB_REPOSITORY_OWNER ?? viewerLogin();
 
 /** The files of a directory that are named after a year. */
-async function yearFiles(dir: string, extension: string): Promise<Map<number, string>> {
+async function yearFiles(
+  dir: string,
+  extension: string,
+): Promise<Map<number, string>> {
   const files = new Map<number, string>();
   for (const file of existsSync(dir) ? readdirSync(dir) : []) {
     const year = new RegExp(`^(\\d{4})\\.${extension}$`).exec(file)?.[1];
@@ -90,7 +102,11 @@ const first =
     ? Math.min(...snapshots.keys())
     : new Date(fetchCreatedAt(config.user)).getUTCFullYear());
 
-const refresh = flags.refresh ? (flags["all-years"] ? "all" : [only as number]) : undefined;
+const refresh = flags.refresh
+  ? flags["all-years"]
+    ? "all"
+    : [only as number]
+  : undefined;
 const stale = yearsToFetch({ first, thisYear, snapshots, refresh });
 const totals = fetchTotals(config.user, stale, config.privateContributions);
 const fresh = new Map(stale.map((year) => [year, fetchActivity(owners, year)]));
@@ -112,17 +128,27 @@ for (const year of stale) {
     repos,
   });
   snapshots.set(year, snapshot);
-  await Bun.write(join(root, SNAPSHOTS, `${year}.json`), serializeSnapshot(snapshot));
+  await Bun.write(
+    join(root, SNAPSHOTS, `${year}.json`),
+    serializeSnapshot(snapshot),
+  );
   console.log(`${SNAPSHOTS}/${year}.json`);
 }
 
 // Snapshots from before the days were kept get them, and nothing else changes.
 const dayless = yearsWithoutDays(config, snapshots.values());
-for (const { year, days } of fetchTotals(config.user, dayless, config.privateContributions)) {
+for (const { year, days } of fetchTotals(
+  config.user,
+  dayless,
+  config.privateContributions,
+)) {
   const snapshot = snapshots.get(year);
   if (!snapshot || !days.length) continue;
   snapshot.days = days;
-  await Bun.write(join(root, SNAPSHOTS, `${year}.json`), serializeSnapshot(snapshot));
+  await Bun.write(
+    join(root, SNAPSHOTS, `${year}.json`),
+    serializeSnapshot(snapshot),
+  );
   console.log(`${SNAPSHOTS}/${year}.json (days)`);
 }
 
@@ -134,18 +160,27 @@ for (const year of yearsWithoutIssues(snapshots.values())) {
   if (!snapshot) continue;
   snapshot.filed = searchFiledIssues(owners, `${year}-01-01..${year}-12-31`);
   if (snapshot.filed.length) backfilled.push(year);
-  await Bun.write(join(root, SNAPSHOTS, `${year}.json`), serializeSnapshot(snapshot));
+  await Bun.write(
+    join(root, SNAPSHOTS, `${year}.json`),
+    serializeSnapshot(snapshot),
+  );
   console.log(`${SNAPSHOTS}/${year}.json (issues)`);
 }
 
-const chart = { repos, snapshots: [...snapshots.values()].sort((a, b) => a.year - b.year) };
+const chart = {
+  repos,
+  snapshots: [...snapshots.values()].sort((a, b) => a.year - b.year),
+};
 
 const { contributions, issues } = config.sections;
-const since = (days: number) => daysBefore(now, days).toISOString().slice(0, 10);
+const since = (days: number) =>
+  daysBefore(now, days).toISOString().slice(0, 10);
 const merged = contributions.enabled
   ? searchMergedPRs(owners, `>=${since(contributions.sinceDays)}`)
   : [];
-const filed = issues.enabled ? searchFiledIssues(owners, `>=${since(issues.sinceDays)}`) : [];
+const filed = issues.enabled
+  ? searchFiledIssues(owners, `>=${since(issues.sinceDays)}`)
+  : [];
 // A card cannot load an image, so the avatars it shows are put inside it.
 const shown = [
   ...(contributions.style === "images" ? upstreamGroups(merged, config) : []),
@@ -177,20 +212,38 @@ const dir = join(root, config.reviews.dir);
 const existing = await yearFiles(dir, "md");
 if (config.reviews.enabled) {
   const all = flags["all-years"];
-  for (const year of yearsToBuild({ first, thisYear, existing, all, only, also: backfilled })) {
+  for (const year of yearsToBuild({
+    first,
+    thisYear,
+    existing,
+    all,
+    only,
+    also: backfilled,
+  })) {
     const snapshot = snapshots.get(year);
     if (!snapshot) continue;
     const cards = reviewCards(config, chart, snapshot, now);
-    const shared = shareCards(cards.activity, snapshot, assets, relative(dir, root));
-    const review = renderReview(config, snapshot, { ...cards, activity: shared.cards });
+    const shared = shareCards(
+      cards.activity,
+      snapshot,
+      assets,
+      relative(dir, root),
+    );
+    const review = renderReview(config, snapshot, {
+      ...cards,
+      activity: shared.cards,
+    });
     if (!review) continue;
     await Bun.write(join(dir, `${year}.md`), review);
     // The images of a review live next to it, and are drawn again only with it.
     rmSync(join(dir, "assets", String(year)), { recursive: true, force: true });
-    for (const [path, content] of [...shared.own, ...cards.created].flatMap(renderBoth)) {
+    for (const [path, content] of [...shared.own, ...cards.created].flatMap(
+      renderBoth,
+    )) {
       await Bun.write(join(dir, path), content);
     }
-    if (cards.activity.length || cards.created.length) await Bun.write(join(dir, GAP), gapImage());
+    if (cards.activity.length || cards.created.length)
+      await Bun.write(join(dir, GAP), gapImage());
     for (const warning of cards.warnings) warned.add(`reviews: ${warning}`);
     existing.set(year, review);
     console.log(`${config.reviews.dir}/${year}.md`);
@@ -199,7 +252,8 @@ if (config.reviews.enabled) {
 for (const warning of warned) console.warn(`warning: ${warning}`);
 
 const data = { ...cardData, years: [...existing.keys()] };
-for (const [path, content] of assets) await Bun.write(join(root, path), content);
+for (const [path, content] of assets)
+  await Bun.write(join(root, path), content);
 // An image that no card draws any more would stay in the repository for good.
 const drawn = new Glob("assets/**/*.svg").scan({ cwd: root, absolute: true });
 for await (const file of drawn) {
@@ -208,7 +262,12 @@ for await (const file of drawn) {
 console.log("assets/");
 
 const readmeFile = Bun.file(join(root, "README.md"));
-const { text, warnings } = fillReadme(await readmeFile.text(), config, data, now);
+const { text, warnings } = fillReadme(
+  await readmeFile.text(),
+  config,
+  data,
+  now,
+);
 for (const warning of warnings) console.warn(`warning: ${warning}`);
 await Bun.write(readmeFile, text);
 console.log("README.md");

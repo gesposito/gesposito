@@ -127,20 +127,24 @@ function gql<T>(query: string, variables: Record<string, unknown> = {}): T {
         data: T;
         errors?: { message: string }[];
       };
-      if (body.errors?.length) throw new Error(body.errors.map((e) => e.message).join("; "));
+      if (body.errors?.length)
+        throw new Error(body.errors.map((e) => e.message).join("; "));
       return body.data;
     }
     const error = proc.stderr.toString().trim();
     // GitHub answers 502 or 504 when a query runs out of time: worth another try.
     if (attempt === ATTEMPTS || !/HTTP 50[234]/.test(error)) {
-      throw new Error(`gh api graphql failed: ${error || `exit ${proc.exitCode}`}`);
+      throw new Error(
+        `gh api graphql failed: ${error || `exit ${proc.exitCode}`}`,
+      );
     }
     Bun.sleepSync(1000 * 2 ** attempt);
   }
 }
 
 export function viewerLogin(): string {
-  return gql<{ viewer: { login: string } }>("{ viewer { login } }").viewer.login;
+  return gql<{ viewer: { login: string } }>("{ viewer { login } }").viewer
+    .login;
 }
 
 export function fetchCreatedAt(user: string): string {
@@ -155,8 +159,9 @@ export function fetchRepos(owner: string): Repo[] {
   const repos: RepoNode[] = [];
   let after: string | null = null;
   do {
-    const data: { repositoryOwner: { repositories: Page<RepoNode> } | null } = gql(
-      `query($owner: String!, $after: String) {
+    const data: { repositoryOwner: { repositories: Page<RepoNode> } | null } =
+      gql(
+        `query($owner: String!, $after: String) {
         repositoryOwner(login: $owner) {
           repositories(first: 50, after: $after, privacy: PUBLIC, isFork: false,
                        ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) {
@@ -173,9 +178,10 @@ export function fetchRepos(owner: string): Repo[] {
           }
         }
       }`,
-      { owner, after },
-    );
-    if (!data.repositoryOwner) throw new Error(`No such user or organization: ${owner}`);
+        { owner, after },
+      );
+    if (!data.repositoryOwner)
+      throw new Error(`No such user or organization: ${owner}`);
     const page = data.repositoryOwner.repositories;
     repos.push(...page.nodes);
     after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
@@ -204,7 +210,10 @@ export function toRepos(nodes: RepoNode[]): Repo[] {
 }
 
 /** Merged pull requests to public repositories outside the given accounts, newest first. */
-export function searchMergedPRs(owners: string[], range: string): PullRequest[] {
+export function searchMergedPRs(
+  owners: string[],
+  range: string,
+): PullRequest[] {
   const [user, ...orgs] = owners;
   const mine = [`-user:${user}`, ...orgs.map((org) => `-org:${org}`)].join(" ");
   const q = `author:${user} is:pr is:merged is:public ${mine} merged:${range}`;
@@ -224,14 +233,18 @@ export function searchMergedPRs(owners: string[], range: string): PullRequest[] 
       { q, after },
     );
     found.push(...data.search.nodes);
-    after = data.search.pageInfo.hasNextPage ? data.search.pageInfo.endCursor : null;
+    after = data.search.pageInfo.hasNextPage
+      ? data.search.pageInfo.endCursor
+      : null;
   } while (after);
   return toPullRequests(found);
 }
 
 export function toPullRequests(nodes: Partial<PullRequest>[]): PullRequest[] {
   return nodes
-    .filter((pr): pr is PullRequest => Boolean(pr.url && pr.mergedAt && pr.repository))
+    .filter((pr): pr is PullRequest =>
+      Boolean(pr.url && pr.mergedAt && pr.repository),
+    )
     .filter((pr) => !pr.repository.isPrivate)
     .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt));
 }
@@ -257,12 +270,16 @@ export function searchFiledIssues(owners: string[], range: string): Issue[] {
       { q, after },
     );
     found.push(...data.search.nodes);
-    after = data.search.pageInfo.hasNextPage ? data.search.pageInfo.endCursor : null;
+    after = data.search.pageInfo.hasNextPage
+      ? data.search.pageInfo.endCursor
+      : null;
   } while (after);
   return toIssues(found);
 }
 
-export type IssueNode = Partial<Omit<Issue, "completed">> & { stateReason?: string | null };
+export type IssueNode = Partial<Omit<Issue, "completed">> & {
+  stateReason?: string | null;
+};
 
 export function toIssues(nodes: IssueNode[]): Issue[] {
   return nodes
@@ -290,25 +307,38 @@ export function fetchActivity(owners: string[], year: number): Activity[] {
       }`,
     )
     .join("\n");
-  const data = gql<{ user: { contributionsCollection: ContributionsCollection } }>(
+  const data = gql<{
+    user: { contributionsCollection: ContributionsCollection };
+  }>(
     `query($user: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $user) { contributionsCollection(from: $from, to: $to) { ${fields} } }
     }`,
-    { user: owners[0], from: `${year}-01-01T00:00:00Z`, to: `${year}-12-31T23:59:59Z` },
+    {
+      user: owners[0],
+      from: `${year}-01-01T00:00:00Z`,
+      to: `${year}-12-31T23:59:59Z`,
+    },
   );
   return toActivity(data.user.contributionsCollection, owners);
 }
 
 /** Drops private repositories, and the accounts' own forks of other projects. */
-export function toActivity(collection: ContributionsCollection, owners: string[]): Activity[] {
+export function toActivity(
+  collection: ContributionsCollection,
+  owners: string[],
+): Activity[] {
   const own = new Set(owners.map((o) => o.toLowerCase()));
   const rows = new Map<string, Activity>();
-  for (const [kind, field] of Object.entries(KINDS) as [keyof typeof KINDS, string][]) {
+  for (const [kind, field] of Object.entries(KINDS) as [
+    keyof typeof KINDS,
+    string,
+  ][]) {
     for (const { repository, contributions } of collection[
       field as keyof ContributionsCollection
     ]) {
       if (repository.isPrivate) continue;
-      if (repository.isFork && own.has(repository.owner.login.toLowerCase())) continue;
+      if (repository.isFork && own.has(repository.owner.login.toLowerCase()))
+        continue;
       const { nameWithOwner, url } = repository;
       const row = rows.get(nameWithOwner) ?? {
         repo: { nameWithOwner, url },
@@ -330,7 +360,9 @@ export interface YearNode {
   restrictedContributionsCount: number;
   contributionCalendar: {
     totalContributions: number;
-    weeks: { contributionDays: { date: string; contributionCount: number }[] }[];
+    weeks: {
+      contributionDays: { date: string; contributionCount: number }[];
+    }[];
   };
 }
 
@@ -395,7 +427,9 @@ export function toTotals(
  * load another one, so the avatars it shows travel inside it. One that cannot
  * be fetched is left out, and its card goes without.
  */
-export async function fetchImages(urls: string[]): Promise<Record<string, string>> {
+export async function fetchImages(
+  urls: string[],
+): Promise<Record<string, string>> {
   const images: Record<string, string> = {};
   await Promise.all(
     [...new Set(urls)].map(async (url) => {
@@ -415,9 +449,12 @@ export async function fetchImages(urls: string[]): Promise<Record<string, string
 
 /** The id of an account, which is how a commit history is asked for one author. */
 export function fetchUserId(user: string): string {
-  return gql<{ user: { id: string } }>("query($user: String!) { user(login: $user) { id } }", {
-    user,
-  }).user.id;
+  return gql<{ user: { id: string } }>(
+    "query($user: String!) { user(login: $user) { id } }",
+    {
+      user,
+    },
+  ).user.id;
 }
 
 interface HistoryNode {
@@ -444,7 +481,9 @@ export function fetchCommitTimes(
       const data: {
         repository: {
           isPrivate: boolean;
-          defaultBranchRef: { target: { history?: Page<HistoryNode> } | null } | null;
+          defaultBranchRef: {
+            target: { history?: Page<HistoryNode> } | null;
+          } | null;
         } | null;
       } = gql(
         `query($owner: String!, $name: String!, $author: ID!, $since: GitTimestamp!,

@@ -44,7 +44,9 @@ const stat = definePrimitive({
     root: slot({
       attrs: (state) => ({
         "data-trend":
-          state.previous === undefined ? undefined : changeOf(state.value, state.previous).trend,
+          state.previous === undefined
+            ? undefined
+            : changeOf(state.value, state.previous).trend,
       }),
     }),
     label: slot({}),
@@ -53,7 +55,8 @@ const stat = definePrimitive({
       present: (state) => state.previous !== undefined,
       state: (state) => changeOf(state.value, state.previous ?? state.value),
       attrs: (state) => ({
-        "data-trend": changeOf(state.value, state.previous ?? state.value).trend,
+        "data-trend": changeOf(state.value, state.previous ?? state.value)
+          .trend,
       }),
     }),
     note: slot({}),

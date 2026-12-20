@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 
 import { reviewCards } from "../src/cards/index.ts";
-import { FINAL, IN_PROGRESS, renderReview, yearsToBuild } from "../src/review.ts";
+import {
+  FINAL,
+  IN_PROGRESS,
+  renderReview,
+  yearsToBuild,
+} from "../src/review.ts";
 import {
   activity,
   config,
@@ -36,16 +41,22 @@ describe("yearsToBuild", () => {
   });
 
   test("a year still in progress is built once more after it ends", () => {
-    expect(yearsToBuild({ ...range, thisYear: 2027 })).toEqual([2023, 2026, 2027]);
+    expect(yearsToBuild({ ...range, thisYear: 2027 })).toEqual([
+      2023, 2026, 2027,
+    ]);
   });
 
   test("one final year, or all of them, on request", () => {
     expect(yearsToBuild({ ...range, only: 2024 })).toEqual([2023, 2024, 2026]);
-    expect(yearsToBuild({ ...range, all: true })).toEqual([2023, 2024, 2025, 2026]);
+    expect(yearsToBuild({ ...range, all: true })).toEqual([
+      2023, 2024, 2025, 2026,
+    ]);
   });
 
   test("a final year whose snapshot gained something", () => {
-    expect(yearsToBuild({ ...range, also: [2025] })).toEqual([2023, 2025, 2026]);
+    expect(yearsToBuild({ ...range, also: [2025] })).toEqual([
+      2023, 2025, 2026,
+    ]);
   });
 });
 
@@ -78,7 +89,11 @@ describe("renderReview", () => {
             release("v0.0.1", "2025-12-31T00:00:00Z"),
           ],
         }),
-        repo("demo", { createdAt: "2026-01-15T00:00:00Z", isArchived: true, description: null }),
+        repo("demo", {
+          createdAt: "2026-01-15T00:00:00Z",
+          isArchived: true,
+          description: null,
+        }),
         repo("older", { createdAt: "2019-01-01T00:00:00Z" }),
       ],
     });
@@ -127,7 +142,12 @@ describe("renderReview", () => {
       { repos, activity: [activity("octo/app", { commits: 12 })], public: 12 },
       options,
     );
-    const cards = reviewCards(config(options), { repos, snapshots: [year] }, year, NOW);
+    const cards = reviewCards(
+      config(options),
+      { repos, snapshots: [year] },
+      year,
+      NOW,
+    );
     expect(renderReview(config(options), year, cards)).toBe(
       [
         "# 2026 in review",
@@ -141,7 +161,11 @@ describe("renderReview", () => {
               "12 contributions in 2026. 12 public commits, 0 public pull requests, 1 new repository, 0 pull requests merged upstream.",
               768,
             ),
-            shown("assets/2026/repos", "Public commits in 2026 by repository: app 12.", 768),
+            shown(
+              "assets/2026/repos",
+              "Public commits in 2026 by repository: app 12.",
+              768,
+            ),
           ],
           768,
         ),
@@ -178,7 +202,12 @@ describe("renderReview", () => {
     const options = { reviews: { cards: ["year"] } };
     const repos = [repo("app", { createdAt: "2026-03-01T00:00:00Z" })];
     const year = snapshot(2026, { repos, public: 1 }, options);
-    const cards = reviewCards(config(options), { repos, snapshots: [year] }, year, NOW);
+    const cards = reviewCards(
+      config(options),
+      { repos, snapshots: [year] },
+      year,
+      NOW,
+    );
     const text = renderReview(config(options), year, cards);
     expect(text).toContain("assets/2026/year-light.svg");
     expect(text).toContain(
@@ -190,8 +219,14 @@ describe("renderReview", () => {
     const text = review({
       filed: [
         issue("small/tool", 3, "2026-09-01T00:00:00Z", { stars: 15 }),
-        issue("big/lib", 8, "2026-08-01T00:00:00Z", { stars: 28204, title: "Leak | crash" }),
-        issue("big/lib", 5, "2026-03-01T00:00:00Z", { stars: 28204, completed: true }),
+        issue("big/lib", 8, "2026-08-01T00:00:00Z", {
+          stars: 28204,
+          title: "Leak | crash",
+        }),
+        issue("big/lib", 5, "2026-03-01T00:00:00Z", {
+          stars: 28204,
+          completed: true,
+        }),
       ],
     });
     const at = (text ?? "").indexOf("## Issues filed");
@@ -207,10 +242,12 @@ describe("renderReview", () => {
   });
 
   test("issues alone make a review, and a snapshot from before them has none", () => {
-    expect(review({ filed: [issue("big/lib", 1, "2026-03-01T00:00:00Z")] })).toContain(
-      "## Issues filed",
-    );
-    const before = { ...snapshot(2026, { activity: [activity("octo/app", { commits: 1 })] }) };
+    expect(
+      review({ filed: [issue("big/lib", 1, "2026-03-01T00:00:00Z")] }),
+    ).toContain("## Issues filed");
+    const before = {
+      ...snapshot(2026, { activity: [activity("octo/app", { commits: 1 })] }),
+    };
     delete before.filed;
     expect(renderReview(config(), before)).not.toContain("## Issues filed");
   });
@@ -247,7 +284,10 @@ describe("renderReview", () => {
 
   test("the table leaves out the columns that would be empty", () => {
     const text = review({
-      activity: [activity("octo/a", { commits: 3 }), activity("octo/b", { commits: 2, prs: 1 })],
+      activity: [
+        activity("octo/a", { commits: 3 }),
+        activity("octo/b", { commits: 2, prs: 1 }),
+      ],
     });
     expect(text).toContain(
       [

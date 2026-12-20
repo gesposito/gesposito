@@ -10,7 +10,9 @@ type SegmentedMeterOptions = {
   total?: number;
 };
 
-const whole = (options: SegmentedMeterOptions) => ({ total: options.total ?? 0 });
+const whole = (options: SegmentedMeterOptions) => ({
+  total: options.total ?? 0,
+});
 
 /** One bar cut into named parts, each as long as its share of the total. */
 const segmentedMeter = definePrimitive({
@@ -38,9 +40,17 @@ const segmentedMeter = definePrimitive({
   }),
 });
 
-const { Root: SegmentedMeter, Segment: SegmentedMeterSegment } = createParts(segmentedMeter, {
-  root: "div",
-  segment: "i",
-});
+const { Root: SegmentedMeter, Segment: SegmentedMeterSegment } = createParts(
+  segmentedMeter,
+  {
+    root: "div",
+    segment: "i",
+  },
+);
 
-export { SegmentedMeter, type SegmentedMeterOptions, SegmentedMeterSegment, segmentedMeter };
+export {
+  SegmentedMeter,
+  type SegmentedMeterOptions,
+  SegmentedMeterSegment,
+  segmentedMeter,
+};

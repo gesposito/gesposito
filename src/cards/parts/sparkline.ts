@@ -10,7 +10,9 @@ type SparklineOptions = {
   values?: number[];
 };
 
-const series = (options: SparklineOptions) => ({ values: options.values ?? [] });
+const series = (options: SparklineOptions) => ({
+  values: options.values ?? [],
+});
 
 /** A small chart without axes: a point per value, as tall as its share of the largest. */
 const sparkline = definePrimitive({
@@ -29,7 +31,9 @@ const sparkline = definePrimitive({
         return {
           "data-empty": value <= 0 ? "" : undefined,
           "data-peak": value > 0 && value === peak ? "" : undefined,
-          style: css({ "--sparkline-size": value > 0 ? share(value, peak) : undefined }),
+          style: css({
+            "--sparkline-size": value > 0 ? share(value, peak) : undefined,
+          }),
         };
       },
     }),

@@ -9,7 +9,15 @@ import {
   yearsWithoutDays,
   yearsWithoutIssues,
 } from "../src/snapshot.ts";
-import { activity, config, issue, pr, release, repo, snapshot } from "./fixtures.ts";
+import {
+  activity,
+  config,
+  issue,
+  pr,
+  release,
+  repo,
+  snapshot,
+} from "./fixtures.ts";
 
 describe("takeSnapshot", () => {
   const repos = [
@@ -31,7 +39,10 @@ describe("takeSnapshot", () => {
   const taken = takeSnapshot(config({ exclude: { repos: ["*-repro"] } }), {
     year: 2026,
     final: true,
-    totals: { year: 2026, public: 40, private: 2 } as { public: number; private: number },
+    totals: { year: 2026, public: 40, private: 2 } as {
+      public: number;
+      private: number;
+    },
     activity: [activity("octo/early", { commits: 38 })],
     merged: [pr("big/lib", 1, "2026-11-01T00:00:00Z")],
     filed: [issue("big/lib", 4, "2026-10-01T00:00:00Z")],
@@ -39,7 +50,9 @@ describe("takeSnapshot", () => {
   });
 
   test("keeps the issues filed elsewhere", () => {
-    expect(taken.filed?.map((i) => i.url)).toEqual(["https://github.com/big/lib/issues/4"]);
+    expect(taken.filed?.map((i) => i.url)).toEqual([
+      "https://github.com/big/lib/issues/4",
+    ]);
   });
 
   test("keeps the repositories made in the year, oldest first, archived ones too", () => {
@@ -71,7 +84,9 @@ describe("takeSnapshot", () => {
   });
 
   test("survives being written and read", () => {
-    expect(parseSnapshot(serializeSnapshot(taken), "snapshots/2026.json")).toEqual(taken);
+    expect(
+      parseSnapshot(serializeSnapshot(taken), "snapshots/2026.json"),
+    ).toEqual(taken);
   });
 });
 
@@ -92,7 +107,11 @@ describe("the days of the year", () => {
   });
 
   test("the snapshots without them are the ones to ask about, if they are wanted at all", () => {
-    const snapshots = [snapshot(2024), snapshot(2025, { days }, shown), snapshot(2026)];
+    const snapshots = [
+      snapshot(2024),
+      snapshot(2025, { days }, shown),
+      snapshot(2026),
+    ];
     expect(yearsWithoutDays(config(shown), snapshots)).toEqual([2024, 2026]);
     expect(yearsWithoutDays(config(), snapshots)).toEqual([]);
   });
@@ -115,15 +134,23 @@ describe("the issues filed", () => {
 describe("isEmpty", () => {
   test("a year with nothing in it", () => {
     expect(isEmpty(snapshot(2012))).toBe(true);
-    expect(isEmpty(snapshot(2012, { filed: [issue("big/lib", 1, "2012-03-01T00:00:00Z")] }))).toBe(
-      false,
-    );
+    expect(
+      isEmpty(
+        snapshot(2012, {
+          filed: [issue("big/lib", 1, "2012-03-01T00:00:00Z")],
+        }),
+      ),
+    ).toBe(false);
   });
 
   test("a private count alone is something", () => {
     expect(isEmpty(snapshot(2023, { private: 1571 }))).toBe(false);
     expect(
-      isEmpty(snapshot(2011, { repos: [repo("first", { createdAt: "2011-11-01T00:00:00Z" })] })),
+      isEmpty(
+        snapshot(2011, {
+          repos: [repo("first", { createdAt: "2011-11-01T00:00:00Z" })],
+        }),
+      ),
     ).toBe(false);
   });
 });
@@ -148,7 +175,11 @@ describe("yearsToFetch", () => {
   });
 
   test("a final year again, on request", () => {
-    expect(yearsToFetch({ ...range, refresh: [2023] })).toEqual([2022, 2023, 2025, 2026]);
-    expect(yearsToFetch({ ...range, refresh: "all" })).toEqual([2022, 2023, 2024, 2025, 2026]);
+    expect(yearsToFetch({ ...range, refresh: [2023] })).toEqual([
+      2022, 2023, 2025, 2026,
+    ]);
+    expect(yearsToFetch({ ...range, refresh: "all" })).toEqual([
+      2022, 2023, 2024, 2025, 2026,
+    ]);
   });
 });

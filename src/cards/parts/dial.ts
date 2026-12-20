@@ -15,12 +15,21 @@ type Side = "top" | "right" | "bottom" | "left";
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
-const turn = (options: DialOptions) => ({ max: options.max ?? 0, least: options.least ?? 0 });
+const turn = (options: DialOptions) => ({
+  max: options.max ?? 0,
+  least: options.least ?? 0,
+});
 
 /** Where an arc starts and ends, in degrees clockwise from the top. */
-function dialArc(from: number, to: number, max: number, least = 0): [number, number] {
+function dialArc(
+  from: number,
+  to: number,
+  max: number,
+  least = 0,
+): [number, number] {
   if (max <= 0) return [0, 0];
-  const angle = (value: number) => (Math.min(max, Math.max(0, value)) / max) * 360;
+  const angle = (value: number) =>
+    (Math.min(max, Math.max(0, value)) / max) * 360;
   let start = angle(Math.min(from, to));
   let end = Math.max(angle(Math.max(from, to)), start + least);
   if (end > 360) [start, end] = [Math.max(0, 360 - (end - start)), 360];

@@ -47,7 +47,9 @@ const streak = definePrimitive({
         current: currentRun(state.values).length,
         active: state.values.filter((value) => value > 0).length,
       }),
-      attrs: (state) => ({ style: css({ "--streak-days": String(state.values.length) }) }),
+      attrs: (state) => ({
+        style: css({ "--streak-days": String(state.values.length) }),
+      }),
     }),
     day: slot<{ index?: number }>({
       props: { index: "number" },
@@ -57,7 +59,8 @@ const streak = definePrimitive({
         const run = currentRun(state.values);
         return {
           "data-level": String(level(value, state.steps)),
-          "data-current": index <= run.end && index > run.end - run.length ? "" : undefined,
+          "data-current":
+            index <= run.end && index > run.end - run.length ? "" : undefined,
           "data-today": index === state.values.length - 1 ? "" : undefined,
         };
       },
@@ -65,6 +68,9 @@ const streak = definePrimitive({
   }),
 });
 
-const { Root: Streak, Day: StreakDay } = createParts(streak, { root: "div", day: "i" });
+const { Root: Streak, Day: StreakDay } = createParts(streak, {
+  root: "div",
+  day: "i",
+});
 
 export { currentRun, Streak, StreakDay, type StreakOptions, streak };
