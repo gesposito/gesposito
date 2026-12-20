@@ -79,6 +79,7 @@ an empty title has no heading:
 
 A group of `sections.projects.groups`:
 
+<!-- prettier-ignore -->
 ```json
 { "title": "GitHub Actions", "repos": ["action-*"], "topics": ["github-actions"], "archived": true }
 ```
