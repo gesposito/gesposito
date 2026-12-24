@@ -2,8 +2,8 @@
   "year": 2026,
   "final": false,
   "totals": {
-    "public": 4646,
-    "private": 13653
+    "public": 4662,
+    "private": 13769
   },
   "activity": [
     {
@@ -21,7 +21,7 @@
         "nameWithOwner": "pipevals/pipevals",
         "url": "https://github.com/pipevals/pipevals"
       },
-      "commits": 519,
+      "commits": 521,
       "prs": 24,
       "issues": 0,
       "reviews": 0
@@ -61,7 +61,7 @@
         "nameWithOwner": "gesposito/react-model-context",
         "url": "https://github.com/gesposito/react-model-context"
       },
-      "commits": 157,
+      "commits": 159,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -71,8 +71,18 @@
         "nameWithOwner": "gesposito/momentum",
         "url": "https://github.com/gesposito/momentum"
       },
-      "commits": 146,
+      "commits": 149,
       "prs": 1,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/notes-tui",
+        "url": "https://github.com/gesposito/notes-tui"
+      },
+      "commits": 58,
+      "prs": 0,
       "issues": 0,
       "reviews": 0
     },
@@ -82,16 +92,6 @@
         "url": "https://github.com/gesposito/agent-librarian"
       },
       "commits": 57,
-      "prs": 0,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "gesposito/notes-tui",
-        "url": "https://github.com/gesposito/notes-tui"
-      },
-      "commits": 56,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -111,7 +111,7 @@
         "nameWithOwner": "portable-markdown/site",
         "url": "https://github.com/portable-markdown/site"
       },
-      "commits": 43,
+      "commits": 45,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -128,6 +128,16 @@
     },
     {
       "repo": {
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker"
+      },
+      "commits": 38,
+      "prs": 3,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
         "nameWithOwner": "portable-markdown/pmd-web",
         "url": "https://github.com/portable-markdown/pmd-web"
       },
@@ -138,20 +148,10 @@
     },
     {
       "repo": {
-        "nameWithOwner": "pipevals/workflow-walker",
-        "url": "https://github.com/pipevals/workflow-walker"
-      },
-      "commits": 36,
-      "prs": 3,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
         "nameWithOwner": "gesposito/open-sourcing",
         "url": "https://github.com/gesposito/open-sourcing"
       },
-      "commits": 24,
+      "commits": 26,
       "prs": 1,
       "issues": 0,
       "reviews": 0
@@ -168,22 +168,22 @@
     },
     {
       "repo": {
-        "nameWithOwner": "mobxjs/mobx",
-        "url": "https://github.com/mobxjs/mobx"
-      },
-      "commits": 4,
-      "prs": 7,
-      "issues": 1,
-      "reviews": 0
-    },
-    {
-      "repo": {
         "nameWithOwner": "gathertown/webhook-objects",
         "url": "https://github.com/gathertown/webhook-objects"
       },
       "commits": 4,
       "prs": 4,
       "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "mobxjs/mobx",
+        "url": "https://github.com/mobxjs/mobx"
+      },
+      "commits": 4,
+      "prs": 7,
+      "issues": 1,
       "reviews": 0
     },
     {
@@ -208,12 +208,12 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/jest-idle-restart-repro",
-        "url": "https://github.com/gesposito/jest-idle-restart-repro"
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc"
       },
       "commits": 2,
       "prs": 0,
-      "issues": 0,
+      "issues": 2,
       "reviews": 0
     },
     {
@@ -228,12 +228,12 @@
     },
     {
       "repo": {
-        "nameWithOwner": "vercel-labs/scriptc",
-        "url": "https://github.com/vercel-labs/scriptc"
+        "nameWithOwner": "gesposito/jest-idle-restart-repro",
+        "url": "https://github.com/gesposito/jest-idle-restart-repro"
       },
       "commits": 2,
       "prs": 0,
-      "issues": 2,
+      "issues": 0,
       "reviews": 0
     },
     {
@@ -248,8 +248,8 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/vision-ocr",
-        "url": "https://github.com/gesposito/vision-ocr"
+        "nameWithOwner": "cloudbring/newrelic-mcp",
+        "url": "https://github.com/cloudbring/newrelic-mcp"
       },
       "commits": 1,
       "prs": 0,
@@ -268,11 +268,21 @@
     },
     {
       "repo": {
-        "nameWithOwner": "cloudbring/newrelic-mcp",
-        "url": "https://github.com/cloudbring/newrelic-mcp"
+        "nameWithOwner": "gesposito/vision-ocr",
+        "url": "https://github.com/gesposito/vision-ocr"
       },
       "commits": 1,
       "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "jestjs/jest",
+        "url": "https://github.com/jestjs/jest"
+      },
+      "commits": 1,
+      "prs": 1,
       "issues": 0,
       "reviews": 0
     },
@@ -340,16 +350,6 @@
       "repo": {
         "nameWithOwner": "nodejs/undici",
         "url": "https://github.com/nodejs/undici"
-      },
-      "commits": 0,
-      "prs": 1,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "jestjs/jest",
-        "url": "https://github.com/jestjs/jest"
       },
       "commits": 0,
       "prs": 1,
@@ -438,6 +438,20 @@
     }
   ],
   "merged": [
+    {
+      "title": "fix(jest-worker): don't wait on an idle restart when ending a worker",
+      "url": "https://github.com/jestjs/jest/pull/16581",
+      "mergedAt": "2026-12-24T14:54:19Z",
+      "repository": {
+        "nameWithOwner": "jestjs/jest",
+        "url": "https://github.com/jestjs/jest",
+        "isPrivate": false,
+        "stargazerCount": 45474,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/103283236?s=80&v=4"
+        }
+      }
+    },
     {
       "title": "fix: Remove stale visibilitychange listeners on session reset",
       "url": "https://github.com/newrelic/newrelic-browser-agent/pull/1955",
@@ -631,7 +645,7 @@
         "nameWithOwner": "drizzle-team/drizzle-orm",
         "url": "https://github.com/drizzle-team/drizzle-orm",
         "isPrivate": false,
-        "stargazerCount": 36696,
+        "stargazerCount": 36699,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108468352?s=80&v=4"
         }
@@ -646,7 +660,7 @@
         "nameWithOwner": "drizzle-team/drizzle-orm",
         "url": "https://github.com/drizzle-team/drizzle-orm",
         "isPrivate": false,
-        "stargazerCount": 36696,
+        "stargazerCount": 36699,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108468352?s=80&v=4"
         }
@@ -661,7 +675,7 @@
         "nameWithOwner": "grafana/grafana",
         "url": "https://github.com/grafana/grafana",
         "isPrivate": false,
-        "stargazerCount": 78557,
+        "stargazerCount": 78562,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/7195757?s=80&v=4"
         }
@@ -721,7 +735,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97500,
+        "stargazerCount": 97509,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -736,7 +750,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97500,
+        "stargazerCount": 97509,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -766,7 +780,7 @@
         "nameWithOwner": "moment/luxon",
         "url": "https://github.com/moment/luxon",
         "isPrivate": false,
-        "stargazerCount": 16459,
+        "stargazerCount": 16460,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/4129662?s=80&v=4"
         }
@@ -796,7 +810,7 @@
         "nameWithOwner": "nodejs/node",
         "url": "https://github.com/nodejs/node",
         "isPrivate": false,
-        "stargazerCount": 122563,
+        "stargazerCount": 122579,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/9950313?s=80&v=4"
         }
@@ -811,7 +825,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97500,
+        "stargazerCount": 97509,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -826,7 +840,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97500,
+        "stargazerCount": 97509,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -856,7 +870,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97500,
+        "stargazerCount": 97509,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -871,7 +885,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6912,
+        "stargazerCount": 6913,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -886,7 +900,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6912,
+        "stargazerCount": 6913,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -901,7 +915,7 @@
         "nameWithOwner": "PerryTS/perry",
         "url": "https://github.com/PerryTS/perry",
         "isPrivate": false,
-        "stargazerCount": 5283,
+        "stargazerCount": 5284,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/264572526?s=80&v=4"
         }
@@ -916,7 +930,7 @@
         "nameWithOwner": "moment/luxon",
         "url": "https://github.com/moment/luxon",
         "isPrivate": false,
-        "stargazerCount": 16459,
+        "stargazerCount": 16460,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/4129662?s=80&v=4"
         }
@@ -946,7 +960,7 @@
         "nameWithOwner": "vercel/next.js",
         "url": "https://github.com/vercel/next.js",
         "isPrivate": false,
-        "stargazerCount": 144009,
+        "stargazerCount": 144018,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
         }
@@ -961,7 +975,7 @@
         "nameWithOwner": "vercel/next.js",
         "url": "https://github.com/vercel/next.js",
         "isPrivate": false,
-        "stargazerCount": 144009,
+        "stargazerCount": 144018,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
         }
@@ -1288,5 +1302,5 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 342, 114, 165, 85, 218, 225, 281, 141, 31, 193, 33, 38, 106, 51, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 342, 114, 165, 85, 219, 225, 281, 141, 31, 216, 51, 38, 107, 140, 0, 0, 0, 0, 0, 0, 0]
 }
