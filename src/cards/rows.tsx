@@ -13,9 +13,7 @@ import { Sparkline, SparklinePoint } from "./parts/sparkline.ts";
 function rich(text: string): ReactNode[] {
   return text
     .split(/(`[^`]*`)/)
-    .map((part, i) =>
-      i % 2 ? <code key={i}>{part.slice(1, -1)}</code> : part,
-    );
+    .map((part, i) => (i % 2 ? <code key={i}>{part.slice(1, -1)}</code> : part));
 }
 
 export interface RepoCardOptions {
@@ -39,20 +37,13 @@ export type CardRepo = Pick<
 
 export function repoCard(repo: CardRepo, options: RepoCardOptions): Drawn {
   const { label, show, commits, year, now } = options;
-  const weeks =
-    show.includes("weeks") && options.weeks?.some((n) => n > 0)
-      ? options.weeks
-      : null;
+  const weeks = show.includes("weeks") && options.weeks?.some((n) => n > 0) ? options.weeks : null;
   const shows = (what: string) => show.includes(what);
-  const description =
-    shows("description") && repo.description ? repo.description.trim() : "";
+  const description = shows("description") && repo.description ? repo.description.trim() : "";
   const language = shows("language") ? repo.language : null;
   const starred = shows("stars") && repo.stargazerCount > 0;
   const pushed = shows("pushed") ? `Pushed ${date(repo.pushedAt, now)}` : "";
-  const created =
-    shows("created") && repo.createdAt
-      ? `Created ${date(repo.createdAt, now)}`
-      : "";
+  const created = shows("created") && repo.createdAt ? `Created ${date(repo.createdAt, now)}` : "";
   const archived = shows("archived") && repo.isArchived ? "Archived" : "";
   const facts = [language, pushed, created, archived].filter(Boolean);
   const node = (
@@ -63,9 +54,7 @@ export function repoCard(repo: CardRepo, options: RepoCardOptions): Drawn {
       </div>
       {description ? <p>{rich(description)}</p> : null}
       <div className="meta">
-        {language && repo.languageColor ? (
-          <i style={{ background: repo.languageColor }} />
-        ) : null}
+        {language && repo.languageColor ? <i style={{ background: repo.languageColor }} /> : null}
         {facts.map((fact, i) => (
           <Fragment key={fact}>
             {i > 0 ? <span>·</span> : null}

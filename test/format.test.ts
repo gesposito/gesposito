@@ -1,15 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import {
-  count,
-  counted,
-  date,
-  esc,
-  globToRegex,
-  plural,
-  sub,
-  truncate,
-} from "../src/format.ts";
+import { count, counted, date, esc, globToRegex, plural, sub, truncate } from "../src/format.ts";
 import { NOW } from "./fixtures.ts";
 
 describe("globToRegex", () => {
@@ -27,9 +18,7 @@ describe("globToRegex", () => {
 
 describe("esc", () => {
   test("escapes what would break a link or a table", () => {
-    expect(esc("[#12] a | b <img> *x*")).toBe(
-      "\\[#12\\] a \\| b &lt;img> \\*x\\*",
-    );
+    expect(esc("[#12] a | b <img> *x*")).toBe("\\[#12\\] a \\| b &lt;img> \\*x\\*");
   });
 
   test("leaves code spans alone", () => {
@@ -49,9 +38,7 @@ describe("truncate", () => {
   });
 
   test("cuts at a word and drops trailing punctuation", () => {
-    expect(truncate("Drives devices, emulators and phones", 16)).toBe(
-      "Drives devices…",
-    );
+    expect(truncate("Drives devices, emulators and phones", 16)).toBe("Drives devices…");
   });
 });
 

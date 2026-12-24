@@ -3,13 +3,7 @@
 // past do not change when a repository is renamed or deleted later.
 
 import type { Config } from "./config.ts";
-import type {
-  Activity,
-  Issue,
-  PullRequest,
-  Repo,
-  YearTotals,
-} from "./github.ts";
+import type { Activity, Issue, PullRequest, Repo, YearTotals } from "./github.ts";
 import { isHidden, releasesOf } from "./repos.ts";
 
 export interface RepoSummary {
@@ -106,21 +100,14 @@ export function takeSnapshot(config: Config, data: YearData): Snapshot {
           repo: { name, nameWithOwner, url: repoUrl, owner },
         };
       }),
-    ...(config.privateContributions && data.days?.length
-      ? { days: data.days }
-      : {}),
+    ...(config.privateContributions && data.days?.length ? { days: data.days } : {}),
   };
 }
 
 /** Whether the year left any trace: an empty one gets no review. */
 export function isEmpty(snapshot: Snapshot): boolean {
   const { totals, activity, merged, created, released, filed = [] } = snapshot;
-  const lists =
-    activity.length +
-    merged.length +
-    filed.length +
-    created.length +
-    released.length;
+  const lists = activity.length + merged.length + filed.length + created.length + released.length;
   return lists === 0 && totals.public + totals.private === 0;
 }
 
@@ -146,10 +133,7 @@ export function yearsToFetch(options: {
  * The snapshots taken before the days were kept. Only the days are asked for
  * again: the rest of a year that is over stays as it was written.
  */
-export function yearsWithoutDays(
-  config: Config,
-  snapshots: Iterable<Snapshot>,
-): number[] {
+export function yearsWithoutDays(config: Config, snapshots: Iterable<Snapshot>): number[] {
   if (!config.privateContributions) return [];
   return [...snapshots].filter((s) => !s.days?.length).map((s) => s.year);
 }
@@ -161,11 +145,7 @@ export const yearsWithoutIssues = (snapshots: Iterable<Snapshot>): number[] =>
 export function parseSnapshot(text: string, file: string): Snapshot {
   const value = JSON.parse(text) as Partial<Snapshot>;
   const lists = [value.activity, value.merged, value.created, value.released];
-  if (
-    typeof value.year !== "number" ||
-    !value.totals ||
-    !lists.every(Array.isArray)
-  ) {
+  if (typeof value.year !== "number" || !value.totals || !lists.every(Array.isArray)) {
     throw new Error(`${file} is not a snapshot: take it again with --refresh`);
   }
   return value as Snapshot;

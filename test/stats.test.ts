@@ -64,10 +64,7 @@ const snapshots = totals.map((t) =>
           : [],
       merged:
         t.year === 2026
-          ? [
-              pr("big/lib", 1, "2026-11-01T00:00:00Z"),
-              pr("big/lib", 2, "2026-11-02T00:00:00Z"),
-            ]
+          ? [pr("big/lib", 1, "2026-11-01T00:00:00Z"), pr("big/lib", 2, "2026-11-02T00:00:00Z")]
           : [],
     },
     { exclude: { repos: ["*-repro"] } },
@@ -91,9 +88,9 @@ describe("historyLabel", () => {
     expect(historyLabel(totals.slice(2), false, false)).toBe(
       "Contributions by year, 2025 to 2026: 1,418 in 2025; 14,653 in 2026.",
     );
-    expect(
-      historyLabel([{ year: 2026, public: 0, private: 0 }], true, false),
-    ).toBe("Contributions by year, 2026 to 2026: 0 in 2026.");
+    expect(historyLabel([{ year: 2026, public: 0, private: 0 }], true, false)).toBe(
+      "Contributions by year, 2026 to 2026: 0 in 2026.",
+    );
   });
 });
 
@@ -154,16 +151,14 @@ describe("the days of a year", () => {
   });
 
   test("a shade for nothing, and five more as the count grows", () => {
-    expect(
-      [0, 1, 9, 10, 99, 100, 300, 5000].map((n) => level(n, WEEK_STEPS)),
-    ).toEqual([0, 1, 1, 2, 3, 4, 5, 5]);
+    expect([0, 1, 9, 10, 99, 100, 300, 5000].map((n) => level(n, WEEK_STEPS))).toEqual([
+      0, 1, 1, 2, 3, 4, 5, 5,
+    ]);
   });
 
   test("the days of the week, Monday first", () => {
     // January 1, 2026 is a Thursday.
-    expect(weekdayTotals(2026, [5, 0, 0, 0, 2, 0, 0, 3])).toEqual([
-      2, 0, 0, 8, 0, 0, 0,
-    ]);
+    expect(weekdayTotals(2026, [5, 0, 0, 0, 2, 0, 0, 3])).toEqual([2, 0, 0, 8, 0, 0, 0]);
   });
 });
 
@@ -240,15 +235,9 @@ describe("languageMix", () => {
       { name: "Other", color: null, commits: 897 },
     ]);
     const small = snapshot(2026, {
-      activity: [
-        activity("octo/app", { commits: 995 }),
-        activity("octo/site", { commits: 5 }),
-      ],
+      activity: [activity("octo/app", { commits: 995 }), activity("octo/site", { commits: 5 })],
     });
-    expect(languageMix(data, small, 4).map((s) => s.name)).toEqual([
-      "Rust",
-      "Other",
-    ]);
+    expect(languageMix(data, small, 4).map((s) => s.name)).toEqual(["Rust", "Other"]);
   });
 });
 
@@ -308,9 +297,7 @@ describe("lastDays", () => {
   });
 
   test("nothing without the days of this year", () => {
-    expect(
-      lastDays({ repos: [], snapshots: [snapshot(2026)] }, NOW, 30),
-    ).toBeNull();
+    expect(lastDays({ repos: [], snapshots: [snapshot(2026)] }, NOW, 30)).toBeNull();
   });
 });
 
@@ -324,10 +311,7 @@ describe("versus", () => {
         repo("early", { createdAt: "2025-02-01T00:00:00Z" }),
         repo("late", { createdAt: "2025-12-20T00:00:00Z" }),
       ],
-      merged: [
-        pr("big/lib", 1, "2025-12-07T23:00:00Z"),
-        pr("big/lib", 2, "2025-12-08T00:00:00Z"),
-      ],
+      merged: [pr("big/lib", 1, "2025-12-07T23:00:00Z"), pr("big/lib", 2, "2025-12-08T00:00:00Z")],
     },
     withDays,
   );
@@ -355,27 +339,19 @@ describe("versus", () => {
 
   test("needs the days of both years", () => {
     expect(versus({ repos, snapshots: [current] }, NOW)).toBeNull();
-    expect(
-      versus({ repos, snapshots: [snapshot(2025), current] }, NOW),
-    ).toBeNull();
+    expect(versus({ repos, snapshots: [snapshot(2025), current] }, NOW)).toBeNull();
   });
 });
 
 describe("commit times", () => {
   const times = {
-    "octo/app": [
-      "2025-12-31T23:30:00Z",
-      "2026-01-01T00:10:00Z",
-      "2026-01-08T12:00:00Z",
-    ],
+    "octo/app": ["2025-12-31T23:30:00Z", "2026-01-01T00:10:00Z", "2026-01-08T12:00:00Z"],
     "acme/Site": ["2026-01-08T23:30:00Z"],
   };
 
   test("of one year, for every repository or for one", () => {
     expect(commitsIn(times, 2026)).toHaveLength(3);
-    expect(commitsIn(times, 2026, "acme/site")).toEqual([
-      "2026-01-08T23:30:00Z",
-    ]);
+    expect(commitsIn(times, 2026, "acme/site")).toEqual(["2026-01-08T23:30:00Z"]);
     expect(commitsIn(times, 2026, "octo/gone")).toEqual([]);
   });
 
@@ -402,13 +378,7 @@ describe("repoYears", () => {
       pushedAt: "2027-01-02T00:00:00Z",
     }),
   ];
-  const found = repoYears(
-    config(),
-    { repos: own, snapshots: [year] },
-    year,
-    NOW,
-    6,
-  );
+  const found = repoYears(config(), { repos: own, snapshots: [year] }, year, NOW, 6);
 
   test("the repositories with the most commits, each with its days in the year", () => {
     expect(found.map((r) => [r.label, r.commits])).toEqual([
@@ -428,8 +398,6 @@ describe("repoYears", () => {
 
   test("a repository that is someone else's has no days to tell", () => {
     expect(found[2]?.span).toBeNull();
-    expect(
-      repoYears(config(), { repos: own, snapshots: [year] }, year, NOW, 2),
-    ).toHaveLength(2);
+    expect(repoYears(config(), { repos: own, snapshots: [year] }, year, NOW, 2)).toHaveLength(2);
   });
 });

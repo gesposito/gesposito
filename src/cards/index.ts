@@ -85,12 +85,7 @@ export interface Placed extends Drawn {
   href?: string;
 }
 
-function draw(
-  card: ActivityCard,
-  config: Config,
-  data: CardData,
-  now: Date,
-): Drawn | null {
+function draw(card: ActivityCard, config: Config, data: CardData, now: Date): Drawn | null {
   const year = now.getUTCFullYear();
   const snapshot = snapshotOf(data, year);
   const days = snapshot.days ?? [];
@@ -160,23 +155,17 @@ export function activityCards(
       continue;
     }
     const drawn = draw(card, config, data, now);
-    if (drawn)
-      placed.push({ ...drawn, ...SIZES.activity, file: `${dir}/${card}` });
+    if (drawn) placed.push({ ...drawn, ...SIZES.activity, file: `${dir}/${card}` });
   }
   return { placed, warnings };
 }
 
-export function recentCards(
-  config: Config,
-  data: CardData,
-  now: Date,
-): Placed[] {
+export function recentCards(config: Config, data: CardData, now: Date): Placed[] {
   const year = now.getUTCFullYear();
   const activity = snapshotOf(data, year).activity;
   return recentRepos(data.repos, config).map((repo) => {
     const commits = activity.find(
-      (a) =>
-        a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
+      (a) => a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
     );
     const times = commitsIn(data.commits ?? {}, year, repo.nameWithOwner);
     const drawn = repoCard(repo, {
@@ -263,9 +252,7 @@ export function reviewCards(
   // contributions gets its numbers and no more.
   const active = snapshot.days?.filter((count) => count > 0).length;
   const quiet = active !== undefined && active < QUIET_YEAR;
-  const cards = config.reviews.cards.filter(
-    (card) => !quiet || !DAY_CARDS.includes(card),
-  );
+  const cards = config.reviews.cards.filter((card) => !quiet || !DAY_CARDS.includes(card));
   // What was known as the year ended: nothing of the years after it, and no
   // table under the chart of the years, whose numbers it then says itself.
   const then = {
@@ -281,8 +268,7 @@ export function reviewCards(
     },
   };
   const { placed, warnings } = activityCards(alone, then, at, cards, dir);
-  if (config.reviews.style !== "images")
-    return { activity: placed, created: [], warnings };
+  if (config.reviews.style !== "images") return { activity: placed, created: [], warnings };
 
   // A snapshot keeps the language of a repository and not its colour.
   const colours = new Map(
@@ -292,8 +278,7 @@ export function reviewCards(
   );
   const created = snapshot.created.map((repo) => {
     const active = snapshot.activity.find(
-      (a) =>
-        a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
+      (a) => a.repo.nameWithOwner.toLowerCase() === repo.nameWithOwner.toLowerCase(),
     );
     const drawn = repoCard(
       {
@@ -338,8 +323,7 @@ export function shareCards(
     const same =
       !snapshot.final &&
       renderBoth(card).every(
-        ([path, svg]) =>
-          assets.get(file + path.slice(card.file.length)) === svg,
+        ([path, svg]) => assets.get(file + path.slice(card.file.length)) === svg,
       );
     if (same) return { ...card, file: `${root}/${file}` };
     own.push(card);
@@ -378,8 +362,7 @@ export const gapImage = () =>
 const HALF = "49.55%";
 const BETWEEN = "0.8%";
 
-const hiddenWhen = (media: string) =>
-  `<source media="${media}" srcset="${GAP}" width="0">`;
+const hiddenWhen = (media: string) => `<source media="${media}" srcset="${GAP}" width="0">`;
 
 /**
  * The card as a page shows it: half the page wide from `wide` up, the whole of
@@ -391,9 +374,7 @@ export function picture(card: Placed, wide: number): string {
     `<source media="(prefers-color-scheme: dark)" srcset="${card.file}-dark.svg" width="${width}"><img src="${card.file}-light.svg" width="${width}" alt="${alt}">`;
   const two = `<picture>${hiddenWhen(`not all and (min-width: ${wide}px)`)}${themed(HALF, "")}</picture>`;
   const one = `<picture>${hiddenWhen(`(min-width: ${wide}px)`)}${themed("100%", attr(card.label))}</picture>`;
-  return card.href
-    ? `<a href="${attr(card.href)}">${two}${one}</a>`
-    : two + one;
+  return card.href ? `<a href="${attr(card.href)}">${two}${one}</a>` : two + one;
 }
 
 const between = (wide: number) =>
@@ -425,9 +406,7 @@ export const noDot = () =>
   '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"/>\n';
 
 /** Where the dot of a language lives, or null for a language without a colour. */
-export function languageDotPath(
-  repo: Pick<Repo, "language" | "languageColor">,
-): string | null {
+export function languageDotPath(repo: Pick<Repo, "language" | "languageColor">): string | null {
   if (!repo.language || !repo.languageColor) return null;
   const name = slug(repo.language);
   return name ? `assets/lang/${name}.svg` : null;
@@ -448,21 +427,15 @@ export function renderBoth(card: Placed): [string, string][] {
 }
 
 /** Every image the README refers to, by path. */
-export function buildAssets(
-  config: Config,
-  data: CardData,
-  now: Date,
-): Map<string, string> {
+export function buildAssets(config: Config, data: CardData, now: Date): Map<string, string> {
   const { activity, recent, contributions, issues } = config.sections;
   const cards: Placed[] = [];
   if (activity.enabled) cards.push(...activityCards(config, data, now).placed);
-  if (recent.enabled && recent.style === "images")
-    cards.push(...recentCards(config, data, now));
+  if (recent.enabled && recent.style === "images") cards.push(...recentCards(config, data, now));
   if (contributions.enabled && contributions.style === "images") {
     cards.push(...upstreamCards(config, data));
   }
-  if (issues.enabled && issues.style === "images")
-    cards.push(...issueCards(config, data));
+  if (issues.enabled && issues.style === "images") cards.push(...issueCards(config, data));
   const assets = new Map<string, string>(cards.flatMap(renderBoth));
   if (cards.length) assets.set(GAP, gapImage());
   for (const repo of visible(data.repos, {
@@ -470,8 +443,7 @@ export function buildAssets(
     exclude: { ...config.exclude, archived: false },
   })) {
     const path = languageDotPath(repo);
-    if (path && repo.languageColor)
-      assets.set(path, languageDot(repo.languageColor));
+    if (path && repo.languageColor) assets.set(path, languageDot(repo.languageColor));
     else assets.set(NO_DOT, noDot());
   }
   return assets;

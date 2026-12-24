@@ -59,8 +59,7 @@ const streak = definePrimitive({
         const run = currentRun(state.values);
         return {
           "data-level": String(level(value, state.steps)),
-          "data-current":
-            index <= run.end && index > run.end - run.length ? "" : undefined,
+          "data-current": index <= run.end && index > run.end - run.length ? "" : undefined,
           "data-today": index === state.values.length - 1 ? "" : undefined,
         };
       },

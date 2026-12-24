@@ -1,12 +1,6 @@
 {
   "user": "gesposito",
-  "orgs": [
-    "pipevals",
-    "portable-markdown",
-    "devdayit",
-    "nutcore",
-    "gathertown"
-  ],
+  "orgs": ["pipevals", "portable-markdown", "devdayit", "nutcore", "gathertown"],
   "exclude": {
     "repos": ["*-repro", "nextjs-detached-flush-orphan"],
     "archived": true

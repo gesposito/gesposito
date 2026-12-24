@@ -181,9 +181,7 @@ const SHOW: Show[] = ["description", "language", "stars", "pushed", "weeks"];
 /** Whether what the config asks for is drawn from the times of the commits. */
 export function needsCommitTimes(config: Config): boolean {
   const { recent } = config.sections;
-  return (
-    recent.enabled && recent.style === "images" && recent.show.includes("weeks")
-  );
+  return recent.enabled && recent.style === "images" && recent.show.includes("weeks");
 }
 const STYLES = {
   recent: ["list", "cards", "images"],
@@ -197,16 +195,14 @@ type Plain = Record<string, unknown>;
 const isPlain = (value: unknown): value is Plain =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 
-const kind = (value: unknown) =>
-  Array.isArray(value) ? "array" : typeof value;
+const kind = (value: unknown) => (Array.isArray(value) ? "array" : typeof value);
 
 /** Objects merge key by key; anything else, arrays included, is replaced. */
 export function merge<T>(base: T, over: unknown): T {
   if (over === undefined) return base;
   if (!isPlain(base) || !isPlain(over)) return over as T;
   const out: Plain = { ...base };
-  for (const [key, value] of Object.entries(over))
-    out[key] = merge(base[key], value);
+  for (const [key, value] of Object.entries(over)) out[key] = merge(base[key], value);
   return out as T;
 }
 
@@ -218,12 +214,9 @@ function problems(shape: unknown, value: unknown, path = ""): string[] {
     if (!(key in shape)) return [`${at}: unknown option`];
     const expected = shape[key];
     if (isPlain(expected)) {
-      return isPlain(given)
-        ? problems(expected, given, `${at}.`)
-        : [`${at}: expected an object`];
+      return isPlain(given) ? problems(expected, given, `${at}.`) : [`${at}: expected an object`];
     }
-    if (expected === null || given === null || kind(expected) === kind(given))
-      return [];
+    if (expected === null || given === null || kind(expected) === kind(given)) return [];
     return [`${at}: expected ${kind(expected)}, got ${kind(given)}`];
   });
 }
@@ -233,31 +226,24 @@ export function parseConfig(raw: unknown): Config {
   if (!isPlain(raw)) throw new Error("profile.config.json must hold an object");
   const found = problems(DEFAULTS, raw);
   // The checks below read the merged options, so their shape has to be right first.
-  if (found.length)
-    throw new Error(`profile.config.json:\n  ${found.join("\n  ")}`);
+  if (found.length) throw new Error(`profile.config.json:\n  ${found.join("\n  ")}`);
   const config = merge(DEFAULTS, raw);
 
   const { activity, recent, projects } = config.sections;
   for (const card of activity.cards) {
     if (!(ACTIVITY_CARDS as readonly string[]).includes(card)) {
-      found.push(
-        `sections.activity.cards: "${card}" is not one of ${ACTIVITY_CARDS.join(", ")}`,
-      );
+      found.push(`sections.activity.cards: "${card}" is not one of ${ACTIVITY_CARDS.join(", ")}`);
     }
   }
   for (const item of recent.show) {
     if (!SHOW.includes(item)) {
-      found.push(
-        `sections.recent.show: "${item}" is not one of ${SHOW.join(", ")}`,
-      );
+      found.push(`sections.recent.show: "${item}" is not one of ${SHOW.join(", ")}`);
     }
   }
   for (const [name, styles] of Object.entries(STYLES)) {
     const { style } = config.sections[name as keyof typeof STYLES];
     if (!(styles as readonly string[]).includes(style)) {
-      found.push(
-        `sections.${name}.style: "${style}" is not one of ${styles.join(", ")}`,
-      );
+      found.push(`sections.${name}.style: "${style}" is not one of ${styles.join(", ")}`);
     }
   }
   projects.groups.forEach((group, i) => {
@@ -267,24 +253,16 @@ export function parseConfig(raw: unknown): Config {
   });
   for (const card of config.reviews.cards) {
     if (!(ACTIVITY_CARDS as readonly string[]).includes(card)) {
-      found.push(
-        `reviews.cards: "${card}" is not one of ${ACTIVITY_CARDS.join(", ")}`,
-      );
+      found.push(`reviews.cards: "${card}" is not one of ${ACTIVITY_CARDS.join(", ")}`);
     }
   }
   if (!["list", "images"].includes(config.reviews.style)) {
-    found.push(
-      `reviews.style: "${config.reviews.style}" is not one of list, images`,
-    );
+    found.push(`reviews.style: "${config.reviews.style}" is not one of list, images`);
   }
-  if (
-    config.reviews.since !== null &&
-    typeof config.reviews.since !== "number"
-  ) {
+  if (config.reviews.since !== null && typeof config.reviews.since !== "number") {
     found.push("reviews.since: expected a year or null");
   }
 
-  if (found.length)
-    throw new Error(`profile.config.json:\n  ${found.join("\n  ")}`);
+  if (found.length) throw new Error(`profile.config.json:\n  ${found.join("\n  ")}`);
   return config;
 }

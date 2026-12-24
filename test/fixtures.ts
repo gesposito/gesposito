@@ -1,11 +1,5 @@
 import { type Config, DEFAULTS, merge } from "../src/config.ts";
-import type {
-  Activity,
-  Issue,
-  PullRequest,
-  Release,
-  Repo,
-} from "../src/github.ts";
+import type { Activity, Issue, PullRequest, Release, Repo } from "../src/github.ts";
 import { type Snapshot, takeSnapshot, type YearData } from "../src/snapshot.ts";
 
 export const NOW = new Date("2026-12-07T12:00:00Z");
@@ -34,11 +28,7 @@ export function repo(name: string, over: Partial<Repo> = {}): Repo {
   };
 }
 
-export function release(
-  tagName: string,
-  publishedAt: string,
-  over: Partial<Release> = {},
-) {
+export function release(tagName: string, publishedAt: string, over: Partial<Release> = {}) {
   return {
     tagName,
     url: `https://example.test/releases/${tagName}`,
@@ -87,10 +77,7 @@ export function issue(
   };
 }
 
-export function activity(
-  nameWithOwner: string,
-  over: Partial<Activity> = {},
-): Activity {
+export function activity(nameWithOwner: string, over: Partial<Activity> = {}): Activity {
   return {
     repo: { nameWithOwner, url: `https://github.com/${nameWithOwner}` },
     commits: 0,
@@ -124,12 +111,7 @@ export function snapshot(
 }
 
 /** What a card is in a page: two pictures, of which the window shows one. */
-export function shown(
-  file: string,
-  alt: string,
-  wide: number,
-  href?: string,
-): string {
+export function shown(file: string, alt: string, wide: number, href?: string): string {
   const empty = 'srcset="assets/gap.svg" width="0"';
   const themed = (width: string, text: string) =>
     `<source media="(prefers-color-scheme: dark)" srcset="${file}-dark.svg" width="${width}"><img src="${file}-light.svg" width="${width}" alt="${text}">`;

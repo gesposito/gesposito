@@ -9,15 +9,7 @@ import {
   yearsWithoutDays,
   yearsWithoutIssues,
 } from "../src/snapshot.ts";
-import {
-  activity,
-  config,
-  issue,
-  pr,
-  release,
-  repo,
-  snapshot,
-} from "./fixtures.ts";
+import { activity, config, issue, pr, release, repo, snapshot } from "./fixtures.ts";
 
 describe("takeSnapshot", () => {
   const repos = [
@@ -50,9 +42,7 @@ describe("takeSnapshot", () => {
   });
 
   test("keeps the issues filed elsewhere", () => {
-    expect(taken.filed?.map((i) => i.url)).toEqual([
-      "https://github.com/big/lib/issues/4",
-    ]);
+    expect(taken.filed?.map((i) => i.url)).toEqual(["https://github.com/big/lib/issues/4"]);
   });
 
   test("keeps the repositories made in the year, oldest first, archived ones too", () => {
@@ -84,9 +74,7 @@ describe("takeSnapshot", () => {
   });
 
   test("survives being written and read", () => {
-    expect(
-      parseSnapshot(serializeSnapshot(taken), "snapshots/2026.json"),
-    ).toEqual(taken);
+    expect(parseSnapshot(serializeSnapshot(taken), "snapshots/2026.json")).toEqual(taken);
   });
 });
 
@@ -107,11 +95,7 @@ describe("the days of the year", () => {
   });
 
   test("the snapshots without them are the ones to ask about, if they are wanted at all", () => {
-    const snapshots = [
-      snapshot(2024),
-      snapshot(2025, { days }, shown),
-      snapshot(2026),
-    ];
+    const snapshots = [snapshot(2024), snapshot(2025, { days }, shown), snapshot(2026)];
     expect(yearsWithoutDays(config(shown), snapshots)).toEqual([2024, 2026]);
     expect(yearsWithoutDays(config(), snapshots)).toEqual([]);
   });
@@ -175,11 +159,7 @@ describe("yearsToFetch", () => {
   });
 
   test("a final year again, on request", () => {
-    expect(yearsToFetch({ ...range, refresh: [2023] })).toEqual([
-      2022, 2023, 2025, 2026,
-    ]);
-    expect(yearsToFetch({ ...range, refresh: "all" })).toEqual([
-      2022, 2023, 2024, 2025, 2026,
-    ]);
+    expect(yearsToFetch({ ...range, refresh: [2023] })).toEqual([2022, 2023, 2025, 2026]);
+    expect(yearsToFetch({ ...range, refresh: "all" })).toEqual([2022, 2023, 2024, 2025, 2026]);
   });
 });

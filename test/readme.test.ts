@@ -14,8 +14,7 @@ import {
   snapshot,
 } from "./fixtures.ts";
 
-const marked = (name: string) =>
-  `<!-- profile:${name}:start -->\n<!-- profile:${name}:end -->`;
+const marked = (name: string) => `<!-- profile:${name}:start -->\n<!-- profile:${name}:end -->`;
 
 function readmeData(over: Partial<ReadmeData> = {}): ReadmeData {
   return {
@@ -28,12 +27,7 @@ function readmeData(over: Partial<ReadmeData> = {}): ReadmeData {
 }
 
 function section(name: string, over: object, data: Partial<ReadmeData>) {
-  const { text, warnings } = fillReadme(
-    marked(name),
-    config(over),
-    readmeData(data),
-    NOW,
-  );
+  const { text, warnings } = fillReadme(marked(name), config(over), readmeData(data), NOW);
   const lines = text.split("\n").slice(1, -1);
   return { lines, warnings };
 }
@@ -67,8 +61,7 @@ describe("fillReadme", () => {
   });
 
   test("empties a disabled section, heading included", () => {
-    const filled =
-      "<!-- profile:recent:start -->\n### Old\n\n- old\n<!-- profile:recent:end -->";
+    const filled = "<!-- profile:recent:start -->\n### Old\n\n- old\n<!-- profile:recent:end -->";
     const data = readmeData({ repos: [repo("app")] });
     const off = config({ sections: { recent: { enabled: false } } });
     expect(fillReadme(filled, off, data, NOW).text).toBe(marked("recent"));
@@ -88,16 +81,12 @@ describe("fillReadme", () => {
     });
     const { text, warnings } = fillReadme("# Hello\n", only, readmeData(), NOW);
     expect(text).toBe("# Hello\n");
-    expect(warnings).toEqual([
-      "README.md has no profile:recent markers, section skipped",
-    ]);
+    expect(warnings).toEqual(["README.md has no profile:recent markers, section skipped"]);
   });
 
   test("uses the configured title and heading level", () => {
     const over = { headingLevel: 2, sections: { recent: { title: "Now" } } };
-    expect(section("recent", over, { repos: [repo("app")] }).lines[0]).toBe(
-      "## Now",
-    );
+    expect(section("recent", over, { repos: [repo("app")] }).lines[0]).toBe("## Now");
   });
 });
 
@@ -155,9 +144,7 @@ describe("projects", () => {
   });
 
   test("named repositories keep their order, globs go by stars", () => {
-    const over = groups([
-      { title: "Tools", repos: ["acme/evals", "agent", "action-*"] },
-    ]);
+    const over = groups([{ title: "Tools", repos: ["acme/evals", "agent", "action-*"] }]);
     expect(section("projects", over, { repos }).lines[2]).toBe(
       "- **Tools** — [acme/evals](https://github.com/acme/evals) · [agent](https://github.com/octo/agent) · [action-b](https://github.com/octo/action-b) · [action-a](https://github.com/octo/action-a)",
     );
@@ -174,14 +161,10 @@ describe("projects", () => {
     const hidden = groups([{ title: "Old", repos: ["legacy"] }]);
     const result = section("projects", hidden, { repos });
     expect(result.lines).toEqual([]);
-    expect(result.warnings).toContain(
-      'projects: "legacy" in "Old" matches no public repository',
-    );
+    expect(result.warnings).toContain('projects: "legacy" in "Old" matches no public repository');
 
     const shown = groups([{ title: "Old", repos: ["legacy"], archived: true }]);
-    expect(section("projects", shown, { repos }).lines[2]).toContain(
-      "[legacy]",
-    );
+    expect(section("projects", shown, { repos }).lines[2]).toContain("[legacy]");
   });
 
   test("the list style gives each repository its own line", () => {
@@ -252,9 +235,7 @@ describe("contributions", () => {
     expect(section("contributions", stars, { merged }).lines).toHaveLength(3);
 
     const exclude = { sections: { contributions: { exclude: ["big/*"] } } };
-    expect(section("contributions", exclude, { merged }).lines[2]).toContain(
-      "small/tool",
-    );
+    expect(section("contributions", exclude, { merged }).lines[2]).toContain("small/tool");
 
     const limit = { sections: { contributions: { limit: 1 } } };
     expect(section("contributions", limit, { merged }).lines).toHaveLength(3);
@@ -300,9 +281,7 @@ describe("issues", () => {
     const stars = { sections: { issues: { minStars: 50 } } };
     expect(section("issues", stars, { filed }).lines).toHaveLength(3);
     const exclude = { sections: { issues: { exclude: ["lib"] } } };
-    expect(section("issues", exclude, { filed }).lines.slice(2)).toHaveLength(
-      1,
-    );
+    expect(section("issues", exclude, { filed }).lines.slice(2)).toHaveLength(1);
     const limit = { sections: { issues: { limit: 1 } } };
     expect(section("issues", limit, { filed }).lines).toHaveLength(3);
   });
@@ -344,9 +323,7 @@ describe("reviews", () => {
 describe("visual styles", () => {
   test("a section without a title has no heading", () => {
     const over = { sections: { recent: { title: "" } } };
-    expect(
-      section("recent", over, { repos: [repo("app")] }).lines[0],
-    ).toStartWith("- **[app]");
+    expect(section("recent", over, { repos: [repo("app")] }).lines[0]).toStartWith("- **[app]");
   });
 
   test("recent as cards: two to a row, with the dot of the language", () => {
@@ -404,12 +381,7 @@ describe("visual styles", () => {
   });
 
   test("projects as columns: three groups to a table", () => {
-    const repos = [
-      repo("agent", { stargazerCount: 8 }),
-      repo("site"),
-      repo("ocr"),
-      repo("cli"),
-    ];
+    const repos = [repo("agent", { stargazerCount: 8 }), repo("site"), repo("ocr"), repo("cli")];
     const groups = ["agent", "site", "ocr", "cli"].map((name) => ({
       title: name,
       repos: [name],
@@ -427,10 +399,7 @@ describe("visual styles", () => {
   });
 
   test("projects as columns: a name without a language keeps in line with the others", () => {
-    const repos = [
-      repo("app", { language: "Rust" }),
-      repo("spec", { language: null }),
-    ];
+    const repos = [repo("app", { language: "Rust" }), repo("spec", { language: null })];
     const groups = [{ title: "All", repos: ["app", "spec"] }];
     const { lines } = section(
       "projects",
@@ -530,18 +499,14 @@ describe("activity", () => {
       ...s,
       totals: { ...s.totals, private: 0 },
     }));
-    const text = section("activity", {}, { ...data, snapshots }).lines.join(
-      "\n",
-    );
+    const text = section("activity", {}, { ...data, snapshots }).lines.join("\n");
     expect(text).not.toContain("rivate");
     expect(text).toContain("| 2026 | 4,069 |");
   });
 
   test("the cards of the config, in its order", () => {
     const cards = { sections: { activity: { cards: ["repos", "year"] } } };
-    const images = section("activity", cards, data).lines.filter((l) =>
-      l.includes("<picture"),
-    );
+    const images = section("activity", cards, data).lines.filter((l) => l.includes("<picture"));
     expect(images.map((line) => /<img src="([^"]+)"/.exec(line)?.[1])).toEqual([
       "assets/repos-light.svg",
       "assets/year-light.svg",
@@ -552,9 +517,7 @@ describe("activity", () => {
     const cards = { sections: { activity: { cards: ["heatmap", "year"] } } };
     const { lines, warnings } = section("activity", cards, data);
     expect(lines.filter((line) => line.includes("<picture"))).toHaveLength(1);
-    expect(warnings).toContainEqual(
-      expect.stringContaining('the "heatmap" card'),
-    );
+    expect(warnings).toContainEqual(expect.stringContaining('the "heatmap" card'));
   });
 
   test("no cards, no paragraph for them", () => {
@@ -601,11 +564,7 @@ describe("sections as images", () => {
   });
 
   test("contributions: a card per project, linked to what was merged", () => {
-    const { lines } = section(
-      "contributions",
-      { sections: { contributions: style } },
-      data,
-    );
+    const { lines } = section("contributions", { sections: { contributions: style } }, data);
     expect(lines).toEqual([
       "### Merged upstream",
       "",
@@ -625,12 +584,9 @@ describe("sections as images", () => {
 
   test("nothing to show leaves the section empty", () => {
     const empty = { repos: [], snapshots: [], merged: [] };
-    expect(
-      section("recent", { sections: { recent: style } }, empty).lines,
-    ).toEqual([]);
-    expect(
-      section("contributions", { sections: { contributions: style } }, empty)
-        .lines,
-    ).toEqual([]);
+    expect(section("recent", { sections: { recent: style } }, empty).lines).toEqual([]);
+    expect(section("contributions", { sections: { contributions: style } }, empty).lines).toEqual(
+      [],
+    );
   });
 });

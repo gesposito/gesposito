@@ -6,15 +6,10 @@ minimumReleaseAge = 604800 # seconds
 exact = true
 
 [fmt]
+printWidth = 100
 sortImports = true
 # Not formatted: README.md, whose blocks between markers the update workflow
 # rewrites, and reviews/, assets/ and snapshots/, written by `bun generate`.
 # .claude/: Claude Code's settings and generated skills. bun fmt does not
 # read the global git ignore, which lists .claude/settings.local.json.
-ignorePatterns = [
-  "README.md",
-  "reviews/",
-  "assets/",
-  "snapshots/",
-  ".claude/**",
-]
+ignorePatterns = ["README.md", "reviews/", "assets/", "snapshots/", ".claude/**"]

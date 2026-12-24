@@ -34,20 +34,14 @@ import { parseSnapshot } from "./snapshot.ts";
 const root = resolve(import.meta.dir, "..");
 const out = join(root, ".preview");
 const now = new Date();
-const config = parseConfig(
-  await Bun.file(join(root, "profile.config.json")).json(),
-);
+const config = parseConfig(await Bun.file(join(root, "profile.config.json")).json());
 config.user ||= viewerLogin();
 // Every card is drawn whole here, whatever the config leaves out of it.
-config.sections.recent.show = [
-  ...new Set([...config.sections.recent.show, "weeks" as const]),
-];
+config.sections.recent.show = [...new Set([...config.sections.recent.show, "weeks" as const])];
 
 const snapshots = readdirSync(join(root, "snapshots"))
   .filter((file) => /^\d{4}\.json$/.test(file))
-  .map(async (file) =>
-    parseSnapshot(await Bun.file(join(root, "snapshots", file)).text(), file),
-  );
+  .map(async (file) => parseSnapshot(await Bun.file(join(root, "snapshots", file)).text(), file));
 
 type Fetched = Pick<CardData, "repos" | "merged" | "avatars" | "commits">;
 const cache = join(out, "data.json");
@@ -56,13 +50,9 @@ if (existsSync(cache) && !Bun.argv.includes("--fetch")) {
   fetched = (await Bun.file(cache).json()) as Fetched;
 } else {
   const owners = [config.user, ...config.orgs];
-  const since = daysBefore(now, config.sections.contributions.sinceDays)
-    .toISOString()
-    .slice(0, 10);
+  const since = daysBefore(now, config.sections.contributions.sinceDays).toISOString().slice(0, 10);
   const merged = searchMergedPRs(owners, `>=${since}`);
-  const avatars = upstreamGroups(merged, config).map(
-    ({ repo }) => repo.owner.avatarUrl,
-  );
+  const avatars = upstreamGroups(merged, config).map(({ repo }) => repo.owner.avatarUrl);
   fetched = {
     repos: owners.flatMap(fetchRepos),
     merged,
@@ -73,12 +63,7 @@ if (!fetched.commits) {
   const year = now.getUTCFullYear();
   const start = `${year}-01-01T00:00:00Z`;
   const active = fetched.repos.filter((repo) => repo.pushedAt >= start);
-  fetched.commits = fetchCommitTimes(
-    active,
-    fetchUserId(config.user),
-    start,
-    now.toISOString(),
-  );
+  fetched.commits = fetchCommitTimes(active, fetchUserId(config.user), start, now.toISOString());
   await Bun.write(cache, JSON.stringify(fetched));
 }
 
@@ -95,41 +80,26 @@ const data: CardData = {
 const activity = activityCards(config, data, now, ACTIVITY_CARDS);
 const recent = recentCards(config, data, now);
 const named = (...names: string[]) =>
-  activity.placed.filter((card) =>
-    names.some((name) => card.file === `assets/${name}`),
-  );
+  activity.placed.filter((card) => names.some((name) => card.file === `assets/${name}`));
 
 /** What a group of cards is built from, where that lives, and the cards. */
 type Section = [title: string, source: string, cards: Placed[]];
 const sections: Section[] = [
-  [
-    "Column chart",
-    "src/cards/parts/column-chart.ts",
-    named("history", "skyline", "rhythm"),
-  ],
+  ["Column chart", "src/cards/parts/column-chart.ts", named("history", "skyline", "rhythm")],
   ["Heatmap", "src/cards/parts/heatmap.ts", named("heatmap")],
-  [
-    "Segmented meter",
-    "src/cards/parts/segmented-meter.ts",
-    named("year", "languages"),
-  ],
+  ["Segmented meter", "src/cards/parts/segmented-meter.ts", named("year", "languages")],
   ["Stat", "src/cards/parts/stat.ts", named("versus", "records")],
   ["Treemap", "src/cards/parts/treemap.ts", named("treemap")],
   ["Streak", "src/cards/parts/streak.ts", named("streak")],
   ["Dial", "src/cards/parts/dial.ts", named("dial")],
-  [
-    "Sparkline",
-    'src/cards/parts/sparkline.ts, with "weeks" in sections.recent.show',
-    recent,
-  ],
+  ["Sparkline", 'src/cards/parts/sparkline.ts, with "weeks" in sections.recent.show', recent],
   ["Meter and Waterfall", "ui-sdk's own", named("repos", "spans")],
   ["Avatar", "ui-sdk's own", upstreamCards(config, data)],
 ];
 
 for (const [, , cards] of sections) {
   for (const card of cards) {
-    for (const [path, svg] of renderBoth(card))
-      await Bun.write(join(out, "gallery", path), svg);
+    for (const [path, svg] of renderBoth(card)) await Bun.write(join(out, "gallery", path), svg);
   }
 }
 

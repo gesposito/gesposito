@@ -30,9 +30,7 @@ function contribution(
   };
 }
 
-function collection(
-  over: Partial<ContributionsCollection>,
-): ContributionsCollection {
+function collection(over: Partial<ContributionsCollection>): ContributionsCollection {
   return {
     commitContributionsByRepository: [],
     pullRequestContributionsByRepository: [],
@@ -150,25 +148,14 @@ describe("toIssues", () => {
   test("completed only when closed as completed", () => {
     const reasons = ["COMPLETED", "NOT_PLANNED", "DUPLICATE", "REOPENED", null];
     const found = toIssues(
-      reasons.map((r, i) =>
-        node("big/lib", i, `2026-0${i + 1}-01T00:00:00Z`, r),
-      ),
+      reasons.map((r, i) => node("big/lib", i, `2026-0${i + 1}-01T00:00:00Z`, r)),
     );
-    expect(found.toReversed().map((i) => i.completed)).toEqual([
-      true,
-      false,
-      false,
-      false,
-      false,
-    ]);
+    expect(found.toReversed().map((i) => i.completed)).toEqual([true, false, false, false, false]);
   });
 });
 
 describe("toRepos", () => {
-  const node = (
-    name: string,
-    over: { isPrivate?: boolean; isFork?: boolean } = {},
-  ) => ({
+  const node = (name: string, over: { isPrivate?: boolean; isFork?: boolean } = {}) => ({
     name,
     nameWithOwner: `octo/${name}`,
     url: `https://github.com/octo/${name}`,

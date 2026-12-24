@@ -40,17 +40,9 @@ const segmentedMeter = definePrimitive({
   }),
 });
 
-const { Root: SegmentedMeter, Segment: SegmentedMeterSegment } = createParts(
-  segmentedMeter,
-  {
-    root: "div",
-    segment: "i",
-  },
-);
+const { Root: SegmentedMeter, Segment: SegmentedMeterSegment } = createParts(segmentedMeter, {
+  root: "div",
+  segment: "i",
+});
 
-export {
-  SegmentedMeter,
-  type SegmentedMeterOptions,
-  SegmentedMeterSegment,
-  segmentedMeter,
-};
+export { SegmentedMeter, type SegmentedMeterOptions, SegmentedMeterSegment, segmentedMeter };

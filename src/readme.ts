@@ -10,17 +10,7 @@ import {
   WIDE,
 } from "./cards/index.ts";
 import type { Config, Group, Show } from "./config.ts";
-import {
-  attr,
-  date,
-  daysBefore,
-  esc,
-  html,
-  number,
-  stars,
-  sub,
-  truncate,
-} from "./format.ts";
+import { attr, date, daysBefore, esc, html, number, stars, sub, truncate } from "./format.ts";
 import type { Repo, RepoRef } from "./github.ts";
 import {
   filedBy,
@@ -50,8 +40,7 @@ type Section = keyof Config["sections"];
 
 const byStars = (a: Repo, b: Repo) => b.stargazerCount - a.stargazerCount;
 
-const link = (url: string, label: string) =>
-  `<a href="${attr(url)}">${label}</a>`;
+const link = (url: string, label: string) => `<a href="${attr(url)}">${label}</a>`;
 
 /** The dot of the repository's language, as an image, or nothing. */
 function dot(repo: Repo): string {
@@ -72,9 +61,7 @@ function activity(config: Config, data: ReadmeData, now: Date): Rendered {
   if (config.sections.activity.table && years.length) {
     const row = (cells: (string | number)[]) =>
       `| ${cells.map((c) => (typeof c === "number" ? number(c) : c)).join(" | ")} |`;
-    const columns = withPrivate
-      ? ["Public", "Private", "Total"]
-      : ["Contributions"];
+    const columns = withPrivate ? ["Public", "Private", "Total"] : ["Contributions"];
     lines.push(
       "",
       "<details>",
@@ -99,8 +86,7 @@ function activity(config: Config, data: ReadmeData, now: Date): Rendered {
 function meta(repo: Repo, show: Show[], now: Date): string[] {
   const parts: string[] = [];
   if (show.includes("language") && repo.language) parts.push(repo.language);
-  if (show.includes("stars") && repo.stargazerCount > 0)
-    parts.push(stars(repo.stargazerCount));
+  if (show.includes("stars") && repo.stargazerCount > 0) parts.push(stars(repo.stargazerCount));
   if (show.includes("pushed")) parts.push(date(repo.pushedAt, now));
   return parts;
 }
@@ -115,9 +101,7 @@ function repoLine(repo: Repo, config: Config, show: Show[], now: Date): string {
 
 /** A cell of the grid: the name, what it is, and the small print with the language dot. */
 function repoCard(repo: Repo, config: Config, show: Show[], now: Date): string {
-  const lines = [
-    link(repo.url, `<b>${html(repoLabel(repo, config.user))}</b>`),
-  ];
+  const lines = [link(repo.url, `<b>${html(repoLabel(repo, config.user))}</b>`)];
   if (show.includes("description") && repo.description) {
     lines.push(html(truncate(repo.description, config.descriptionLength)));
   }
@@ -145,9 +129,7 @@ function recent(config: Config, data: ReadmeData, now: Date): Rendered {
   }
   const lines = ["<table>"];
   for (let i = 0; i < repos.length; i += 2) {
-    const pair = repos
-      .slice(i, i + 2)
-      .map((repo) => repoCard(repo, config, show, now));
+    const pair = repos.slice(i, i + 2).map((repo) => repoCard(repo, config, show, now));
     if (pair.length === 1) pair.push('<td width="50%"></td>');
     lines.push("<tr>", ...pair, "</tr>");
   }
@@ -156,31 +138,20 @@ function recent(config: Config, data: ReadmeData, now: Date): Rendered {
 }
 
 /** The repositories of a group: the named ones in the order given, then the ones by topic. */
-function groupRepos(
-  group: Group,
-  config: Config,
-  repos: Repo[],
-  warnings: string[],
-): Repo[] {
+function groupRepos(group: Group, config: Config, repos: Repo[], warnings: string[]): Repo[] {
   const pool = repos.filter(
-    (r) =>
-      !isHidden(r, config) &&
-      (group.archived || !config.exclude.archived || !r.isArchived),
+    (r) => !isHidden(r, config) && (group.archived || !config.exclude.archived || !r.isArchived),
   );
   const picked = new Set<Repo>();
   for (const pattern of group.repos ?? []) {
     const found = pool.filter((r) => matches(r, pattern)).sort(byStars);
     if (!found.length) {
-      warnings.push(
-        `projects: "${pattern}" in "${group.title}" matches no public repository`,
-      );
+      warnings.push(`projects: "${pattern}" in "${group.title}" matches no public repository`);
     }
     for (const repo of found) picked.add(repo);
   }
   const topics = (group.topics ?? []).map((t) => t.toLowerCase());
-  const tagged = pool.filter((r) =>
-    r.topics.some((t) => topics.includes(t.toLowerCase())),
-  );
+  const tagged = pool.filter((r) => r.topics.some((t) => topics.includes(t.toLowerCase())));
   for (const repo of tagged.sort(byStars)) picked.add(repo);
   return [...picked];
 }
@@ -189,10 +160,7 @@ function groupRepos(
 const FULL_WIDTH = 3000;
 
 /** Up to three groups side by side, each a column of repositories. */
-function projectColumns(
-  groups: { title: string; repos: Repo[] }[],
-  config: Config,
-): string[] {
+function projectColumns(groups: { title: string; repos: Repo[] }[], config: Config): string[] {
   const lines: string[] = [];
   for (let i = 0; i < groups.length; i += 3) {
     const row = groups.slice(i, i + 3);
@@ -203,9 +171,7 @@ function projectColumns(
     lines.push(
       "<table>",
       "<tr>",
-      ...row.map(
-        (g) => `<th width="${width}" align="left">${html(g.title)}</th>`,
-      ),
+      ...row.map((g) => `<th width="${width}" align="left">${html(g.title)}</th>`),
       "</tr>",
       "<tr>",
       ...row.map((g) => {
@@ -240,8 +206,7 @@ function projects(config: Config, data: ReadmeData, now: Date): Rendered {
     }))
     .filter((group) => group.repos.length);
 
-  if (style === "columns")
-    return { lines: projectColumns(filled, config), warnings };
+  if (style === "columns") return { lines: projectColumns(filled, config), warnings };
 
   const lines: string[] = [];
   for (const group of filled) {
@@ -249,13 +214,9 @@ function projects(config: Config, data: ReadmeData, now: Date): Rendered {
       if (lines.length) lines.push("");
       lines.push(`**${esc(group.title)}**`, "");
       const show: Show[] = ["description", "language", "stars"];
-      lines.push(
-        ...group.repos.map((repo) => repoLine(repo, config, show, now)),
-      );
+      lines.push(...group.repos.map((repo) => repoLine(repo, config, show, now)));
     } else {
-      const links = group.repos.map(
-        (r) => `[${repoLabel(r, config.user)}](${r.url})`,
-      );
+      const links = group.repos.map((r) => `[${repoLabel(r, config.user)}](${r.url})`);
       lines.push(`- **${esc(group.title)}** — ${links.join(" · ")}`);
     }
   }
@@ -267,14 +228,11 @@ function releases(config: Config, data: ReadmeData, now: Date): Rendered {
   const { limit, maxAgeDays, prereleases } = config.sections.releases;
   const since = maxAgeDays ? daysBefore(now, maxAgeDays).toISOString() : "";
   const seen = new Set<string>();
-  const latest = releasesOf(visible(data.repos, config), prereleases).filter(
-    (rel) => {
-      if (rel.publishedAt < since || seen.has(rel.repo.nameWithOwner))
-        return false;
-      seen.add(rel.repo.nameWithOwner);
-      return true;
-    },
-  );
+  const latest = releasesOf(visible(data.repos, config), prereleases).filter((rel) => {
+    if (rel.publishedAt < since || seen.has(rel.repo.nameWithOwner)) return false;
+    seen.add(rel.repo.nameWithOwner);
+    return true;
+  });
   const lines = latest.slice(0, limit).map((rel) => {
     const name = `**[${repoLabel(rel.repo, config.user)}](${rel.repo.url})**`;
     const tag = `[\`${rel.tagName.replace(/`/g, "")}\`](${rel.url})`;
@@ -311,9 +269,7 @@ function upstreamLines(
   return groups.flatMap(({ repo, items }) => {
     const [latest, ...rest] = items;
     if (!latest) return [];
-    const more = rest.length
-      ? ` and [${rest.length} more](${search(repo)})`
-      : "";
+    const more = rest.length ? ` and [${rest.length} more](${search(repo)})` : "";
     // Beside a name, the stars stay on its line: <sub> would lower them.
     const name = `**[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`;
     return [`- ${name} — [${esc(latest.title)}](${latest.url})${more}`];
@@ -347,12 +303,10 @@ function issues(config: Config, data: ReadmeData): Rendered {
       lines: gallery(issueCards(config, data), WIDE.readme),
       warnings: [],
     };
-  const groups = issueGroups(data.filed ?? [], config).map(
-    ({ repo, issues: items }) => ({
-      repo,
-      items,
-    }),
-  );
+  const groups = issueGroups(data.filed ?? [], config).map(({ repo, issues: items }) => ({
+    repo,
+    items,
+  }));
   const search = (repo: RepoRef) => filedBy(repo, config.user);
   return { lines: upstreamLines(style, groups, "filed", search), warnings: [] };
 }
@@ -361,16 +315,11 @@ function reviews(config: Config, data: ReadmeData): Rendered {
   if (!data.years.length) return { lines: [], warnings: [] };
   // Absolute links, because the README is also rendered on the profile page.
   const base = `https://github.com/${config.user}/${config.user}/blob/HEAD/${config.reviews.dir}`;
-  const links = data.years
-    .toSorted((a, b) => b - a)
-    .map((y) => `[${y}](${base}/${y}.md)`);
+  const links = data.years.toSorted((a, b) => b - a).map((y) => `[${y}](${base}/${y}.md)`);
   return { lines: [links.join(" · ")], warnings: [] };
 }
 
-const SECTIONS: Record<
-  Section,
-  (config: Config, data: ReadmeData, now: Date) => Rendered
-> = {
+const SECTIONS: Record<Section, (config: Config, data: ReadmeData, now: Date) => Rendered> = {
   activity,
   recent,
   projects,
@@ -403,25 +352,15 @@ export function fillReadme(
       `(<!-- profile:${name}:start -->)[\\s\\S]*?(<!-- profile:${name}:end -->)`,
     );
     if (!block.test(text)) {
-      if (enabled)
-        warnings.push(
-          `README.md has no profile:${name} markers, section skipped`,
-        );
+      if (enabled) warnings.push(`README.md has no profile:${name} markers, section skipped`);
       continue;
     }
-    const rendered = enabled
-      ? render(config, data, now)
-      : { lines: [], warnings: [] };
+    const rendered = enabled ? render(config, data, now) : { lines: [], warnings: [] };
     warnings.push(...rendered.warnings);
     // A section without a title has no heading.
     const head = title ? `${heading} ${title}\n\n` : "";
-    const body = rendered.lines.length
-      ? `\n${head}${rendered.lines.join("\n")}\n`
-      : "\n";
-    text = text.replace(
-      block,
-      (_, start: string, end: string) => `${start}${body}${end}`,
-    );
+    const body = rendered.lines.length ? `\n${head}${rendered.lines.join("\n")}\n` : "\n";
+    text = text.replace(block, (_, start: string, end: string) => `${start}${body}${end}`);
   }
   return { text, warnings };
 }

@@ -38,15 +38,7 @@ import { THEMES } from "../src/cards/theme.ts";
 import { ACTIVITY_CARDS } from "../src/config.ts";
 import { slug } from "../src/format.ts";
 import { lastDays, records, versus, type YearStats } from "../src/stats.ts";
-import {
-  activity,
-  config,
-  issue,
-  NOW,
-  pr,
-  repo,
-  snapshot,
-} from "./fixtures.ts";
+import { activity, config, issue, NOW, pr, repo, snapshot } from "./fixtures.ts";
 
 const [light, dark] = THEMES;
 
@@ -81,9 +73,7 @@ function wellFormed(svg: string): boolean {
   }
   // Anything that looks like a tag and was not matched above is malformed.
   const tags = text.match(/<[^>]*>/g)?.length ?? 0;
-  const matched = [
-    ...text.matchAll(/<(\/?)([\w:-]+)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/g),
-  ].length;
+  const matched = [...text.matchAll(/<(\/?)([\w:-]+)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/g)].length;
   return open.length === 0 && tags === matched;
 }
 
@@ -106,9 +96,7 @@ const totals = [
 ];
 
 /** A year of days: quiet, with one busy week in March and nothing yet in late December. */
-const days = Array.from({ length: 365 }, (_, i) =>
-  i >= 341 ? 0 : i >= 63 && i < 70 ? 40 : i % 3,
-);
+const days = Array.from({ length: 365 }, (_, i) => (i >= 341 ? 0 : i >= 63 && i < 70 ? 40 : i % 3));
 
 const repos = [
   repo("app", {
@@ -164,11 +152,7 @@ const snapshots = totals.map((t) =>
 
 const avatar = "data:image/png;base64,AAAA";
 const commits = {
-  "octo/app": [
-    "2026-03-05T10:00:00Z",
-    "2026-03-05T10:30:00Z",
-    "2026-06-01T23:30:00Z",
-  ],
+  "octo/app": ["2026-03-05T10:00:00Z", "2026-03-05T10:30:00Z", "2026-06-01T23:30:00Z"],
   "octo/site": ["2025-12-31T23:59:00Z"],
 };
 const data = {
@@ -189,33 +173,20 @@ const everyCard = config({
 
 describe("every card", () => {
   const { placed } = activityCards(everyCard, data, NOW);
-  const rows = [
-    ...recentCards(everyCard, data, NOW),
-    ...upstreamCards(everyCard, data),
-  ];
+  const rows = [...recentCards(everyCard, data, NOW), ...upstreamCards(everyCard, data)];
   const all = [...placed, ...rows];
 
   test("there is one of each", () => {
     expect(placed.map((card) => card.name)).toEqual([...ACTIVITY_CARDS]);
-    expect(rows.map((card) => card.name)).toEqual([
-      "repo",
-      "repo",
-      "row",
-      "row",
-    ]);
+    expect(rows.map((card) => card.name)).toEqual(["repo", "repo", "row", "row"]);
   });
 
   test("is an image a browser can read, with every number in place", () => {
     for (const card of all) {
       const svg = render(card);
       expect([card.name, wellFormed(svg)]).toEqual([card.name, true]);
-      expect([card.name, /NaN|undefined|Infinity/.test(svg)]).toEqual([
-        card.name,
-        false,
-      ]);
-      expect(svg).toStartWith(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="400"',
-      );
+      expect([card.name, /NaN|undefined|Infinity/.test(svg)]).toEqual([card.name, false]);
+      expect(svg).toStartWith('<svg xmlns="http://www.w3.org/2000/svg" width="400"');
     }
   });
 
@@ -227,8 +198,7 @@ describe("every card", () => {
   });
 
   test("differs between the themes only in its colours", () => {
-    const strip = (svg: string) =>
-      svg.replace(/#[0-9a-f]{6}\b|color-scheme: \w+/g, "#");
+    const strip = (svg: string) => svg.replace(/#[0-9a-f]{6}\b|color-scheme: \w+/g, "#");
     for (const card of all) {
       expect(render(card, dark)).not.toBe(render(card, light));
       // The colours of languages are in the markup, and the same in both.
@@ -245,15 +215,7 @@ describe("every card", () => {
 
     test("bring their font, once, to the cards that have them and to no other", () => {
       const names = [...new Set(carrying.map((card) => card.name))].sort();
-      expect(names).toEqual([
-        "dial",
-        "records",
-        "row",
-        "streak",
-        "treemap",
-        "versus",
-        "year",
-      ]);
+      expect(names).toEqual(["dial", "records", "row", "streak", "treemap", "versus", "year"]);
       for (const card of all) {
         const svg = render(card);
         const faces = [...svg.matchAll(face)];
@@ -274,14 +236,12 @@ describe("every card", () => {
     // The font holds the digits and what goes between them, and nothing else.
     test("are written with what the font holds", () => {
       for (const card of carrying) {
-        const texts = [...markup(render(card)).matchAll(large)].map(
-          (m) => m[1] as string,
-        );
+        const texts = [...markup(render(card)).matchAll(large)].map((m) => m[1] as string);
         expect(texts.length).toBeGreaterThan(0);
-        expect([
+        expect([card.name, texts.filter((text) => !/^[\d,.: ]*$/.test(text))]).toEqual([
           card.name,
-          texts.filter((text) => !/^[\d,.: ]*$/.test(text)),
-        ]).toEqual([card.name, []]);
+          [],
+        ]);
       }
     });
   });
@@ -289,8 +249,7 @@ describe("every card", () => {
   // WebKit paints these in the wrong place once an HTML-in-SVG image is scaled,
   // which is how every phone shows a card.
   describe("has nothing WebKit misplaces", () => {
-    const risky =
-      /(?<![-\w])(position|opacity|transform|filter)\s*:(?!\s*static\b)/;
+    const risky = /(?<![-\w])(position|opacity|transform|filter)\s*:(?!\s*static\b)/;
 
     test("in the cards' own styles", () => {
       const rules = STYLES.split("}").filter((rule) => risky.test(rule));
@@ -299,9 +258,7 @@ describe("every card", () => {
 
     test("in the markup", () => {
       for (const card of all) {
-        const styles = [
-          ...markup(render(card)).matchAll(/style="([^"]*)"/g),
-        ].map((m) => m[1]);
+        const styles = [...markup(render(card)).matchAll(/style="([^"]*)"/g)].map((m) => m[1]);
         expect(styles.filter((style) => risky.test(style ?? ""))).toEqual([]);
       }
     });
@@ -309,25 +266,14 @@ describe("every card", () => {
     test("in what ui-sdk gives the parts in use, unless the card puts it back", () => {
       for (const card of all) {
         const svg = render(card);
-        const layer = svg.slice(
-          svg.indexOf("@layer ui-sdk"),
-          svg.indexOf("\n.card {"),
-        );
-        for (const rule of layer
-          .split("\n")
-          .filter((line) => risky.test(line))) {
+        const layer = svg.slice(svg.indexOf("@layer ui-sdk"), svg.indexOf("\n.card {"));
+        for (const rule of layer.split("\n").filter((line) => risky.test(line))) {
           expect(rule).toMatch(/\bposition: (relative|absolute)/);
           expect(rule).not.toMatch(/(?<![-\w])(opacity|transform|filter)\s*:/);
-          const slots = [...rule.matchAll(/data-slot="([^"]+)"/g)].map(
-            (m) => m[1] as string,
-          );
-          const used = slots.filter((slot) =>
-            markup(svg).includes(`data-slot="${slot}"`),
-          );
+          const slots = [...rule.matchAll(/data-slot="([^"]+)"/g)].map((m) => m[1] as string);
+          const used = slots.filter((slot) => markup(svg).includes(`data-slot="${slot}"`));
           for (const slot of used) {
-            expect(STYLES).toMatch(
-              new RegExp(`\\[data-slot="${slot}"\\] \\{ position: static;`),
-            );
+            expect(STYLES).toMatch(new RegExp(`\\[data-slot="${slot}"\\] \\{ position: static;`));
           }
         }
       }
@@ -349,21 +295,15 @@ describe("yearCard", () => {
   });
 
   test("the bar is cut in two, each part as long as its share", () => {
-    expect(svg).toContain(
-      'aria-label="4,069 public, 10,584 private" data-slot="segmented-meter"',
-    );
+    expect(svg).toContain('aria-label="4,069 public, 10,584 private" data-slot="segmented-meter"');
     expect(svg).toContain(
       'style="--segmented-meter-value:4069;--segmented-meter-share:27.77%;--segmented-meter-color:var(--public)"',
     );
-    expect(svg).toContain(
-      "--segmented-meter-value:10584;--segmented-meter-share:72.23%",
-    );
+    expect(svg).toContain("--segmented-meter-value:10584;--segmented-meter-share:72.23%");
   });
 
   test("a part at zero is marked, and leaves no gap in the bar", () => {
-    const whole = markup(
-      render(yearCard({ ...stats, public: 0, total: stats.private }, true)),
-    );
+    const whole = markup(render(yearCard({ ...stats, public: 0, total: stats.private }, true)));
     expect(whole.match(/data-empty=""/g)).toHaveLength(1);
     expect(svg).not.toContain("data-empty");
     expect(STYLES).toContain(
@@ -372,9 +312,7 @@ describe("yearCard", () => {
   });
 
   test("without private contributions there is no bar and no legend", () => {
-    const open = markup(
-      render(yearCard({ ...stats, private: 0, total: stats.public }, false)),
-    );
+    const open = markup(render(yearCard({ ...stats, private: 0, total: stats.public }, false)));
     expect(open).not.toContain("Private");
     expect(open).not.toContain("meter");
     expect(open).toContain('<div class="figure">4,069</div>');
@@ -386,38 +324,27 @@ describe("historyCard", () => {
   const sizes = (series: string) =>
     [
       ...svg.matchAll(
-        new RegExp(
-          `data-series="${series}" style="--column-chart-size:([^;"]+)`,
-          "g",
-        ),
+        new RegExp(`data-series="${series}" style="--column-chart-size:([^;"]+)`, "g"),
       ),
     ].map((m) => m[1]);
-  const tick = (label: string) =>
-    `<span data-slot="column-chart-tick">${label}</span>`;
+  const tick = (label: string) => `<span data-slot="column-chart-tick">${label}</span>`;
 
   test("a column per year and a segment per part, in proportion to the top of the axis", () => {
     expect(svg.match(/data-slot="column-chart-column"/g)).toHaveLength(4);
     expect(sizes("public")).toEqual(["0.03%", "0.02%", "27.13%"]);
     expect(sizes("private")).toEqual(["10.47%", "12.45%", "9.43%", "70.56%"]);
-    expect(svg).toContain(
-      'data-slot="column-chart-plot" style="--column-chart-steps:3"',
-    );
+    expect(svg).toContain('data-slot="column-chart-plot" style="--column-chart-steps:3"');
   });
 
   test("only the tallest column carries its number", () => {
-    expect(svg).toContain(
-      'data-highlighted=""><span data-slot="column-chart-label">14,653</span>',
-    );
+    expect(svg).toContain('data-highlighted=""><span data-slot="column-chart-label">14,653</span>');
     expect(svg.match(/data-slot="column-chart-label"/g)).toHaveLength(1);
     expect(svg).not.toContain("1,873");
   });
 
   test("the axis is in thousands once it reaches ten of them", () => {
-    for (const label of ["0", "5K", "10K", "15K"])
-      expect(svg).toContain(tick(label));
-    expect(markup(render(historyCard(totals.slice(0, 3), true)))).toContain(
-      tick("1,000"),
-    );
+    for (const label of ["0", "5K", "10K", "15K"]) expect(svg).toContain(tick(label));
+    expect(markup(render(historyCard(totals.slice(0, 3), true)))).toContain(tick("1,000"));
   });
 
   test("every other year is named, the last one always", () => {
@@ -441,11 +368,9 @@ describe("historyCard", () => {
 
   test("nothing to show is still a drawing", () => {
     expect(wellFormed(render(historyCard([], true)))).toBe(true);
-    expect(
-      wellFormed(
-        render(historyCard([{ year: 2026, public: 0, private: 0 }], true)),
-      ),
-    ).toBe(true);
+    expect(wellFormed(render(historyCard([{ year: 2026, public: 0, private: 0 }], true)))).toBe(
+      true,
+    );
   });
 });
 
@@ -461,11 +386,9 @@ describe("the cards of the days", () => {
     const svg = markup(render(card as Drawn));
     const [legend = "", ...rows] = svg.split('data-slot="heatmap-row"');
     const cells = (row: string) =>
-      [
-        ...row.matchAll(
-          /data-slot="heatmap-cell" data-(?:level="(\d)"|pending)/g,
-        ),
-      ].map((m) => m[1] ?? "pending");
+      [...row.matchAll(/data-slot="heatmap-cell" data-(?:level="(\d)"|pending)/g)].map(
+        (m) => m[1] ?? "pending",
+      );
     expect(rows).toHaveLength(2);
     expect(cells(rows[0] ?? "")).toEqual(Array.from({ length: 53 }, () => "0"));
     const year = cells(rows[1] ?? "");
@@ -473,12 +396,7 @@ describe("the cards of the days", () => {
     // 7 days of 0, 1 and 2 make 6 or 8; the busy week makes 280; December 8 on has not come.
     expect(year.slice(0, 2)).toEqual(["1", "1"]);
     expect(year[9]).toBe("4");
-    expect(year.slice(49)).toEqual([
-      "pending",
-      "pending",
-      "pending",
-      "pending",
-    ]);
+    expect(year.slice(49)).toEqual(["pending", "pending", "pending", "pending"]);
     // The legend shows every shade, whatever the counts.
     expect(cells(legend)).toEqual(["0", "1", "2", "3", "4", "5"]);
     expect(svg).toContain("Week by week since 2025");
@@ -505,13 +423,9 @@ describe("the cards of the days", () => {
     const svg = markup(render(card));
     expect(svg.match(/data-slot="column-chart-column"/g)).toHaveLength(53);
     expect(svg.match(/data-highlighted=""/g)).toHaveLength(1);
-    expect(svg).toContain(
-      'data-highlighted="" style="--column-chart-size:100%"',
-    );
+    expect(svg).toContain('data-highlighted="" style="--column-chart-size:100%"');
     // The weeks to come are columns too, with nothing in them.
-    expect(
-      svg.match(/data-empty="" style="--column-chart-size:0%"/g),
-    ).toHaveLength(4);
+    expect(svg.match(/data-empty="" style="--column-chart-size:0%"/g)).toHaveLength(4);
     expect(svg).toContain("Peak <b>280</b> in the week of Mar 5");
     expect(card.label).toBe(
       "Contributions in 2026, week by week. The busiest week began on Mar 5, with 280 contributions.",
@@ -583,9 +497,7 @@ describe("languagesCard", () => {
     expect(svg).toContain(
       'style="--segmented-meter-value:3000;--segmented-meter-share:76.98%;--segmented-meter-color:#dea584"',
     );
-    expect(svg).toContain(
-      'style="--segmented-meter-value:7;--segmented-meter-share:0.18%"',
-    );
+    expect(svg).toContain('style="--segmented-meter-value:7;--segmented-meter-share:0.18%"');
   });
 
   test("shares add up for a reader, and a sliver is not called nothing", () => {
@@ -606,17 +518,13 @@ describe("spansCard", () => {
 
   test("a row per repository, placed on the year", () => {
     expect(svg.match(/data-slot="waterfall-row"/g)).toHaveLength(3);
-    expect(svg).toMatch(
-      /--waterfall-start:16\.16\d*%;--waterfall-size:76\.98\d*%/,
-    );
+    expect(svg).toMatch(/--waterfall-start:16\.16\d*%;--waterfall-size:76\.98\d*%/);
     expect(svg).toContain('aria-label="Mar 1 to Dec 6"');
   });
 
   test("past the limit, the longest-lived stay, in the order they were created", () => {
     const card = spansCard(2026, spans, 2) as Drawn;
-    expect(card.label).toBe(
-      "3 repositories created in 2026: app from Mar 1, site from Nov 30.",
-    );
+    expect(card.label).toBe("3 repositories created in 2026: app from Mar 1, site from Nov 30.");
   });
 });
 
@@ -655,9 +563,7 @@ describe("versusCard", () => {
 
   test("is drawn from the days of both years, and not without them", () => {
     expect(versusCard(versus(data, NOW))?.name).toBe("versus");
-    expect(
-      versusCard(versus({ ...data, snapshots: snapshots.slice(-1) }, NOW)),
-    ).toBeNull();
+    expect(versusCard(versus({ ...data, snapshots: snapshots.slice(-1) }, NOW))).toBeNull();
   });
 });
 
@@ -682,17 +588,13 @@ describe("treemapCard", () => {
       '<span data-slot="treemap-label">repo-1</span><b data-slot="treemap-value">3,000</b>',
     );
     expect(svg).not.toContain("repo-6</span>");
-    expect(svg).toMatch(
-      /class="bare" data-slot="treemap-leaf" style="--treemap-value:10;/,
-    );
+    expect(svg).toMatch(/class="bare" data-slot="treemap-leaf" style="--treemap-value:10;/);
     expect(card.label).toContain("repo-6 10");
   });
 
   test("past the limit, the rest share a box", () => {
     const few = treemapCard(2026, list, 3) as Drawn;
-    expect(markup(render(few)).match(/data-slot="treemap-leaf"/g)).toHaveLength(
-      4,
-    );
+    expect(markup(render(few)).match(/data-slot="treemap-leaf"/g)).toHaveLength(4);
     expect(few.label).toEndWith("repo-3 200, 3 more 90.");
   });
 
@@ -711,18 +613,14 @@ describe("streakCard", () => {
   const svg = markup(render(card));
 
   test("a mark per day, shaded by its count", () => {
-    const levels = [
-      ...svg.matchAll(/data-slot="streak-day" data-level="(\d)"/g),
-    ].map((m) => m[1]);
+    const levels = [...svg.matchAll(/data-slot="streak-day" data-level="(\d)"/g)].map((m) => m[1]);
     expect(levels).toEqual(["1", "0", "0", "1", "2", "3", "4", "5", "0"]);
     expect(svg.match(/data-today=""/g)).toHaveLength(1);
   });
 
   test("the run that is still going stands out, and today does not break it yet", () => {
     expect(svg.match(/data-current=""/g)).toHaveLength(5);
-    expect(svg).toContain(
-      '<div class="figure">5 <small>days in a row</small></div>',
-    );
+    expect(svg).toContain('<div class="figure">5 <small>days in a row</small></div>');
     expect(card.label).toBe(
       "The last 9 days, from Nov 29: 6 days with a contribution, and 5 days in a row up to today.",
     );
@@ -730,12 +628,8 @@ describe("streakCard", () => {
 
   test("is drawn from the days up to today", () => {
     const drawn = streakCard(lastDays(data, NOW, 30)) as Drawn;
-    expect(markup(render(drawn)).match(/data-slot="streak-day"/g)).toHaveLength(
-      30,
-    );
-    expect(
-      streakCard(lastDays({ ...data, snapshots: [] }, NOW, 30)),
-    ).toBeNull();
+    expect(markup(render(drawn)).match(/data-slot="streak-day"/g)).toHaveLength(30);
+    expect(streakCard(lastDays({ ...data, snapshots: [] }, NOW, 30))).toBeNull();
   });
 });
 
@@ -762,9 +656,10 @@ describe("dialCard", () => {
   ];
   const card = dialCard(2026, list, 3900) as Drawn;
   const svg = markup(render(card));
-  const arcs = [
-    ...svg.matchAll(/var\(--dial-fill\) ([\d.]+)deg ([\d.]+)deg/g),
-  ].map((m) => [m[1], m[2]]);
+  const arcs = [...svg.matchAll(/var\(--dial-fill\) ([\d.]+)deg ([\d.]+)deg/g)].map((m) => [
+    m[1],
+    m[2],
+  ]);
 
   test("a ring per repository, each inside the one before, around the hole", () => {
     expect(svg.match(/data-slot="dial-ring"/g)).toHaveLength(3);
@@ -785,16 +680,12 @@ describe("dialCard", () => {
     const drawn = markup(render(more));
     expect(drawn.match(/data-slot="dial-ring"/g)).toHaveLength(3);
     expect(drawn.match(/role="meter"/g)).toHaveLength(4);
-    const labels = [
-      ...drawn.matchAll(/data-slot="meter-label"[^>]*>([^<]+)</g),
-    ].map((m) => m[1]);
+    const labels = [...drawn.matchAll(/data-slot="meter-label"[^>]*>([^<]+)</g)].map((m) => m[1]);
     expect(labels).toEqual(["app", "site", "big/lib", "5 more"]);
     expect(drawn).toMatch(
       /class="rest"[^>]*aria-valuenow="20"|aria-valuenow="20"[^>]*class="rest"/,
     );
-    expect(more.label).toEndWith(
-      "; big/lib 3; and 5 more repositories with 20 commits.",
-    );
+    expect(more.label).toEndWith("; big/lib 3; and 5 more repositories with 20 commits.");
     expect(svg).not.toContain("more");
     expect(card.label).not.toContain("more");
   });
@@ -806,9 +697,7 @@ describe("dialCard", () => {
 
   test("the commits are meters beside it, in the order of the rings", () => {
     expect(svg.match(/role="meter"/g)).toHaveLength(3);
-    const labels = [
-      ...svg.matchAll(/data-slot="meter-label"[^>]*>([^<]+)</g),
-    ].map((m) => m[1]);
+    const labels = [...svg.matchAll(/data-slot="meter-label"[^>]*>([^<]+)</g)].map((m) => m[1]);
     expect(labels).toEqual(["app", "site", "big/lib"]);
     expect(card.label).toBe(
       "Public commits in 2026, 3,900 in all, by repository, with the days each one was worked on, from the day it was created to its latest push: app 3,000, Mar 1 to Dec 6; site 897, Dec 7 to Dec 7; big/lib 3.",
@@ -817,14 +706,8 @@ describe("dialCard", () => {
 
   test("is drawn from the snapshot alone, and not without commits", () => {
     const cards = config({ sections: { activity: { cards: ["dial"] } } });
-    const { placed } = activityCards(
-      cards,
-      { ...data, commits: undefined },
-      NOW,
-    );
-    expect(placed[0]?.label).toContain(
-      "app 3,000, Mar 1 to Dec 6; site 897, Nov 30 to Dec 5.",
-    );
+    const { placed } = activityCards(cards, { ...data, commits: undefined }, NOW);
+    expect(placed[0]?.label).toContain("app 3,000, Mar 1 to Dec 6; site 897, Nov 30 to Dec 5.");
     expect(dialCard(2026, [], 0)).toBeNull();
   });
 });
@@ -835,26 +718,18 @@ describe("repoCard", () => {
   test("the name, what it is, and the small print", () => {
     const svg = markup(render(first as Drawn));
     expect(svg).toContain("<b>app</b><span>★ 8</span>");
-    expect(svg).toContain(
-      "<p>Drives <code>adb</code> &amp; more &lt;fast&gt;</p>",
-    );
-    expect(svg).toContain(
-      '<i style="background:#dea584"></i><span>Rust</span>',
-    );
+    expect(svg).toContain("<p>Drives <code>adb</code> &amp; more &lt;fast&gt;</p>");
+    expect(svg).toContain('<i style="background:#dea584"></i><span>Rust</span>');
     expect(svg).toContain("<span>Pushed Dec 6</span>");
     expect(svg).toContain("<em>3,000 commits in 2026</em>");
   });
 
   test("its weeks as a sparkline, when asked for and known", () => {
     const svg = markup(render(first as Drawn));
-    expect(svg).toContain(
-      'aria-label="Commits per week in 2026" data-slot="sparkline"',
-    );
+    expect(svg).toContain('aria-label="Commits per week in 2026" data-slot="sparkline"');
     expect(svg.match(/data-slot="sparkline-point"/g)).toHaveLength(53);
     // Two commits in the week of March 5, one in the week of June 1.
-    expect(
-      svg.match(/data-peak="" style="--sparkline-size:100%"/g),
-    ).toHaveLength(1);
+    expect(svg.match(/data-peak="" style="--sparkline-size:100%"/g)).toHaveLength(1);
     expect(svg.match(/style="--sparkline-size:50%"/g)).toHaveLength(1);
     expect(svg.match(/data-empty=""/g)).toHaveLength(51);
     // No commit of this year is known for the second one.
@@ -881,13 +756,8 @@ describe("repoCard", () => {
         ? { ...r, nameWithOwner: "Octo/Site", pushedAt: "2026-12-08T00:00:00Z" }
         : r,
     );
-    const files = recentCards(everyCard, { ...data, repos: pushed }, NOW).map(
-      (card) => card.file,
-    );
-    expect(files.slice(0, 2)).toEqual([
-      "assets/recent/octo--site",
-      "assets/recent/octo--app",
-    ]);
+    const files = recentCards(everyCard, { ...data, repos: pushed }, NOW).map((card) => card.file);
+    expect(files.slice(0, 2)).toEqual(["assets/recent/octo--site", "assets/recent/octo--app"]);
   });
 
   test("shows only what the config asks for", () => {
@@ -912,9 +782,7 @@ describe("upstreamCard", () => {
     const svg = markup(render(first as Drawn));
     expect(svg).toContain("<b>big/lib</b><span>★ 28k</span>");
     expect(svg).toContain("<p>Fix <code>parse</code> of &lt;a&gt;</p>");
-    expect(svg).toContain(
-      '<div class="count"><b>2</b><span>merged</span></div>',
-    );
+    expect(svg).toContain('<div class="count"><b>2</b><span>merged</span></div>');
   });
 
   test("the avatar travels inside the card, and a missing one is left out", () => {
@@ -935,13 +803,10 @@ describe("upstreamCard", () => {
         completed: true,
       }),
     ];
-    const [card] = issueCards(
-      config({ sections: { issues: { style: "images" } } }),
-      {
-        ...data,
-        filed,
-      },
-    );
+    const [card] = issueCards(config({ sections: { issues: { style: "images" } } }), {
+      ...data,
+      filed,
+    });
     expect(markup(render(card as Drawn))).toContain(
       '<div class="count"><b>2</b><span>filed</span></div>',
     );
@@ -986,10 +851,7 @@ describe("activityCards", () => {
       data,
       NOW,
     );
-    expect(placed.map((card) => card.file)).toEqual([
-      "assets/skyline",
-      "assets/year",
-    ]);
+    expect(placed.map((card) => card.file)).toEqual(["assets/skyline", "assets/year"]);
   });
 
   test("the cards of the days are not drawn without private contributions", () => {
@@ -1039,15 +901,11 @@ describe("a card in a page", () => {
   // GitHub rewrites the media of a source that names a colour scheme, for a
   // reader who has fixed a theme: a width in the same media would be lost.
   test("no source says both the theme and the width of the window", () => {
-    const media = [...html.matchAll(/media="([^"]*)"/g)].map(
-      (m) => m[1] as string,
-    );
+    const media = [...html.matchAll(/media="([^"]*)"/g)].map((m) => m[1] as string);
     expect(media).toHaveLength(4);
-    expect(
-      media.filter(
-        (m) => m.includes("prefers-color-scheme") && m.includes("width"),
-      ),
-    ).toEqual([]);
+    expect(media.filter((m) => m.includes("prefers-color-scheme") && m.includes("width"))).toEqual(
+      [],
+    );
   });
 
   test("rows of two, with no space between the cards but the image that is one", () => {
@@ -1096,11 +954,7 @@ describe("reviewCards", () => {
   test("a year that is over is seen from its end, not from today", () => {
     const { activity } = of(2025);
     // Nothing public was committed in it, so there is no card of the repositories.
-    expect(activity.map((card) => card.name)).toEqual([
-      "year",
-      "skyline",
-      "records",
-    ]);
+    expect(activity.map((card) => card.name)).toEqual(["year", "skyline", "records"]);
     expect(activity[0]?.label).toStartWith("1,418 contributions in 2025");
     expect(activity[2]?.label).toContain("of 365 days");
     expect(of(2026).activity[2]?.label).toContain("of 341 days");
@@ -1120,9 +974,7 @@ describe("reviewCards", () => {
     expect(activity[0]?.label).toBe(
       "Contributions by year, 2023 to 2025: 1,571 in 2023, 0 of them public; 1,873 in 2024, 5 of them public; 1,418 in 2025, 3 of them public.",
     );
-    expect(activity[1]?.label).toStartWith(
-      "Contributions week by week, 2023 to 2025",
-    );
+    expect(activity[1]?.label).toStartWith("Contributions week by week, 2023 to 2025");
   });
 
   test("the dial has as many rings as can be told apart, and counts the other repositories", () => {
@@ -1131,19 +983,12 @@ describe("reviewCards", () => {
     );
     const year = snapshot(2026, { activity: many, public: 1000 }, options);
     const dialing = config({ ...options, reviews: { cards: ["dial"] } });
-    const [dial] = reviewCards(
-      dialing,
-      { ...data, snapshots: [year] },
-      year,
-      NOW,
-    ).activity;
+    const [dial] = reviewCards(dialing, { ...data, snapshots: [year] }, year, NOW).activity;
     const svg = markup(render(dial as Drawn));
     expect(svg.match(/data-slot="dial-ring"/g)).toHaveLength(DIAL_RINGS);
     expect(svg).toContain(">3 more<");
     // 91, 92 and 93 commits are left for the three without a ring.
-    expect(dial?.label).toEndWith(
-      "; and 3 more repositories with 276 commits.",
-    );
+    expect(dial?.label).toEndWith("; and 3 more repositories with 276 commits.");
   });
 
   test("a card per repository made in the year, named after it, with what the snapshot knows of it", () => {
@@ -1175,16 +1020,9 @@ describe("reviewCards", () => {
 
   test("an archived repository says so", () => {
     const year = snapshot(2019, { repos, days, private: 5 }, options);
-    const { created } = reviewCards(
-      reviewing,
-      { ...data, snapshots: [year] },
-      year,
-      NOW,
-    );
+    const { created } = reviewCards(reviewing, { ...data, snapshots: [year] }, year, NOW);
     expect(created).toHaveLength(1);
-    expect(created[0]?.label).toBe(
-      "old: About old. C++. Created Mar 1. Archived.",
-    );
+    expect(created[0]?.label).toBe("old: About old. C++. Created Mar 1. Archived.");
   });
 
   test("as a list, the repositories get no card", () => {
@@ -1200,42 +1038,23 @@ describe("reviewCards", () => {
   test("a year with a handful of contributions gets its numbers and no chart of its days", () => {
     const few = days.map((_, i) => (i < QUIET_YEAR - 1 ? 1 : 0));
     const year = snapshot(2012, { public: 6, days: few }, options);
-    const { activity } = reviewCards(
-      reviewing,
-      { ...data, snapshots: [year] },
-      year,
-      NOW,
-    );
+    const { activity } = reviewCards(reviewing, { ...data, snapshots: [year] }, year, NOW);
     expect(activity.map((card) => card.name)).toEqual(["year"]);
-    const busier = snapshot(
-      2012,
-      { public: 7, days: few.with(100, 1) },
-      options,
-    );
+    const busier = snapshot(2012, { public: 7, days: few.with(100, 1) }, options);
     expect(
-      reviewCards(
-        reviewing,
-        { ...data, snapshots: [busier] },
-        busier,
-        NOW,
-      ).activity.map((card) => card.name),
+      reviewCards(reviewing, { ...data, snapshots: [busier] }, busier, NOW).activity.map(
+        (card) => card.name,
+      ),
     ).toEqual(["year", "skyline", "records"]);
   });
 
   test("without private contributions the cards of the days are named, not drawn", () => {
     const open = config({ reviews: { cards: ["year", "records"] } });
     const year = snapshot(2026, { public: 5 });
-    const { activity, warnings } = reviewCards(
-      open,
-      { ...data, snapshots: [year] },
-      year,
-      NOW,
-    );
+    const { activity, warnings } = reviewCards(open, { ...data, snapshots: [year] }, year, NOW);
     expect(activity.map((card) => card.name)).toEqual(["year"]);
     expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toStartWith(
-      'the "records" card is drawn from the count of each day',
-    );
+    expect(warnings[0]).toStartWith('the "records" card is drawn from the count of each day');
   });
 });
 
@@ -1246,16 +1065,9 @@ describe("shareCards", () => {
       sections: { activity: { cards: ["year", "history"], table } },
       reviews: { cards: ["year", "history", "records"] },
     });
-  const running = snapshots.find(
-    (s) => s.year === 2026,
-  ) as (typeof snapshots)[number];
+  const running = snapshots.find((s) => s.year === 2026) as (typeof snapshots)[number];
   const share = (over: ReturnType<typeof sharing>, of = running) =>
-    shareCards(
-      reviewCards(over, data, of, NOW).activity,
-      of,
-      buildAssets(over, data, NOW),
-      "..",
-    );
+    shareCards(reviewCards(over, data, of, NOW).activity, of, buildAssets(over, data, NOW), "..");
 
   test("the running year's review shows the cards the README draws the same", () => {
     const { cards, own } = share(sharing(false));
@@ -1270,10 +1082,7 @@ describe("shareCards", () => {
   // The README's history says its numbers are in the table under it; the review's says them.
   test("a card the README draws otherwise stays the review's", () => {
     const { own } = share(sharing(true));
-    expect(own.map((card) => card.file)).toEqual([
-      "assets/2026/history",
-      "assets/2026/records",
-    ]);
+    expect(own.map((card) => card.file)).toEqual(["assets/2026/history", "assets/2026/records"]);
   });
 
   test("a year that is over keeps every card of its own", () => {
@@ -1292,22 +1101,16 @@ describe("language dots", () => {
   });
 
   test("no dot without a language or a colour", () => {
-    expect(
-      languageDotPath({ language: "Rust", languageColor: "#dea584" }),
-    ).toBe("assets/lang/rust.svg");
-    expect(
-      languageDotPath({ language: "Rust", languageColor: null }),
-    ).toBeNull();
+    expect(languageDotPath({ language: "Rust", languageColor: "#dea584" })).toBe(
+      "assets/lang/rust.svg",
+    );
+    expect(languageDotPath({ language: "Rust", languageColor: null })).toBeNull();
     expect(languageDotPath({ language: null, languageColor: null })).toBeNull();
   });
 });
 
 describe("buildAssets", () => {
-  const dots = [
-    "assets/lang/cpp.svg",
-    "assets/lang/rust.svg",
-    "assets/lang/typescript.svg",
-  ];
+  const dots = ["assets/lang/cpp.svg", "assets/lang/rust.svg", "assets/lang/typescript.svg"];
 
   test("the cards of the config in both themes, and a dot for every language in use", () => {
     const assets = buildAssets(config(options), data, NOW);
@@ -1348,9 +1151,7 @@ describe("buildAssets", () => {
       sections: { activity: { enabled: false }, issues: { style: "images" } },
     });
     const filed = [issue("big/lib", 1, "2026-11-01T00:00:00Z")];
-    expect(
-      [...buildAssets(images, { ...data, filed }, NOW).keys()].sort(),
-    ).toEqual([
+    expect([...buildAssets(images, { ...data, filed }, NOW).keys()].sort()).toEqual([
       "assets/gap.svg",
       "assets/issues/big--lib-dark.svg",
       "assets/issues/big--lib-light.svg",
@@ -1365,10 +1166,7 @@ describe("buildAssets", () => {
     };
     const off = config({ sections: { activity: { enabled: false } } });
     const assets = buildAssets(off, plain, NOW);
-    expect([...assets.keys()].sort()).toEqual([
-      ...dots,
-      "assets/no-language.svg",
-    ]);
+    expect([...assets.keys()].sort()).toEqual([...dots, "assets/no-language.svg"]);
     expect(assets.get("assets/no-language.svg")).not.toContain("circle");
   });
 

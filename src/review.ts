@@ -26,8 +26,7 @@ export function yearsToBuild(options: {
   for (let year = options.first; year <= options.thisYear; year++) {
     const text = options.existing.get(year);
     const settled = text !== undefined && !text.includes(IN_PROGRESS);
-    const asked =
-      options.all || options.only === year || options.also?.includes(year);
+    const asked = options.all || options.only === year || options.also?.includes(year);
     if (!settled || asked) years.push(year);
   }
   return years;
@@ -46,11 +45,7 @@ function totalsLine(activity: Activity[], hidden: number): string | null {
   const last = parts.pop();
   if (!last) return count ? `${count} in private repositories.` : null;
   const list = parts.length ? `${parts.join(", ")} and ${last}` : last;
-  const where = plural(
-    activity.length,
-    "public repository",
-    "public repositories",
-  );
+  const where = plural(activity.length, "public repository", "public repositories");
   return `**${list}** across ${where}${count ? `, and ${count} in private ones` : ""}.`;
 }
 
@@ -59,10 +54,7 @@ function mostActive(activity: Activity[], limit: number): string[] {
     .filter((row) => row.commits + row.prs + row.issues + row.reviews > 0)
     .sort(
       (a, b) =>
-        b.commits - a.commits ||
-        b.prs - a.prs ||
-        b.issues - a.issues ||
-        b.reviews - a.reviews,
+        b.commits - a.commits || b.prs - a.prs || b.issues - a.issues || b.reviews - a.reviews,
     )
     .slice(0, limit);
   if (!top.length) return [];
@@ -94,16 +86,11 @@ function mostActive(activity: Activity[], limit: number): string[] {
 function releasesByRepo(released: ReleaseSummary[], user: string): string[] {
   const perRepo = new Map<string, ReleaseSummary[]>();
   for (const rel of released) {
-    perRepo.set(rel.repo.nameWithOwner, [
-      ...(perRepo.get(rel.repo.nameWithOwner) ?? []),
-      rel,
-    ]);
+    perRepo.set(rel.repo.nameWithOwner, [...(perRepo.get(rel.repo.nameWithOwner) ?? []), rel]);
   }
   return [...perRepo.values()].map((list) => {
     const repo = (list[0] as ReleaseSummary).repo;
-    const tags = list
-      .map((rel) => `[${esc(rel.tagName)}](${rel.url})`)
-      .join(", ");
+    const tags = list.map((rel) => `[${esc(rel.tagName)}](${rel.url})`).join(", ");
     return `- **[${repoLabel(repo, user)}](${repo.url})** — ${tags}`;
   });
 }
@@ -122,37 +109,24 @@ export function renderReview(
 
   const out = [`# ${year} in review`, ""];
   if (!final) {
-    out.push(
-      "<sub>In progress: rebuilt on every run until the year is over.</sub>",
-      "",
-    );
+    out.push("<sub>In progress: rebuilt on every run until the year is over.</sub>", "");
   }
 
-  if (cards?.activity.length)
-    out.push(...gallery(cards.activity, WIDE.review), "");
+  if (cards?.activity.length) out.push(...gallery(cards.activity, WIDE.review), "");
 
   const totals = totalsLine(activity, snapshot.totals.private);
   if (totals) out.push(totals, "");
 
   if (created.length && cards?.created.length) {
-    out.push(
-      "## New repositories",
-      "",
-      ...gallery(cards.created, WIDE.review),
-      "",
-    );
+    out.push("## New repositories", "", ...gallery(cards.created, WIDE.review), "");
   } else if (created.length) {
     out.push("## New repositories", "");
     for (const repo of created) {
       const description = repo.description
         ? ` — ${esc(truncate(repo.description, config.descriptionLength))}`
         : "";
-      const meta = [repo.language, repo.isArchived ? "archived" : null].filter(
-        (m) => m !== null,
-      );
-      out.push(
-        `- **[${repoLabel(repo, config.user)}](${repo.url})**${description}${sub(meta)}`,
-      );
+      const meta = [repo.language, repo.isArchived ? "archived" : null].filter((m) => m !== null);
+      out.push(`- **[${repoLabel(repo, config.user)}](${repo.url})**${description}${sub(meta)}`);
     }
     out.push("");
   }
@@ -166,17 +140,12 @@ export function renderReview(
   if (merged.length) {
     out.push("## Merged upstream", "");
     const groups = byRepo(merged).sort(
-      (a, b) =>
-        b.prs.length - a.prs.length ||
-        b.repo.stargazerCount - a.repo.stargazerCount,
+      (a, b) => b.prs.length - a.prs.length || b.repo.stargazerCount - a.repo.stargazerCount,
     );
     for (const { repo, prs } of groups) {
       // Beside a name, the stars stay on its line: <sub> would lower them.
-      out.push(
-        `- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`,
-      );
-      for (const pr of prs.toReversed())
-        out.push(`  - [${esc(pr.title)}](${pr.url})`);
+      out.push(`- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`);
+      for (const pr of prs.toReversed()) out.push(`  - [${esc(pr.title)}](${pr.url})`);
     }
     out.push("");
   }
@@ -184,14 +153,10 @@ export function renderReview(
   if (filed?.length) {
     out.push("## Issues filed", "");
     const groups = issuesByRepo(filed).sort(
-      (a, b) =>
-        b.issues.length - a.issues.length ||
-        b.repo.stargazerCount - a.repo.stargazerCount,
+      (a, b) => b.issues.length - a.issues.length || b.repo.stargazerCount - a.repo.stargazerCount,
     );
     for (const { repo, issues } of groups) {
-      out.push(
-        `- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`,
-      );
+      out.push(`- **[${repo.nameWithOwner}](${repo.url})** ${stars(repo.stargazerCount)}`);
       for (const issue of issues.toReversed()) {
         const closed = issue.completed ? " — closed as completed" : "";
         out.push(`  - [${esc(issue.title)}](${issue.url})${closed}`);
