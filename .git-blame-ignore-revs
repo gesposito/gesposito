@@ -3,3 +3,5 @@
 
 # chore: format the code with bun fmt at 80 columns
 aa15cc22ce708484b1ffac1ebc97b45042bc0b08
+# Format at 100 columns with bun fmt
+d30e20211351c8559ce90831680f4977a67d43a6
