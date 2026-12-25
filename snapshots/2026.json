@@ -2,8 +2,8 @@
   "year": 2026,
   "final": false,
   "totals": {
-    "public": 4662,
-    "private": 13770
+    "public": 4673,
+    "private": 14122
   },
   "activity": [
     {
@@ -21,7 +21,7 @@
         "nameWithOwner": "pipevals/pipevals",
         "url": "https://github.com/pipevals/pipevals"
       },
-      "commits": 521,
+      "commits": 532,
       "prs": 24,
       "issues": 0,
       "reviews": 0
@@ -168,22 +168,22 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gathertown/webhook-objects",
-        "url": "https://github.com/gathertown/webhook-objects"
-      },
-      "commits": 4,
-      "prs": 4,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
         "nameWithOwner": "mobxjs/mobx",
         "url": "https://github.com/mobxjs/mobx"
       },
       "commits": 4,
       "prs": 7,
       "issues": 1,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gathertown/webhook-objects",
+        "url": "https://github.com/gathertown/webhook-objects"
+      },
+      "commits": 4,
+      "prs": 4,
+      "issues": 0,
       "reviews": 0
     },
     {
@@ -208,22 +208,12 @@
     },
     {
       "repo": {
-        "nameWithOwner": "vercel-labs/scriptc",
-        "url": "https://github.com/vercel-labs/scriptc"
+        "nameWithOwner": "gesposito/nextjs-detached-flush-orphan",
+        "url": "https://github.com/gesposito/nextjs-detached-flush-orphan"
       },
       "commits": 2,
       "prs": 0,
-      "issues": 2,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "newrelic/newrelic-browser-agent",
-        "url": "https://github.com/newrelic/newrelic-browser-agent"
-      },
-      "commits": 2,
-      "prs": 2,
-      "issues": 2,
+      "issues": 0,
       "reviews": 0
     },
     {
@@ -238,12 +228,22 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/nextjs-detached-flush-orphan",
-        "url": "https://github.com/gesposito/nextjs-detached-flush-orphan"
+        "nameWithOwner": "newrelic/newrelic-browser-agent",
+        "url": "https://github.com/newrelic/newrelic-browser-agent"
+      },
+      "commits": 2,
+      "prs": 2,
+      "issues": 2,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc"
       },
       "commits": 2,
       "prs": 0,
-      "issues": 0,
+      "issues": 2,
       "reviews": 0
     },
     {
@@ -446,7 +446,7 @@
         "nameWithOwner": "jestjs/jest",
         "url": "https://github.com/jestjs/jest",
         "isPrivate": false,
-        "stargazerCount": 45473,
+        "stargazerCount": 45476,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/103283236?s=80&v=4"
         }
@@ -488,7 +488,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -502,7 +502,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -516,7 +516,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -645,7 +645,7 @@
         "nameWithOwner": "drizzle-team/drizzle-orm",
         "url": "https://github.com/drizzle-team/drizzle-orm",
         "isPrivate": false,
-        "stargazerCount": 36708,
+        "stargazerCount": 36717,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108468352?s=80&v=4"
         }
@@ -660,7 +660,7 @@
         "nameWithOwner": "drizzle-team/drizzle-orm",
         "url": "https://github.com/drizzle-team/drizzle-orm",
         "isPrivate": false,
-        "stargazerCount": 36708,
+        "stargazerCount": 36717,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108468352?s=80&v=4"
         }
@@ -675,7 +675,7 @@
         "nameWithOwner": "grafana/grafana",
         "url": "https://github.com/grafana/grafana",
         "isPrivate": false,
-        "stargazerCount": 78572,
+        "stargazerCount": 78578,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/7195757?s=80&v=4"
         }
@@ -705,7 +705,7 @@
         "nameWithOwner": "middleapi/orpc",
         "url": "https://github.com/middleapi/orpc",
         "isPrivate": false,
-        "stargazerCount": 5848,
+        "stargazerCount": 5849,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/173978236?s=80&v=4"
         }
@@ -720,7 +720,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -735,7 +735,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97521,
+        "stargazerCount": 97535,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -750,7 +750,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97521,
+        "stargazerCount": 97535,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -765,7 +765,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -810,7 +810,7 @@
         "nameWithOwner": "nodejs/node",
         "url": "https://github.com/nodejs/node",
         "isPrivate": false,
-        "stargazerCount": 122608,
+        "stargazerCount": 122629,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/9950313?s=80&v=4"
         }
@@ -825,7 +825,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97521,
+        "stargazerCount": 97535,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -840,7 +840,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97521,
+        "stargazerCount": 97535,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -855,7 +855,7 @@
         "nameWithOwner": "fullcalendar/temporal-polyfill",
         "url": "https://github.com/fullcalendar/temporal-polyfill",
         "isPrivate": false,
-        "stargazerCount": 801,
+        "stargazerCount": 802,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/13825204?s=80&v=4"
         }
@@ -870,7 +870,7 @@
         "nameWithOwner": "oven-sh/bun",
         "url": "https://github.com/oven-sh/bun",
         "isPrivate": false,
-        "stargazerCount": 97521,
+        "stargazerCount": 97535,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108928776?s=80&v=4"
         }
@@ -885,7 +885,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6916,
+        "stargazerCount": 6918,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -900,7 +900,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6916,
+        "stargazerCount": 6918,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -915,7 +915,7 @@
         "nameWithOwner": "PerryTS/perry",
         "url": "https://github.com/PerryTS/perry",
         "isPrivate": false,
-        "stargazerCount": 5285,
+        "stargazerCount": 5286,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/264572526?s=80&v=4"
         }
@@ -960,7 +960,7 @@
         "nameWithOwner": "vercel/next.js",
         "url": "https://github.com/vercel/next.js",
         "isPrivate": false,
-        "stargazerCount": 144025,
+        "stargazerCount": 144047,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
         }
@@ -975,7 +975,7 @@
         "nameWithOwner": "vercel/next.js",
         "url": "https://github.com/vercel/next.js",
         "isPrivate": false,
-        "stargazerCount": 144025,
+        "stargazerCount": 144047,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/14985020?s=80&v=4"
         }
@@ -1302,5 +1302,5 @@
       }
     }
   ],
-  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 53, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 342, 114, 165, 85, 219, 225, 281, 141, 31, 216, 51, 38, 107, 141, 0, 0, 0, 0, 0, 0, 0]
+  "days": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 0, 2, 3, 1, 1, 0, 0, 0, 6, 3, 2, 10, 2, 0, 0, 4, 5, 6, 4, 2, 0, 0, 2, 5, 4, 1, 5, 0, 0, 3, 4, 5, 7, 6, 0, 0, 10, 0, 6, 9, 5, 0, 0, 5, 4, 9, 6, 14, 0, 0, 8, 9, 6, 6, 4, 0, 0, 5, 6, 7, 15, 16, 27, 34, 27, 40, 64, 50, 51, 17, 5, 27, 4, 11, 13, 13, 15, 10, 7, 4, 14, 11, 12, 13, 4, 8, 13, 13, 7, 7, 0, 16, 6, 15, 13, 16, 6, 32, 10, 14, 8, 30, 20, 25, 0, 0, 25, 5, 22, 18, 3, 16, 7, 10, 13, 13, 9, 17, 9, 25, 36, 27, 22, 22, 19, 38, 0, 6, 17, 15, 6, 4, 21, 30, 16, 4, 14, 15, 6, 32, 12, 31, 28, 75, 56, 100, 52, 17, 23, 10, 32, 16, 35, 26, 18, 8, 20, 27, 14, 43, 16, 26, 22, 54, 16, 37, 24, 38, 3, 20, 30, 22, 6, 32, 28, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 29, 2, 1, 20, 22, 28, 17, 27, 86, 17, 27, 47, 82, 51, 34, 31, 49, 66, 50, 49, 28, 65, 36, 0, 0, 0, 0, 0, 0, 0, 3, 33, 86, 60, 63, 87, 72, 133, 83, 82, 104, 103, 59, 270, 53, 80, 32, 138, 61, 69, 75, 88, 260, 221, 164, 119, 99, 122, 53, 43, 43, 81, 41, 59, 182, 63, 109, 153, 92, 95, 114, 201, 655, 102, 87, 59, 86, 160, 86, 86, 120, 88, 268, 265, 288, 210, 115, 214, 123, 195, 227, 100, 47, 54, 76, 43, 143, 70, 62, 64, 146, 12, 47, 151, 144, 101, 88, 75, 34, 46, 106, 123, 59, 6, 3, 30, 77, 39, 9, 63, 22, 70, 91, 188, 179, 216, 52, 2, 0, 15, 55, 65, 120, 121, 165, 203, 35, 62, 310, 210, 97, 68, 51, 215, 17, 145, 451, 342, 114, 165, 85, 219, 225, 280, 141, 31, 216, 51, 38, 107, 141, 363, 0, 0, 0, 0, 0, 0]
 }
