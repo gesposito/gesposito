@@ -44,7 +44,7 @@
 <th width="3000" align="left">Portable Markdown</th>
 </tr>
 <tr>
-<td valign="top"><img src="assets/no-language.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/spec">portable-markdown/spec</a>&nbsp;★&nbsp;329<br><img src="assets/lang/rust.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/pmd-rs">portable-markdown/pmd-rs</a>&nbsp;★&nbsp;508<br><img src="assets/lang/javascript.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/pmd-web">portable-markdown/pmd-web</a>&nbsp;★&nbsp;29<br><img src="assets/lang/html.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/site">portable-markdown/site</a>&nbsp;★&nbsp;5</td>
+<td valign="top"><img src="assets/no-language.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/spec">portable-markdown/spec</a>&nbsp;★&nbsp;330<br><img src="assets/lang/rust.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/pmd-rs">portable-markdown/pmd-rs</a>&nbsp;★&nbsp;510<br><img src="assets/lang/javascript.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/pmd-web">portable-markdown/pmd-web</a>&nbsp;★&nbsp;29<br><img src="assets/lang/html.svg" width="10" height="10" alt=""> <a href="https://github.com/portable-markdown/site">portable-markdown/site</a>&nbsp;★&nbsp;5</td>
 </tr>
 </table>
 <!-- profile:projects:end -->
