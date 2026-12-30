@@ -1,6 +1,6 @@
 {
   "user": "gesposito",
-  "orgs": ["pipevals", "portable-markdown", "devdayit", "nutcore", "gathertown"],
+  "orgs": ["pipevals", "portable-markdown", "devdayit", "nutcore", "gathertown", "nearGPU"],
   "exclude": {
     "repos": ["*-repro", "nextjs-detached-flush-orphan"],
     "archived": true
@@ -55,6 +55,10 @@
             "portable-markdown/pmd-web",
             "portable-markdown/site"
           ]
+        },
+        {
+          "title": "nearGPU",
+          "repos": ["nearGPU/neargpu", "nearGPU/*"]
         }
       ]
     },
