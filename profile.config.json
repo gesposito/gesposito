@@ -1,6 +1,14 @@
 {
   "user": "gesposito",
-  "orgs": ["pipevals", "portable-markdown", "devdayit", "nutcore", "gathertown", "nearGPU"],
+  "orgs": [
+    "pipevals",
+    "portable-markdown",
+    "devdayit",
+    "nutcore",
+    "gathertown",
+    "nearGPU",
+    "sysmock"
+  ],
   "exclude": {
     "repos": ["*-repro", "nextjs-detached-flush-orphan"],
     "archived": true
@@ -59,6 +67,10 @@
         {
           "title": "nearGPU",
           "repos": ["nearGPU/neargpu", "nearGPU/*"]
+        },
+        {
+          "title": "sysmock",
+          "repos": ["sysmock/*"]
         }
       ]
     },
