@@ -92,7 +92,8 @@ A group of `sections.projects.groups`:
 
 `repos` come first, in the order given, and a glob adds its matches by stars.
 `topics` add every repository that has one of them. `archived` lets archived
-repositories into the group.
+repositories into the group. The `columns` style shows the name of a repository
+without its owner, to fit three groups side by side.
 
 The yearly reviews, under `reviews`:
 

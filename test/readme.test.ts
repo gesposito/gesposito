@@ -398,6 +398,20 @@ describe("visual styles", () => {
     );
   });
 
+  test("projects as columns: a repository of an organization goes by its name alone", () => {
+    const repos = [
+      repo("spec", {
+        owner: "acme",
+        nameWithOwner: "acme/spec",
+        url: "https://github.com/acme/spec",
+      }),
+    ];
+    const groups = [{ title: "Acme", repos: ["acme/*"] }];
+    const over = { sections: { projects: { style: "columns", groups } } };
+    const lines = section("projects", over, { repos }).lines.join("");
+    expect(lines).toContain('<a href="https://github.com/acme/spec">spec</a>');
+  });
+
   test("projects as columns: a name without a language keeps in line with the others", () => {
     const repos = [repo("app", { language: "Rust" }), repo("spec", { language: null })];
     const groups = [{ title: "All", repos: ["app", "spec"] }];

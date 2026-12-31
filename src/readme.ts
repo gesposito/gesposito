@@ -160,7 +160,7 @@ function groupRepos(group: Group, config: Config, repos: Repo[], warnings: strin
 const FULL_WIDTH = 3000;
 
 /** Up to three groups side by side, each a column of repositories. */
-function projectColumns(groups: { title: string; repos: Repo[] }[], config: Config): string[] {
+function projectColumns(groups: { title: string; repos: Repo[] }[]): string[] {
   const lines: string[] = [];
   for (let i = 0; i < groups.length; i += 3) {
     const row = groups.slice(i, i + 3);
@@ -182,7 +182,9 @@ function projectColumns(groups: { title: string; repos: Repo[] }[], config: Conf
             repo.stargazerCount > 0
               ? `&nbsp;${stars(repo.stargazerCount).replace(" ", "&nbsp;")}`
               : "";
-          const name = link(repo.url, html(repoLabel(repo, config.user)));
+          // Without its owner, which is in the link: a third of the page is
+          // too narrow for both, and the name would break at a hyphen.
+          const name = link(repo.url, html(repo.name));
           // An empty dot keeps a name without a language in line with the others.
           const blank = `<img src="${NO_DOT}" width="10" height="10" alt=""> `;
           return `${dot(repo) || blank}${name}${count}`;
@@ -206,7 +208,7 @@ function projects(config: Config, data: ReadmeData, now: Date): Rendered {
     }))
     .filter((group) => group.repos.length);
 
-  if (style === "columns") return { lines: projectColumns(filled, config), warnings };
+  if (style === "columns") return { lines: projectColumns(filled), warnings };
 
   const lines: string[] = [];
   for (const group of filled) {
