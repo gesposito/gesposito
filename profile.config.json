@@ -52,8 +52,8 @@
           "repos": ["momentum", "react-model-context", "withreact"]
         },
         {
-          "title": "macOS and CLI",
-          "repos": ["notes-tui", "vision-ocr", "launchjob"]
+          "title": "Tools",
+          "repos": ["notes-tui", "vision-ocr", "launchjob", "open-sourcing"]
         },
         {
           "title": "Portable Markdown",
