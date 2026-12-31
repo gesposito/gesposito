@@ -49,7 +49,15 @@
         },
         {
           "title": "Web",
-          "repos": ["momentum", "react-model-context", "withreact"]
+          "repos": [
+            "momentum",
+            "react-model-context",
+            "withreact",
+            "next-jsonresume",
+            "next-wildcard",
+            "react-bootstrap-italia",
+            "ressays"
+          ]
         },
         {
           "title": "Tools",
@@ -72,6 +80,10 @@
         {
           "title": "sysmock",
           "repos": ["sysmock/*"]
+        },
+        {
+          "title": "Community",
+          "repos": ["devdayit/devday", "nutcore/paddock", "devdayit/*"]
         }
       ]
     },
