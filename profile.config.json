@@ -61,7 +61,8 @@
             "portable-markdown/spec",
             "portable-markdown/pmd-rs",
             "portable-markdown/pmd-web",
-            "portable-markdown/site"
+            "portable-markdown/site",
+            "portable-markdown/*"
           ]
         },
         {
