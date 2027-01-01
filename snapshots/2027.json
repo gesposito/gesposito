@@ -2,13 +2,173 @@
   "year": 2027,
   "final": false,
   "totals": {
-    "public": 0,
-    "private": 5
+    "public": 86,
+    "private": 158
   },
-  "activity": [],
+  "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "pipevals/pipevals",
+        "url": "https://github.com/pipevals/pipevals"
+      },
+      "commits": 26,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-ts",
+        "url": "https://github.com/portable-markdown/pmd-ts"
+      },
+      "commits": 22,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nearGPU/neargpu",
+        "url": "https://github.com/nearGPU/neargpu"
+      },
+      "commits": 17,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/spec",
+        "url": "https://github.com/portable-markdown/spec"
+      },
+      "commits": 6,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-rs",
+        "url": "https://github.com/portable-markdown/pmd-rs"
+      },
+      "commits": 5,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/site",
+        "url": "https://github.com/portable-markdown/site"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-web",
+        "url": "https://github.com/portable-markdown/pmd-web"
+      },
+      "commits": 2,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nearGPU/neargpu.com",
+        "url": "https://github.com/nearGPU/neargpu.com"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/withreact",
+        "url": "https://github.com/gesposito/withreact"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nearGPU/homebrew-tap",
+        "url": "https://github.com/nearGPU/homebrew-tap"
+      },
+      "commits": 1,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "go-text/typesetting",
+        "url": "https://github.com/go-text/typesetting"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 1,
+      "reviews": 0
+    }
+  ],
   "merged": [],
-  "filed": [],
+  "filed": [
+    {
+      "title": "harfbuzz: reverse chaining substitution matches the backtrack against stale glyphs",
+      "url": "https://github.com/go-text/typesetting/issues/341",
+      "createdAt": "2027-01-01T17:41:31Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "go-text/typesetting",
+        "url": "https://github.com/go-text/typesetting",
+        "isPrivate": false,
+        "stargazerCount": 168,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/83511517?s=80&v=4"
+        }
+      }
+    }
+  ],
   "created": [],
-  "released": [],
-  "days": [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "released": [
+    {
+      "tagName": "v0.3.0",
+      "url": "https://github.com/nearGPU/neargpu/releases/tag/v0.3.0",
+      "publishedAt": "2027-01-01T10:15:51Z",
+      "repo": {
+        "name": "neargpu",
+        "nameWithOwner": "nearGPU/neargpu",
+        "url": "https://github.com/nearGPU/neargpu",
+        "owner": "nearGPU"
+      }
+    },
+    {
+      "tagName": "v0.2.2",
+      "url": "https://github.com/pipevals/workflow-walker/releases/tag/v0.2.2",
+      "publishedAt": "2027-01-01T12:02:14Z",
+      "repo": {
+        "name": "workflow-walker",
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker",
+        "owner": "pipevals"
+      }
+    }
+  ],
+  "days": [244, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
