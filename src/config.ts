@@ -68,6 +68,8 @@ export interface Config {
       enabled: boolean;
       title: string;
       style: "compact" | "list" | "columns";
+      /** Leave out repositories without a push for longer than this. 0 keeps them all. */
+      maxAgeDays: number;
       groups: Group[];
     };
     releases: {
@@ -136,6 +138,7 @@ export const DEFAULTS: Config = {
       enabled: true,
       title: "Projects",
       style: "compact",
+      maxAgeDays: 365,
       groups: [],
     },
     releases: {

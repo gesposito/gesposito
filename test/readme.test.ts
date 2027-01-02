@@ -167,6 +167,28 @@ describe("projects", () => {
     expect(section("projects", shown, { repos }).lines[2]).toContain("[legacy]");
   });
 
+  test("leaves out what had no push for maxAgeDays, without a warning", () => {
+    const old = [
+      repo("agent"),
+      repo("inside", { pushedAt: "2025-12-08T00:00:00Z" }),
+      repo("outside", { pushedAt: "2025-12-06T00:00:00Z" }),
+    ];
+    const list = [
+      { title: "Tools", repos: ["agent", "inside", "outside"] },
+      { title: "Old", repos: ["outside"] },
+    ];
+    const { lines, warnings } = section("projects", groups(list), { repos: old });
+    expect(lines.slice(2)).toEqual([
+      "- **Tools** — [agent](https://github.com/octo/agent) · [inside](https://github.com/octo/inside)",
+    ]);
+    expect(warnings.filter((w) => w.startsWith("projects:"))).toEqual([]);
+
+    const all = { sections: { projects: { groups: list, maxAgeDays: 0 } } };
+    expect(section("projects", all, { repos: old }).lines.join("")).toContain(
+      "- **Old** — [outside]",
+    );
+  });
+
   test("the list style gives each repository its own line", () => {
     const over = groups([{ title: "Tools", repos: ["agent"] }], "list");
     expect(section("projects", over, { repos }).lines.slice(2)).toEqual([

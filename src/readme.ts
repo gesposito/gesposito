@@ -199,12 +199,14 @@ function projectColumns(groups: { title: string; repos: Repo[] }[]): string[] {
 }
 
 function projects(config: Config, data: ReadmeData, now: Date): Rendered {
-  const { groups, style } = config.sections.projects;
+  const { groups, style, maxAgeDays } = config.sections.projects;
+  const since = maxAgeDays ? daysBefore(now, maxAgeDays).toISOString() : "";
   const warnings: string[] = [];
   const filled = groups
     .map((group) => ({
       title: group.title,
-      repos: groupRepos(group, config, data.repos, warnings),
+      // Filtered last: a name that matches an old repository is no mistake to warn of.
+      repos: groupRepos(group, config, data.repos, warnings).filter((r) => r.pushedAt >= since),
     }))
     .filter((group) => group.repos.length);
 

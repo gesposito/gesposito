@@ -67,6 +67,7 @@ an empty title has no heading:
 |                 | `limit`       | `5`               | How many repositories, most recently pushed first                                                  |
 |                 | `show`        | the first four    | Any of `description`, `language`, `stars`, `pushed`, `weeks`. See [Commit times](#commit-times)    |
 | `projects`      | `style`       | `compact`         | `compact`: one line per group. `list`: one line per repository. `columns`: the groups side by side |
+|                 | `maxAgeDays`  | `365`             | Leave out repositories without a push for longer than this. `0` keeps them all                     |
 |                 | `groups`      | `[]`              | See below                                                                                          |
 | `releases`      | `limit`       | `5`               | How many, one per repository                                                                       |
 |                 | `maxAgeDays`  | `365`             | Leave out older releases. `0` keeps them all                                                       |
