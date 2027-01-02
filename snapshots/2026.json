@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "final": true,
+  "final": false,
   "totals": {
     "public": 5083,
     "private": 14881
