@@ -2,7 +2,7 @@
   "name": "profile",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "generate": "bun src/generate.ts",
     "preview": "bun src/preview.ts --open",
@@ -14,7 +14,7 @@
     "lint": "oxlint --deny-warnings"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "oxlint": "1.97.0",
