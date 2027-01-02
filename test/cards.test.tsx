@@ -695,6 +695,11 @@ describe("dialCard", () => {
     expect(svg.match(/data-slot="dial-ring" data-empty=""/g)).toHaveLength(1);
   });
 
+  // Safari draws a repeated one again on the far side of the ring, as a speck.
+  test("the gradient of a ring does not repeat", () => {
+    expect(render(card)).toContain("background: var(--dial-arc, var(--dial-track)) no-repeat");
+  });
+
   test("the initial of each month where it starts, January at the top", () => {
     const ticks = [
       ...svg.matchAll(/--dial-x:\s*([-\d.]+);\s*--dial-y:\s*([-\d.]+)[^>]*>(\w)</g),

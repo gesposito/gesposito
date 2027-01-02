@@ -154,7 +154,7 @@ code { font: 400 0.92em var(--mono); }
 .clock { display: flex; flex: 1; align-items: center; gap: 20px; min-height: 0; margin-top: 8px; }
 [data-slot="dial"] { display: grid; flex: none; grid-template-columns: 12px 124px 12px; grid-template-rows: 12px 124px 12px; align-items: center; justify-items: center; --dial-track: var(--ui-muted); --dial-fill: var(--public); }
 [data-slot="dial"] > [data-slot="dial-ring"] { grid-area: 2 / 2; width: 124px; height: 124px; }
-[data-slot="dial-ring"] { display: flex; flex: 1; padding: 3.5px; border: 1.5px solid var(--ui-background); border-radius: 50%; background: var(--dial-arc, var(--dial-track)); background-clip: padding-box; }
+[data-slot="dial-ring"] { display: flex; flex: 1; padding: 3.5px; border: 1.5px solid var(--ui-background); border-radius: 50%; background: var(--dial-arc, var(--dial-track)) no-repeat; background-clip: padding-box; }
 [data-slot="dial-hole"] { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1.5px solid var(--ui-background); border-radius: 50%; background: var(--ui-background); }
 [data-slot="dial-hole"] b { font: 400 15px/15px var(--serif); font-variant-numeric: lining-nums; }
 [data-slot="dial-hole"] span { font: 500 7px/8px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ui-muted-foreground); }
