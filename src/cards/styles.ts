@@ -158,11 +158,11 @@ code { font: 400 0.92em var(--mono); }
 [data-slot="dial-hole"] { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1.5px solid var(--ui-background); border-radius: 50%; background: var(--ui-background); }
 [data-slot="dial-hole"] b { font: 400 15px/15px var(--serif); font-variant-numeric: lining-nums; }
 [data-slot="dial-hole"] span { font: 500 7px/8px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ui-muted-foreground); }
-[data-slot="dial-tick"] { font: 400 9px/10px var(--mono); color: var(--ui-muted-foreground); }
-[data-slot="dial-tick"][data-side="top"] { grid-area: 1 / 2; }
-[data-slot="dial-tick"][data-side="left"] { grid-area: 2 / 1; }
-[data-slot="dial-tick"][data-side="right"] { grid-area: 2 / 3; }
-[data-slot="dial-tick"][data-side="bottom"] { grid-area: 3 / 2; }
+[data-slot="dial-tick"] { grid-area: 1 / 1 / 4 / 4; align-self: start; justify-self: start; width: 10px; height: 10px; margin-top: calc(69px + var(--dial-y) * 68px); margin-left: calc(69px + var(--dial-x) * 68px); text-align: center; font: 400 9px/10px var(--mono); color: var(--ui-muted-foreground); }
+.dial .ranks { align-self: stretch; min-width: 0; margin: 0; padding: 8px 0; }
+.dial .ranks [data-slot="meter"] { grid-template-columns: 116px 1fr 32px; gap: 6px; }
+.dial .ranks [data-slot="meter-label"], .dial .ranks [data-slot="meter-value"] { font-size: 11px; line-height: 14px; }
+.dial .ranks [data-slot="meter-track"] { height: 6px; }
 .dial [data-series="1"] { --dial-fill: var(--series-1); }
 .dial [data-series="2"] { --dial-fill: var(--series-2); }
 .dial [data-series="3"] { --dial-fill: var(--series-3); }
@@ -171,10 +171,6 @@ code { font: 400 0.92em var(--mono); }
 .dial [data-series="6"] { --dial-fill: var(--series-6); }
 .dial [data-series="7"] { --dial-fill: var(--series-7); }
 .dial [data-series] [data-slot="meter-indicator"] { background: var(--dial-fill); }
-.dial .ranks { align-self: stretch; min-width: 0; margin: 0; padding: 8px 0; }
-.dial .ranks [data-slot="meter"] { grid-template-columns: 116px 1fr 32px; gap: 6px; }
-.dial .ranks [data-slot="meter-label"], .dial .ranks [data-slot="meter-value"] { font-size: 11px; line-height: 14px; }
-.dial .ranks [data-slot="meter-track"] { height: 6px; }
 .dial .ranks .rest [data-slot="meter-label"] { font-weight: 400; color: var(--ui-muted-foreground); }
 .dial .ranks .rest [data-slot="meter-indicator"] { background: var(--ui-muted-foreground); }
 

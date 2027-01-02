@@ -10,9 +10,6 @@ type DialOptions = {
   least?: number;
 };
 
-/** Where a mark sits around the dial. */
-type Side = "top" | "right" | "bottom" | "left";
-
 const round = (value: number) => Math.round(value * 100) / 100;
 
 const turn = (options: DialOptions) => ({
@@ -30,11 +27,19 @@ function dialArc(from: number, to: number, max: number, least = 0): [number, num
   return [round(start), round(end)];
 }
 
+/** Where a value is on a circle of radius 1 around the centre, x to the right and y down. */
+function dialPoint(value: number, max: number): { x: number; y: number } {
+  const angle = max > 0 ? (value / max) * 2 * Math.PI : 0;
+  // Adding 0 turns -0 into 0.
+  return { x: round(Math.sin(angle)) + 0, y: round(-Math.cos(angle)) + 0 };
+}
+
 /**
  * Rings around one centre, each with an arc from one value to another on a
  * scale that goes once around. A ring holds the next one in, and the last one
  * holds the hole. The arc is a gradient that turns with the angle, in
- * `--dial-fill` over `--dial-track`.
+ * `--dial-fill` over `--dial-track`. A tick says where a value of the scale is,
+ * in `--dial-x` and `--dial-y`, for a mark around the rings.
  */
 const dial = definePrimitive({
   name: "dial",
@@ -58,9 +63,12 @@ const dial = definePrimitive({
       },
     }),
     hole: slot({}),
-    tick: slot<{ side?: Side }>({
-      props: { side: "string" },
-      attrs: (_, part) => ({ "data-side": part.props.side }),
+    tick: slot<{ at?: number }>({
+      props: { at: "number" },
+      attrs: (state, part) => {
+        const { x, y } = dialPoint(part.props.at ?? 0, state.max);
+        return { style: css({ "--dial-x": `${x}`, "--dial-y": `${y}` }) };
+      },
     }),
   }),
 });
@@ -72,4 +80,4 @@ const {
   Tick: DialTick,
 } = createParts(dial, { root: "div", ring: "div", hole: "div", tick: "span" });
 
-export { Dial, dialArc, DialHole, type DialOptions, DialRing, DialTick, dial };
+export { Dial, dialArc, dialPoint, DialHole, type DialOptions, DialRing, DialTick, dial };

@@ -695,6 +695,16 @@ describe("dialCard", () => {
     expect(svg.match(/data-slot="dial-ring" data-empty=""/g)).toHaveLength(1);
   });
 
+  test("the initial of each month where it starts, January at the top", () => {
+    const ticks = [
+      ...svg.matchAll(/--dial-x:\s*([-\d.]+);\s*--dial-y:\s*([-\d.]+)[^>]*>(\w)</g),
+    ].map((m) => [m[3], Number(m[1]), Number(m[2])]);
+    expect(ticks.map(([initial]) => initial).join("")).toBe("JFMAMJJASOND");
+    expect(ticks[0]).toEqual(["J", 0, -1]);
+    // April 1 is day 90 of 365, all but a quarter of the way around.
+    expect(ticks[3]).toEqual(["A", 1, -0.02]);
+  });
+
   test("a ring and its meter share a colour, and no two rings do", () => {
     const series = (slot: string) =>
       [...svg.matchAll(new RegExp(`<div[^>]*data-slot="${slot}"[^>]*>`, "g"))].map(

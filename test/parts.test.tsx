@@ -279,7 +279,7 @@ describe("Dial", () => {
             <DialHole>12</DialHole>
           </DialRing>
         </DialRing>
-        <DialTick side="top">0</DialTick>
+        <DialTick at={6}>6</DialTick>
       </Dial>,
     );
     expect(html).toBe(
@@ -287,7 +287,7 @@ describe("Dial", () => {
         '<div data-slot="dial-ring" style="--dial-arc:conic-gradient(var(--dial-track) 90deg, var(--dial-fill) 90deg 180deg, var(--dial-track) 180deg)">' +
         '<div data-slot="dial-ring" data-empty=""><div data-slot="dial-hole">12</div></div>' +
         "</div>" +
-        '<span data-slot="dial-tick" data-side="top">0</span>' +
+        '<span data-slot="dial-tick" style="--dial-x:1;--dial-y:0">6</span>' +
         "</div>",
     );
   });

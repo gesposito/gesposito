@@ -141,7 +141,7 @@ cards are drawn only with `privateContributions` on, and skipped with a warning
 otherwise. A card with nothing to show is left out.
 
 The `dial` card is the `repos` and `spans` cards in one. The year goes once
-around, January at the top. Each of the seven repositories with the most commits
+around, January at the top, and each initial stands where its month starts. Each of the seven repositories with the most commits
 is a ring, the first one outermost, with an arc from the day it was created (or
 the first of the year) to its latest push, and its commits are a meter beside, in
 the same colour. Your repositories and those of your organizations go by their

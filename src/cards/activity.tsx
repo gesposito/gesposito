@@ -671,11 +671,16 @@ export function dialCard(
       </div>
       <div className="clock">
         <Dial max={length} least={5} aria-label={`When each repository was worked on in ${year}`}>
-          <DialTick side="top">J</DialTick>
-          <DialTick side="left">O</DialTick>
           {rings}
-          <DialTick side="right">A</DialTick>
-          <DialTick side="bottom">J</DialTick>
+          {[..."JFMAMJJASOND"].map((initial, month) => {
+            // Where the month starts.
+            const at = (Date.UTC(year, month, 1) - Date.UTC(year, 0, 1)) / DAY;
+            return (
+              <DialTick key={at} at={at}>
+                {initial}
+              </DialTick>
+            );
+          })}
         </Dial>
         <div className="ranks">
           {repos.map((repo, i) => (
