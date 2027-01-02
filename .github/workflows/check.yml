@@ -35,5 +35,5 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # Type check, format check, oxlint and tests: the same gate as locally.
+      # Format check, bun lint, type check and tests: the same gate as locally.
       - run: bun run check

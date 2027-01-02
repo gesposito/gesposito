@@ -13,3 +13,33 @@ sortImports = true
 # .claude/: Claude Code's settings and generated skills. bun fmt does not
 # read the global git ignore, which lists .claude/settings.local.json.
 ignorePatterns = ["README.md", "reviews/", "assets/", "snapshots/", ".claude/**"]
+
+[lint]
+# Run `bun lint`. No script has this name: on Bun before 1.5 it would call itself without end.
+# A warning fails the run as well.
+maxWarnings = 0
+typeAware = false
+
+[lint.categories]
+# On top of Bun's defaults.
+correctness = "error"
+
+[lint.rules]
+# The type check covers imports.
+"import/*" = "off"
+# The other hooks rules are for the React compiler, which isn't used here.
+"react-hooks/*" = "off"
+"react-hooks/rules-of-hooks" = "error"
+"react-hooks/exhaustive-deps" = "error"
+# The accessibility rules of Next's preset.
+"jsx-a11y/*" = "off"
+"jsx-a11y/alt-text" = "error"
+"jsx-a11y/aria-props" = "error"
+"jsx-a11y/aria-proptypes" = "error"
+"jsx-a11y/aria-unsupported-elements" = "error"
+"jsx-a11y/role-has-required-aria-props" = "error"
+"jsx-a11y/role-supports-aria-props" = "error"
+
+[[lint.overrides]]
+files = ["**/*.test.*", "**/test/**", "**/tests/**", "**/__tests__/**", "**/e2e/**"]
+rules = { "@typescript-eslint/no-explicit-any" = "off" }

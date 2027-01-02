@@ -49,7 +49,7 @@ const stat = definePrimitive({
     }),
     label: slot({}),
     value: slot({}),
-    change: slot<{}, Change>({
+    change: slot<object, Change>({
       present: (state) => state.previous !== undefined,
       state: (state) => changeOf(state.value, state.previous ?? state.value),
       attrs: (state) => ({

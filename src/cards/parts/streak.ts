@@ -41,7 +41,7 @@ const streak = definePrimitive({
   sync: days,
   api: () => ({}),
   slots: (slot) => ({
-    root: slot<{}, { current: number; active: number }>({
+    root: slot<object, { current: number; active: number }>({
       role: "img",
       state: (state) => ({
         current: currentRun(state.values).length,
