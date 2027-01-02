@@ -2,8 +2,8 @@
   "year": 2027,
   "final": false,
   "totals": {
-    "public": 221,
-    "private": 284
+    "public": 251,
+    "private": 306
   },
   "activity": [
     {
@@ -12,6 +12,16 @@
         "url": "https://github.com/portable-markdown/pmd-kotlin"
       },
       "commits": 40,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "nearGPU/neargpu",
+        "url": "https://github.com/nearGPU/neargpu"
+      },
+      "commits": 39,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -48,30 +58,10 @@
     },
     {
       "repo": {
-        "nameWithOwner": "nearGPU/neargpu",
-        "url": "https://github.com/nearGPU/neargpu"
-      },
-      "commits": 26,
-      "prs": 0,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
         "nameWithOwner": "portable-markdown/pmd-ts",
         "url": "https://github.com/portable-markdown/pmd-ts"
       },
-      "commits": 23,
-      "prs": 0,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "portable-markdown/spec",
-        "url": "https://github.com/portable-markdown/spec"
-      },
-      "commits": 7,
+      "commits": 25,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -81,7 +71,7 @@
         "nameWithOwner": "gesposito/gesposito",
         "url": "https://github.com/gesposito/gesposito"
       },
-      "commits": 6,
+      "commits": 9,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -91,7 +81,17 @@
         "nameWithOwner": "portable-markdown/pmd-rs",
         "url": "https://github.com/portable-markdown/pmd-rs"
       },
-      "commits": 5,
+      "commits": 9,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/spec",
+        "url": "https://github.com/portable-markdown/spec"
+      },
+      "commits": 8,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -111,17 +111,7 @@
         "nameWithOwner": "nearGPU/homebrew-tap",
         "url": "https://github.com/nearGPU/homebrew-tap"
       },
-      "commits": 2,
-      "prs": 0,
-      "issues": 0,
-      "reviews": 0
-    },
-    {
-      "repo": {
-        "nameWithOwner": "pipevals/workflow-walker",
-        "url": "https://github.com/pipevals/workflow-walker"
-      },
-      "commits": 2,
+      "commits": 3,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -131,7 +121,7 @@
         "nameWithOwner": "portable-markdown/site",
         "url": "https://github.com/portable-markdown/site"
       },
-      "commits": 2,
+      "commits": 3,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -140,6 +130,16 @@
       "repo": {
         "nameWithOwner": "portable-markdown/pmd-web",
         "url": "https://github.com/portable-markdown/pmd-web"
+      },
+      "commits": 3,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "pipevals/workflow-walker",
+        "url": "https://github.com/pipevals/workflow-walker"
       },
       "commits": 2,
       "prs": 0,
@@ -168,6 +168,16 @@
     },
     {
       "repo": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc"
+      },
+      "commits": 0,
+      "prs": 0,
+      "issues": 4,
+      "reviews": 0
+    },
+    {
+      "repo": {
         "nameWithOwner": "go-text/typesetting",
         "url": "https://github.com/go-text/typesetting"
       },
@@ -179,6 +189,66 @@
   ],
   "merged": [],
   "filed": [
+    {
+      "title": "Calls from JavaScript to a WebAssembly function get slower with its position in the export list",
+      "url": "https://github.com/vercel-labs/scriptc/issues/5879",
+      "createdAt": "2027-01-02T12:31:11Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6936,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "An async method that reads a private method as a value fails with SC9001 when its class assigns a computed property",
+      "url": "https://github.com/vercel-labs/scriptc/issues/5878",
+      "createdAt": "2027-01-02T12:31:09Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6936,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "Assigning a WebAssembly.Global to another global's value stores 0, which breaks Emscripten's dynamic linking",
+      "url": "https://github.com/vercel-labs/scriptc/issues/5877",
+      "createdAt": "2027-01-02T12:31:08Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6936,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
+      "title": "A JavaScript arrow function with an expression body returns undefined when it reads from a property initialized with []",
+      "url": "https://github.com/vercel-labs/scriptc/issues/5876",
+      "createdAt": "2027-01-02T12:31:06Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6936,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
     {
       "title": "harfbuzz: reverse chaining substitution matches the backtrack against stale glyphs",
       "url": "https://github.com/go-text/typesetting/issues/341",
@@ -260,7 +330,18 @@
         "url": "https://github.com/nearGPU/neargpu",
         "owner": "nearGPU"
       }
+    },
+    {
+      "tagName": "v0.4.1",
+      "url": "https://github.com/nearGPU/neargpu/releases/tag/v0.4.1",
+      "publishedAt": "2027-01-02T12:11:30Z",
+      "repo": {
+        "name": "neargpu",
+        "nameWithOwner": "nearGPU/neargpu",
+        "url": "https://github.com/nearGPU/neargpu",
+        "owner": "nearGPU"
+      }
     }
   ],
-  "days": [385, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [385, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
