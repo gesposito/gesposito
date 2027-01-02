@@ -2,8 +2,8 @@
   "year": 2027,
   "final": false,
   "totals": {
-    "public": 251,
-    "private": 306
+    "public": 256,
+    "private": 356
   },
   "activity": [
     {
@@ -71,7 +71,7 @@
         "nameWithOwner": "gesposito/gesposito",
         "url": "https://github.com/gesposito/gesposito"
       },
-      "commits": 9,
+      "commits": 10,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -162,7 +162,7 @@
         "url": "https://github.com/electric-sql/pglite"
       },
       "commits": 0,
-      "prs": 5,
+      "prs": 6,
       "issues": 0,
       "reviews": 0
     },
@@ -172,8 +172,8 @@
         "url": "https://github.com/vercel-labs/scriptc"
       },
       "commits": 0,
-      "prs": 0,
-      "issues": 4,
+      "prs": 1,
+      "issues": 5,
       "reviews": 0
     },
     {
@@ -190,6 +190,21 @@
   "merged": [],
   "filed": [
     {
+      "title": "Array callbacks on a property initialized with [] return undefined once the program builds an array such as [sizes[0]]",
+      "url": "https://github.com/vercel-labs/scriptc/issues/5885",
+      "createdAt": "2027-01-02T16:39:36Z",
+      "completed": false,
+      "repository": {
+        "nameWithOwner": "vercel-labs/scriptc",
+        "url": "https://github.com/vercel-labs/scriptc",
+        "isPrivate": false,
+        "stargazerCount": 6935,
+        "owner": {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
+        }
+      }
+    },
+    {
       "title": "Calls from JavaScript to a WebAssembly function get slower with its position in the export list",
       "url": "https://github.com/vercel-labs/scriptc/issues/5879",
       "createdAt": "2027-01-02T12:31:11Z",
@@ -198,7 +213,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6936,
+        "stargazerCount": 6935,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -213,7 +228,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6936,
+        "stargazerCount": 6935,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -228,7 +243,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6936,
+        "stargazerCount": 6935,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -243,7 +258,7 @@
         "nameWithOwner": "vercel-labs/scriptc",
         "url": "https://github.com/vercel-labs/scriptc",
         "isPrivate": false,
-        "stargazerCount": 6936,
+        "stargazerCount": 6935,
         "owner": {
           "avatarUrl": "https://avatars.githubusercontent.com/u/108547162?s=80&v=4"
         }
@@ -343,5 +358,5 @@
       }
     }
   ],
-  "days": [385, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [385, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
