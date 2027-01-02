@@ -37,7 +37,7 @@ export interface CardOptions {
 }
 
 /** ui-sdk's tokens, set to the colours of the theme. */
-function tokens(theme: Theme): string {
+function tokens(theme: Theme, css: string): string {
   const values: Record<string, string> = {
     "color-scheme": theme.name,
     "--ui-background": theme.surface,
@@ -51,6 +51,12 @@ function tokens(theme: Theme): string {
     "--public": theme.public,
     "--private": theme.private,
     ...Object.fromEntries(theme.ramp.map((colour, i) => [`--heat-${i + 1}`, colour])),
+    // Only in the cards that use them.
+    ...Object.fromEntries(
+      theme.series
+        .map((colour, i) => [`--series-${i + 1}`, colour] as const)
+        .filter(([name]) => css.includes(`var(${name})`)),
+    ),
   };
   const body = Object.entries(values).map(([name, value]) => `${name}: ${value};`);
   return `.card { ${body.join(" ")} }`;
@@ -64,7 +70,7 @@ export function renderCard(node: ReactNode, options: CardOptions): string {
   // The root is not in the markup of the node, and its classes count.
   const own = prune(STYLES, `<div class="card ${className}">${html}`);
   const faces = own.includes("var(--serif)") ? [figures()] : [];
-  const css = [...faces, shake(uiSdkCss(), html, own), tokens(theme), own].join("\n");
+  const css = [...faces, shake(uiSdkCss(), html, own), tokens(theme, own), own].join("\n");
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${attr(label)}">`,
     `<title>${xml(label)}</title>`,

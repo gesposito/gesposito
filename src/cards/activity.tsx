@@ -630,6 +630,13 @@ export interface DialRest {
   commits: number;
 }
 
+/**
+ * There is no room for the owner, which would leave only the start of it. The
+ * repositories of others, which have no span, keep theirs: it says whose they are.
+ */
+const shortName = ({ label, span }: RepoYear) =>
+  span ? label.slice(label.lastIndexOf("/") + 1) : label;
+
 export function dialCard(
   year: number,
   repos: RepoYear[],
@@ -642,8 +649,12 @@ export function dialCard(
   const day = (index: number) => shortDate(dayDate(year, index));
   // The first repository is the outermost ring, and each one holds the next.
   const rings = repos.reduceRight<ReactNode>(
-    (inner, repo) => (
-      <DialRing from={repo.span?.from} to={repo.span ? repo.span.to + 1 : undefined}>
+    (inner, repo, i) => (
+      <DialRing
+        data-series={i + 1}
+        from={repo.span?.from}
+        to={repo.span ? repo.span.to + 1 : undefined}
+      >
         {inner}
       </DialRing>
     ),
@@ -667,9 +678,15 @@ export function dialCard(
           <DialTick side="bottom">J</DialTick>
         </Dial>
         <div className="ranks">
-          {repos.map((repo) => (
-            <Meter key={repo.url} value={repo.commits} max={top.commits} format={number}>
-              <MeterLabel>{repo.label}</MeterLabel>
+          {repos.map((repo, i) => (
+            <Meter
+              key={repo.url}
+              data-series={i + 1}
+              value={repo.commits}
+              max={top.commits}
+              format={number}
+            >
+              <MeterLabel>{shortName(repo)}</MeterLabel>
               <MeterValue />
               <MeterTrack>
                 <MeterIndicator />

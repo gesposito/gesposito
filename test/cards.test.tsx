@@ -664,7 +664,7 @@ describe("dialCard", () => {
   test("a ring per repository, each inside the one before, around the hole", () => {
     expect(svg.match(/data-slot="dial-ring"/g)).toHaveLength(3);
     expect(svg).toMatch(
-      /(<div data-slot="dial-ring"[^>]*>){3}<div data-slot="dial-hole"><b>3,900<\/b><span>commits<\/span><\/div>(<\/div>){3}/,
+      /(<div [^>]*data-slot="dial-ring"[^>]*>){3}<div data-slot="dial-hole"><b>3,900<\/b><span>commits<\/span><\/div>(<\/div>){3}/,
     );
   });
 
@@ -693,6 +693,24 @@ describe("dialCard", () => {
   test("a repository that is someone else's has a ring without an arc", () => {
     expect(arcs).toHaveLength(2);
     expect(svg.match(/data-slot="dial-ring" data-empty=""/g)).toHaveLength(1);
+  });
+
+  test("a ring and its meter share a colour, and no two rings do", () => {
+    const series = (slot: string) =>
+      [...svg.matchAll(new RegExp(`<div[^>]*data-slot="${slot}"[^>]*>`, "g"))].map(
+        ([tag]) => /data-series="(\d)"/.exec(tag)?.[1],
+      );
+    expect(series("dial-ring")).toEqual(["1", "2", "3"]);
+    expect(series("meter")).toEqual(["1", "2", "3"]);
+    for (const theme of THEMES) expect(new Set(theme.series).size).toBe(DIAL_RINGS);
+  });
+
+  test("a repository of an organization goes by its name, one of others keeps its owner", () => {
+    const mine = { ...(list[0] as (typeof list)[0]), label: "acme/spec" };
+    const both = dialCard(2026, [mine, list[2] as (typeof list)[0]], 3003) as Drawn;
+    const labels = [...markup(render(both)).matchAll(/data-slot="meter-label"[^>]*>([^<]+)</g)];
+    expect(labels.map((m) => m[1])).toEqual(["spec", "big/lib"]);
+    expect(both.label).toContain("acme/spec 3,000");
   });
 
   test("the commits are meters beside it, in the order of the rings", () => {
