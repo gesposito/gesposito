@@ -49,15 +49,7 @@
         },
         {
           "title": "Web",
-          "repos": [
-            "momentum",
-            "react-model-context",
-            "withreact",
-            "next-jsonresume",
-            "next-wildcard",
-            "react-bootstrap-italia",
-            "ressays"
-          ]
+          "repos": ["momentum", "react-model-context", "withreact"]
         },
         {
           "title": "Tools",
