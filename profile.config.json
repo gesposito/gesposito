@@ -35,6 +35,7 @@
       "enabled": true,
       "title": "Projects",
       "style": "columns",
+      "maxAgeDays": 365,
       "groups": [
         {
           "title": "AI agents",
