@@ -72,10 +72,6 @@
         {
           "title": "sysmock",
           "repos": ["sysmock/*"]
-        },
-        {
-          "title": "Community",
-          "repos": ["devdayit/devday", "nutcore/paddock", "devdayit/*"]
         }
       ]
     },
