@@ -271,10 +271,10 @@ A snapshot taken before the issues were kept gets them on the next run, and
 nothing else of it changes. If the year had any, its review is written again to
 list them, final or not.
 
-A run asks GitHub only about the years whose snapshot is missing or was taken
-before the year ended, which after the first run means this year alone. The
-snapshot of a year that is over is taken once more, marked final, and then never
-again. So the past keeps what GitHub knew at the time, even for a repository
+A run asks GitHub only about the years whose snapshot is missing or not final,
+which after the first run means this year alone. A year stays open for two weeks
+after it ends, because a commit counts only once it is pushed. Its snapshot is
+then taken one last time, marked final, and never again. So the past keeps what GitHub knew at the time, even for a repository
 that is renamed or deleted later, and each run stays short.
 
 `--refresh` takes a final snapshot again on purpose: after changing
@@ -285,8 +285,8 @@ that year when you do.
 ## Yearly reviews
 
 `reviews/<year>.md` is written from the snapshot of the year. The review of the
-current year is rewritten on every run. Once the year is over it is written one
-last time and marked final, and from then on it is left alone, so it keeps any
+current year is rewritten on every run, and so is the one before it for the first
+two weeks of January. Then it is written one last time and marked final, and from then on it is left alone, so it keeps any
 notes you add to it.
 
 `bun generate --year 2024` writes a final review again from its snapshot, which

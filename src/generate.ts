@@ -35,6 +35,7 @@ import { fillReadme } from "./readme.ts";
 import { issueGroups, ownWork, upstreamGroups } from "./repos.ts";
 import { renderReview, yearsToBuild } from "./review.ts";
 import {
+  isSettled,
   parseSnapshot,
   serializeSnapshot,
   type Snapshot,
@@ -103,7 +104,7 @@ for (const year of stale) {
   const counted = totals.find((t) => t.year === year);
   const snapshot = takeSnapshot(config, {
     year,
-    final: year < thisYear,
+    final: isSettled(year, now),
     totals: counted ?? { public: 0, private: 0 },
     days: counted?.days,
     activity: fresh.get(year) ?? [],

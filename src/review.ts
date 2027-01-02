@@ -109,7 +109,10 @@ export function renderReview(
 
   const out = [`# ${year} in review`, ""];
   if (!final) {
-    out.push("<sub>In progress: rebuilt on every run until the year is over.</sub>", "");
+    out.push(
+      "<sub>In progress: rebuilt on every run until two weeks after the year ends.</sub>",
+      "",
+    );
   }
 
   if (cards?.activity.length) out.push(...gallery(cards.activity, WIDE.review), "");

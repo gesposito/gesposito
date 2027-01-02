@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import {
   isEmpty,
+  isSettled,
   parseSnapshot,
   serializeSnapshot,
   takeSnapshot,
@@ -136,6 +137,16 @@ describe("isEmpty", () => {
         }),
       ),
     ).toBe(false);
+  });
+});
+
+describe("isSettled", () => {
+  test("a year closes two weeks after it ends, for commits pushed late", () => {
+    const at = (iso: string) => isSettled(2026, new Date(iso));
+    expect(at("2026-12-31T23:59:59Z")).toBe(false);
+    expect(at("2027-01-01T07:19:00Z")).toBe(false);
+    expect(at("2027-01-14T23:59:59Z")).toBe(false);
+    expect(at("2027-01-15T00:00:00Z")).toBe(true);
   });
 });
 

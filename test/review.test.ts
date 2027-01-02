@@ -136,7 +136,7 @@ describe("renderReview", () => {
       [
         "# 2026 in review",
         "",
-        "<sub>In progress: rebuilt on every run until the year is over.</sub>",
+        "<sub>In progress: rebuilt on every run until two weeks after the year ends.</sub>",
         "",
         ...rows(
           [

@@ -26,7 +26,7 @@ export interface ReleaseSummary {
 
 export interface Snapshot {
   year: number;
-  /** Taken after the year ended: it will not be taken again. */
+  /** Taken once the year was settled: it will not be taken again. */
   final: boolean;
   /** Contributions of the year. The private ones are only ever a count. */
   totals: { public: number; private: number };
@@ -111,9 +111,20 @@ export function isEmpty(snapshot: Snapshot): boolean {
   return lists === 0 && totals.public + totals.private === 0;
 }
 
+/** How long after its end a year is still taken again. */
+const SETTLES_AFTER_DAYS = 14;
+
+/**
+ * Whether what GitHub says about a year can be kept for good. Commits of its
+ * last days count for it only once they are pushed, and that can be later.
+ */
+export function isSettled(year: number, now: Date): boolean {
+  return now.getTime() >= Date.UTC(year + 1, 0, 1 + SETTLES_AFTER_DAYS);
+}
+
 /**
  * The years to ask GitHub about: the ones without a snapshot, and the ones
- * whose snapshot was taken while the year was still running.
+ * whose snapshot was taken before the year was settled.
  */
 export function yearsToFetch(options: {
   first: number;
