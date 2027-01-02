@@ -2,10 +2,40 @@
   "year": 2027,
   "final": false,
   "totals": {
-    "public": 102,
-    "private": 375
+    "public": 221,
+    "private": 284
   },
   "activity": [
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-kotlin",
+        "url": "https://github.com/portable-markdown/pmd-kotlin"
+      },
+      "commits": 40,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-py",
+        "url": "https://github.com/portable-markdown/pmd-py"
+      },
+      "commits": 35,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "portable-markdown/pmd-swift",
+        "url": "https://github.com/portable-markdown/pmd-swift"
+      },
+      "commits": 32,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
     {
       "repo": {
         "nameWithOwner": "pipevals/pipevals",
@@ -31,7 +61,7 @@
         "nameWithOwner": "portable-markdown/pmd-ts",
         "url": "https://github.com/portable-markdown/pmd-ts"
       },
-      "commits": 22,
+      "commits": 23,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -40,6 +70,16 @@
       "repo": {
         "nameWithOwner": "portable-markdown/spec",
         "url": "https://github.com/portable-markdown/spec"
+      },
+      "commits": 7,
+      "prs": 0,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "repo": {
+        "nameWithOwner": "gesposito/gesposito",
+        "url": "https://github.com/gesposito/gesposito"
       },
       "commits": 6,
       "prs": 0,
@@ -58,10 +98,10 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/gesposito",
-        "url": "https://github.com/gesposito/gesposito"
+        "nameWithOwner": "nearGPU/neargpu.com",
+        "url": "https://github.com/nearGPU/neargpu.com"
       },
-      "commits": 4,
+      "commits": 3,
       "prs": 0,
       "issues": 0,
       "reviews": 0
@@ -108,8 +148,8 @@
     },
     {
       "repo": {
-        "nameWithOwner": "nearGPU/neargpu.com",
-        "url": "https://github.com/nearGPU/neargpu.com"
+        "nameWithOwner": "gesposito/withreact",
+        "url": "https://github.com/gesposito/withreact"
       },
       "commits": 1,
       "prs": 0,
@@ -118,11 +158,11 @@
     },
     {
       "repo": {
-        "nameWithOwner": "gesposito/withreact",
-        "url": "https://github.com/gesposito/withreact"
+        "nameWithOwner": "electric-sql/pglite",
+        "url": "https://github.com/electric-sql/pglite"
       },
-      "commits": 1,
-      "prs": 0,
+      "commits": 0,
+      "prs": 5,
       "issues": 0,
       "reviews": 0
     },
@@ -155,7 +195,38 @@
       }
     }
   ],
-  "created": [],
+  "created": [
+    {
+      "name": "pmd-py",
+      "nameWithOwner": "portable-markdown/pmd-py",
+      "url": "https://github.com/portable-markdown/pmd-py",
+      "owner": "portable-markdown",
+      "description": "A reader for Portable Markdown (PMD) in Python, written from the specification",
+      "language": "Python",
+      "isArchived": false,
+      "createdAt": "2027-01-02T09:13:03Z"
+    },
+    {
+      "name": "pmd-swift",
+      "nameWithOwner": "portable-markdown/pmd-swift",
+      "url": "https://github.com/portable-markdown/pmd-swift",
+      "owner": "portable-markdown",
+      "description": "A reader for Portable Markdown (PMD) in Swift, written from the specification",
+      "language": "Swift",
+      "isArchived": false,
+      "createdAt": "2027-01-02T09:13:08Z"
+    },
+    {
+      "name": "pmd-kotlin",
+      "nameWithOwner": "portable-markdown/pmd-kotlin",
+      "url": "https://github.com/portable-markdown/pmd-kotlin",
+      "owner": "portable-markdown",
+      "description": "A reader for Portable Markdown (PMD) in Kotlin, written from the specification",
+      "language": "Kotlin",
+      "isArchived": false,
+      "createdAt": "2027-01-02T09:13:13Z"
+    }
+  ],
   "released": [
     {
       "tagName": "v0.3.0",
@@ -191,5 +262,5 @@
       }
     }
   ],
-  "days": [385, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  "days": [385, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 }
